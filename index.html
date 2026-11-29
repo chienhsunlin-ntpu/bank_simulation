@@ -128,6 +128,37 @@ table{width:100%;border-collapse:collapse}
 .statgrid .panel .k{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
 .statgrid .panel .v{font-family:"IBM Plex Mono",monospace;font-size:1.3rem;font-weight:600}
 .outcome{font-size:1.5rem;font-weight:700}
+/* concept pop-ups */
+button.info{display:inline-flex;align-items:center;justify-content:center;width:20px;height:20px;padding:0;margin-left:6px;border-radius:50%;
+  font-size:.72rem;font-weight:700;line-height:1;color:var(--accent);background:var(--soft);border:1px solid var(--line);vertical-align:1px;text-transform:none;letter-spacing:0}
+button.info:hover{border-color:var(--accent)}
+.stat .k button.info{width:16px;height:16px;font-size:.62rem;margin-left:4px}
+#cmodal{z-index:20}
+#cmodalCard{max-width:720px}
+.zh{font-size:.9rem;font-weight:500;color:var(--muted);margin-left:6px}
+.concept h4{font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin:16px 0 4px}
+.concept ul{padding-left:1.2em;margin:.3em 0}
+.concept li{margin:.25em 0}
+.concept .eq{font-family:"IBM Plex Mono",monospace;font-size:.86rem;background:var(--soft);border-radius:6px;padding:8px 10px}
+.concept a{color:var(--accent)}
+.concept .bad{color:var(--bad);font-weight:600}
+.tpair{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:600px){.tpair{grid-template-columns:1fr}}
+table.tacct{font-size:.8rem;margin:8px 0;border-top:2px solid var(--ink)}
+table.tacct caption{font-size:.75rem;font-weight:600;text-align:left;padding-bottom:4px;color:var(--muted)}
+table.tacct th{font-size:.7rem;color:var(--muted);text-align:left;padding:3px 4px;border-bottom:1px solid var(--ink)}
+table.tacct td{padding:3px 4px}
+table.tacct td.n{text-align:right;font-family:"IBM Plex Mono",monospace;border-right:1px solid var(--ink)}
+table.tacct td.n:last-child{border-right:none}
+table.tacct .lft{padding-left:10px}
+table.map{font-size:.8rem;margin:8px 0}
+table.map th{font-size:.7rem;color:var(--muted);text-align:left;border-bottom:1px solid var(--line);padding:4px}
+table.map td{padding:5px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+.read{margin-top:14px}
+.cidx{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:.8rem;padding:5px 10px;border-radius:99px;background:var(--soft)}
+.chip:hover{border-color:var(--accent)}
+.learn{background:transparent;border:none;color:var(--accent);padding:4px 0;font-weight:600}
 .outcome.ok{color:var(--good)} .outcome.no{color:var(--bad)}
 </style>
 </head>
@@ -137,14 +168,14 @@ table{width:100%;border-collapse:collapse}
 <!-- ===================== INTRO ===================== -->
 <section id="intro" class="screen">
   <h1>Bank Manager</h1>
-  <p style="color:var(--muted);max-width:760px">You have just been appointed manager of <b>Harborview Bank</b>. Run it for <b><span class="daysN">60</span> days</b>: earn profits for shareholders, stay within the regulator's rules, and keep the bank alive through whatever the market throws at you.</p>
+  <p style="color:var(--muted);max-width:760px">You have just been appointed manager of a commercial bank. Run it for <b><span class="daysN">60</span> days</b>: earn profits for shareholders, stay within the regulator's rules, and keep the bank alive through whatever the market throws at you.</p>
   <div class="intro-grid">
     <div class="panel" id="rules"></div>
     <div class="panel">
       <h2>Start</h2>
       <div class="field"><label for="sid">Student ID</label><input type="text" id="sid" autocomplete="off"></div>
       <div class="field"><label for="sname">Name (optional)</label><input type="text" id="sname" autocomplete="off"></div>
-      <div class="field"><label for="scls">Class code</label><input type="text" id="scls" autocomplete="off"></div>
+      <div class="field"><label for="bname">Name your bank</label><input type="text" id="bname" autocomplete="off" maxlength="40" placeholder="Harborview Bank"></div>
       <div class="btnrow" style="justify-content:flex-start">
         <button class="primary" id="startBtn">Start new game</button>
         <button id="resumeBtn" class="hidden">Resume saved game</button>
@@ -157,13 +188,13 @@ table{width:100%;border-collapse:collapse}
 <!-- ===================== GAME ===================== -->
 <section id="game" class="screen hidden">
   <header class="topbar">
-    <div class="brand">Harborview Bank</div>
+    <div class="brand" id="brand">Your bank</div>
     <div id="stats" style="display:flex;flex-wrap:wrap;gap:10px 18px"></div>
     <button id="helpBtn" class="ghost" title="Rules">Rules</button>
   </header>
   <div class="layout">
     <div class="panel">
-      <h2>Balance sheet <span class="sub">· $ millions</span></h2>
+      <h2>Balance sheet <span class="sub">· $ millions</span><button class="info" data-concept="balance" aria-label="Learn: the bank balance sheet">?</button></h2>
       <table id="bs"></table>
       <p class="note">“End of today” is the expected position if your decisions are submitted and nothing unexpected happens. Actual results include random deposit movements and hidden surprises.</p>
     </div>
@@ -176,7 +207,7 @@ table{width:100%;border-collapse:collapse}
     <div class="panel">
       <h2>Regulation</h2>
       <div id="regs"></div>
-      <h2 style="margin-top:16px">Depositor confidence</h2>
+      <h2 style="margin-top:16px">Depositor confidence<button class="info" data-concept="confidence" aria-label="Learn: bank runs">?</button></h2>
       <div id="conf"></div>
       <h2 style="margin-top:16px">Expected today</h2>
       <table class="flows" id="flows"></table>
@@ -196,6 +227,7 @@ table{width:100%;border-collapse:collapse}
 <section id="end" class="screen hidden"></section>
 
 <div id="modal" class="modal hidden"><div class="card" id="modalCard"></div></div>
+<div id="cmodal" class="modal hidden"><div class="card" id="cmodalCard" role="dialog" aria-modal="true"></div></div>
 </div>
 
 <script>
@@ -215,9 +247,12 @@ const CFG = {
   minCap: 10, minLiq: 100, minRes: 3,
   fine: 0.15, closeCap: 5, maxCapBreachDays: 5,
   fireDisc: 0.15, freezeDisc: 0.30,
+  saleVisible: 10, salePerPt: 5, saleMaxHit: 10,   // loan sales above $10M are seen by the market: −1 confidence per $5M, max −10
   bondSellCost: 0.002, freezeBondCost: 0.03, emergBondCost: 0.01,
   wsCap: 200, wsConfMin: 45,
-  eqFee: 0.05, eqMax: 30, eqConfMin: 30,
+  eqFee: 0.03, eqMax: 30, eqConfMin: 30, eqDelay: 3,   // underwriting fee; offerings settle eqDelay days after announcement
+  costEquity: 10, roeWindow: 15, roePriorDays: 5,       // investors' required return (%/yr); trailing-ROE window; prior weight
+  pbMin: 0.4, pbMax: 1.3,
   panicScale: 0.20
 };
 
@@ -257,6 +292,28 @@ function confTarget(s){
   const stig = (s.params.stigma && s.cb>0) ? Math.min(12, 100*s.cb/Math.max(1,deposits(s))) : 0;
   return clamp(55 + 3*(Math.min(g.cap,25)-10) + 15*clamp(g.liq/100-1,-1,1) - stig, 5, 95);
 }
+
+/* ---------- equity market: how investors price your shares ---------- */
+const eqPendingCash = s => (s.eqPending||[]).reduce((a,p)=>a+p.cash,0);
+// Trailing ROE (annual %), shrunk toward the required return when there are few days of history.
+function roeTrail(s){
+  const h=(s.dprof||[]).slice(-CFG.roeWindow), n=h.length, E=Math.max(1,equity(s));
+  const raw = n ? h.reduce((a,b)=>a+b,0)/n*CFG.daysPerYear/E*100 : CFG.costEquity;
+  return (n*raw + CFG.roePriorDays*CFG.costEquity)/(n+CFG.roePriorDays);
+}
+// Price-to-book: ROE vs required return, cut when capital is thin (leverage risk) or confidence is low (adverse selection).
+function pbParts(s){
+  const g=regs(s), roe=roeTrail(s);
+  const base = roe/CFG.costEquity;
+  const capF = clamp(1 - 0.1*Math.max(0, g.capMin+3-g.cap), 0.6, 1);
+  const confF = s.conf>=60 ? 1 : clamp(1 - 0.5*(60-s.conf)/60, 0.5, 1);
+  return { roe, base, capF, confF, pb: clamp(base*capF*confF, CFG.pbMin, CFG.pbMax) };
+}
+const pbRatio = s => pbParts(s).pb;
+// Share of the bank new investors receive for x of new money.
+function newInvestorShare(s,x){ const p=Math.min(1,pbRatio(s)); const mv=p*Math.max(1,equity(s)+eqPendingCash(s)); return x/(mv+x); }
+const issueHealthy = s => { const g=regs(s); return s.conf>=60 && g.okCap && g.okLiq && g.okRes; };
+const ownersGain = s => (s.own==null?1:s.own)*(equity(s)+eqPendingCash(s)) - s.eq0;
 
 /* ---------- events ---------- */
 const EVENT_PLAN = [[3,'TAX'],[8,'LOAN_OPP'],[12,'RATE_HIKE'],[17,'BIG_CLIENT'],[22,'RUMOR'],[27,'STRESS'],
@@ -313,10 +370,10 @@ const EVENTS = {
   RUMOR: {
     kicker:'Social media', title:'A post claims your bank is in trouble',
     prep:(s,m)=>({h: (10+6*m)*newsMult(s)}),
-    body:(s,d)=>`A widely shared post says Harborview is “about to fail.” There is no new information behind it, but depositors are reading it. ${s.params.news==='fast'?'News spreads very fast in this market.':s.params.news==='slow'?'News spreads slowly in this market.':''} How do you respond?`,
+    body:(s,d)=>`A widely shared post says ${s.bank||'your bank'} is “about to fail.” There is no new information behind it, but depositors are reading it. ${s.params.news==='fast'?'News spreads very fast in this market.':s.params.news==='slow'?'News spreads slowly in this market.':''} How do you respond?`,
     choices:(s,d)=>[
       {label:'Stay silent', desc:'Let the rumor burn out on its own.', apply:(s)=>{ s.conf-=d.h*1.25; rumorMod(s); }},
-      {label:'Issue a reassuring statement', desc:'“Harborview is safe and sound.” Works best if it is believable.', apply:(s)=>{ const g=regs(s); s.conf -= (g.cap>=12 && g.liq>=110) ? d.h*0.4 : d.h*1.8; rumorMod(s); }},
+      {label:'Issue a reassuring statement', desc:`“${s.bank||'Our bank'} is safe and sound.” Works best if it is believable.`, apply:(s)=>{ const g=regs(s); s.conf -= (g.cap>=12 && g.liq>=110) ? d.h*0.4 : d.h*1.8; rumorMod(s); }},
       {label:'Publish detailed balance sheet data', desc:'Let depositors judge the facts for themselves.', apply:(s)=>{ const c=s.conf-d.h; s.conf = c + 0.7*(confTarget(s)-c); rumorMod(s); }}
     ]
   },
@@ -355,6 +412,7 @@ const EVENTS = {
     choices:(s,d)=>[{label:'Continue', desc:'', apply:(s)=>{ s.r-=d.d; s.comp-=0.35; s.bondPrice*=1+CFG.bondDur*d.d/100; }}]
   }
 };
+function saleHit(x){ return x>CFG.saleVisible ? Math.min(CFG.saleMaxHit, x/CFG.salePerPt) : 0; }
 function rumorMod(s){ s.mods.push({type:'sensMult', value:1.3, from:s.day, until:s.day+2}); }
 function grantLoan(s,x,rate){ s.loanRate=(s.loans*s.loanRate+x*rate)/(s.loans+x); s.loans+=x; s.cash-=x; }
 
@@ -367,7 +425,7 @@ function newGame(p){
   const s = { day:1, days:p.days, params:p, r:i.r, comp:i.comp, depRate:i.depRate,
     cash:i.cash, bondFace:i.bondFace, bondPrice:i.bondPrice, bondCoupon:i.bondCoupon,
     loans:i.loans, loanRate:i.loanRate, depI, depU, wholesale:i.wholesale, cb:i.cb,
-    conf:i.conf, raised:0, fines:0, premium:0, forcedLoss:0, mods:[], pending:[], hidden:[],
+    conf:i.conf, own:1, dprof:[], eqPending:[], raised:0, fines:0, premium:0, forcedLoss:0, mods:[], pending:[], hidden:[],
     capBreach:0, status:'running', failReason:'', failDay:null, lastRun:0, loanDemand:0,
     schedule: makeSchedule(p), event:null };
   s.eq0 = equity(s);
@@ -395,7 +453,7 @@ function limits(s){
   return {
     depRate:[0,6], bonds:[-Math.floor(bondsMV(s)), 200], newLoans:[0, s.loanDemand],
     sellLoans:[0, Math.floor(Math.min(s.loans,150))], ws:[-Math.floor(s.wholesale), wsAvail],
-    cbx:[-Math.floor(s.cb), cbAvail], equity:[0, s.conf>=CFG.eqConfMin ? CFG.eqMax : 0]
+    cbx:[-Math.floor(s.cb), cbAvail], equity:[0, (s.conf>=CFG.eqConfMin && !(s.eqPending||[]).length) ? CFG.eqMax : 0]
   };
 }
 function defaultActions(s){
@@ -415,10 +473,16 @@ function applyActions(s,a){
   if(a.bonds<0){ const x=Math.min(-a.bonds, bondsMV(s)); const c=frz?CFG.freezeBondCost:CFG.bondSellCost;
     s.bondFace -= x/s.bondPrice; s.cash += x*(1-c); }
   if(a.sellLoans>0){ const x=Math.min(a.sellLoans, s.loans); const d=frz?CFG.freezeDisc:CFG.fireDisc;
-    s.loans -= x; s.cash += x*(1-d); }
+    s.loans -= x; s.cash += x*(1-d); s.forcedLoss += x*d;
+    s.conf -= saleHit(x)*nm; }
   if(a.ws>0){ s.wholesale += a.ws; s.cash += a.ws; }
   if(a.cbx>0){ s.cb += a.cbx; s.cash += a.cbx; if(s.params.stigma) s.conf -= 6*nm; }
-  if(a.equity>0){ s.cash += a.equity*(1-CFG.eqFee); s.raised += a.equity; s.conf += Math.min(8, a.equity/4); }
+  if(a.equity>0){   // announce a share offering: ownership is priced today, cash arrives in CFG.eqDelay days
+    const f = newInvestorShare(s, a.equity), healthy = issueHealthy(s);
+    s.own *= (1-f);
+    s.eqPending.push({day: s.day+CFG.eqDelay, gross: a.equity, cash: a.equity*(1-CFG.eqFee), pb: pbRatio(s), share: f});
+    s.conf += healthy ? Math.min(4, a.equity/8) : -5*nm;
+  }
   // uses of cash
   if(a.ws<0){ const x=Math.min(-a.ws, s.wholesale); s.wholesale -= x; s.cash -= x; }
   if(a.cbx<0){ const x=Math.min(-a.cbx, s.cb); s.cb -= x; s.cash -= x; }
@@ -442,6 +506,9 @@ function settleDay(s, det){
   const nm = newsMult(s), frz = modAny(s,'freeze');
   const rep = { msgs:[] };
   const Y = CFG.daysPerYear;
+  // 0. share offerings that settle today
+  rep.eqIn = 0;
+  s.eqPending = (s.eqPending||[]).filter(p=>{ if(p.day<=s.day){ s.cash += p.cash; s.raised += p.gross; rep.eqIn += p.cash; return false; } return true; });
   // 1. interest
   rep.inc = (s.loans*s.loanRate + s.bondFace*s.bondCoupon + s.cash*Math.max(0,s.r-2))/100/Y;
   rep.intExp = (deposits(s)*s.depRate + s.premium + s.wholesale*(s.r+CFG.wsSpread) + s.cb*(s.r+CFG.cbSpread))/100/Y;
@@ -545,6 +612,7 @@ function stepDay(s, a, det){
   applyActions(s,a);
   const rep = settleDay(s, det);
   rep.profit = equity(s) - e0 - (s.raised - r0);
+  s.dprof = (s.dprof||[]).concat([rep.profit]).slice(-60);
   return rep;
 }
 function advance(s){
@@ -555,16 +623,17 @@ function advance(s){
 function snapshot(s, day){
   const g=regs(s);
   return { day, conf:s.conf, cash:s.cash, bonds:bondsMV(s), loans:s.loans, depI:s.depI, depU:s.depU,
-    ws:s.wholesale, cb:s.cb, eq:equity(s), profit:equity(s)-s.eq0-s.raised, r:s.r, depRate:s.depRate,
+    ws:s.wholesale, cb:s.cb, eq:equity(s), profit:equity(s)-s.eq0-s.raised, gain:ownersGain(s), own:s.own, pb:pbRatio(s), roeT:roeTrail(s), r:s.r, depRate:s.depRate,
     cap:g.cap, liq:g.liq, res:g.res };
 }
 function summary(s, hist){
   const profit = equity(s)-s.eq0-s.raised;
+  const gain = ownersGain(s);
   const daysRun = s.failDay || s.days;
   const survived = s.status==='completed';
   return { survived, outcome: survived?'survived':s.failReason, failDay:s.failDay, daysRun,
-    profit, roe: profit/s.eq0*CFG.daysPerYear/daysRun*100,
-    score: survived ? profit : -s.eq0, fines:s.fines, forcedLoss:s.forcedLoss,
+    profit, gain, own:s.own, raised:s.raised, roe: gain/s.eq0*CFG.daysPerYear/daysRun*100,
+    score: survived ? gain : -s.eq0, fines:s.fines, forcedLoss:s.forcedLoss,
     minConf: Math.min(...hist.map(h=>h.conf)), maxOut: Math.max(0,...hist.map(h=>h.out||0)),
     breachDays: hist.filter(h=>h.breaches && h.breaches.length).length, equityEnd: equity(s) };
 }
@@ -575,8 +644,8 @@ function summary(s, hist){
 /* ============================ UI ============================ */
 const $ = id => document.getElementById(id);
 const PARAMS = readParams();
-const SAVE_KEY = 'harborview_bank_v1';
-let G = null;     // {s, hist, log, student, name, cls, attempt, actions}
+const SAVE_KEY = 'harborview_bank_v2';
+let G = null;     // {s, hist, log, student, name, bank, cls, attempt, actions}
 
 function readParams(){
   const q = new URLSearchParams(location.search);
@@ -594,21 +663,200 @@ function loadSaved(){ try{ const t=localStorage.getItem(SAVE_KEY); return t?JSON
 function clearSaved(){ try{ localStorage.removeItem(SAVE_KEY); }catch(e){} }
 
 const LEVERS = [
-  {k:'depRate', label:'Deposit rate you pay', unit:'%', step:0.05, dp:2,
+  {k:'depRate', c:'deposits', label:'Deposit rate you pay', unit:'%', step:0.05, dp:2,
    help:s=>`Competitors pay about ${fm(s.comp,2)}%. Paying more attracts deposits; paying less lets them drift away. Paying far above market looks desperate.`},
-  {k:'bonds', label:'Buy (+) or sell (−) government bonds', unit:'$M', step:1, dp:0,
+  {k:'bonds', c:'bonds', label:'Buy (+) or sell (−) government bonds', unit:'$M', step:1, dp:0,
    help:s=>`Earn about ${fm(s.r+0.25,2)}% if bought today. Easy to sell (0.2% cost), but bond prices fall when interest rates rise.`},
-  {k:'newLoans', label:'Make new loans', unit:'$M', step:1, dp:0,
+  {k:'newLoans', c:'loans', label:'Make new loans', unit:'$M', step:1, dp:0,
    help:s=>`Today's creditworthy demand: $${s.loanDemand}M at ${fm(s.r+CFG.newLoanSpread,2)}%. Your best return, but loans can't be turned back into cash quickly.`},
-  {k:'sellLoans', label:'Sell existing loans', unit:'$M', step:1, dp:0,
-   help:s=>`Raises cash today, but buyers pay only ${Math.round((1-(modAny(s,'freeze')?CFG.freezeDisc:CFG.fireDisc))*100)}¢ per $1 of loans. The difference is a loss.`},
-  {k:'ws', label:'Borrow (+) or repay (−) wholesale funding', unit:'$M', step:1, dp:0,
+  {k:'sellLoans', c:'loanSale', label:'Sell existing loans', unit:'$M', step:1, dp:0,
+   help:s=>`Raises cash today, but buyers pay only ${Math.round((1-(modAny(s,'freeze')?CFG.freezeDisc:CFG.fireDisc))*100)}¢ per $1 of loans; the difference is a loss. Sales above $${CFG.saleVisible}M are noticed and lower depositor confidence.`},
+  {k:'ws', c:'wholesale', label:'Borrow (+) or repay (−) wholesale funding', unit:'$M', step:1, dp:0,
    help:s=>`Overnight money from other institutions at ${fm(s.r+CFG.wsSpread,2)}%. Lenders stop lending and pull their money if confidence drops below ${CFG.wsConfMin}.`},
-  {k:'cbx', label:'Borrow (+) or repay (−) from the central bank', unit:'$M', step:1, dp:0,
+  {k:'cbx', c:'cb', label:'Borrow (+) or repay (−) from the central bank', unit:'$M', step:1, dp:0,
    help:s=>s.params.cb ? `Emergency lending at ${fm(s.r+CFG.cbSpread,2)}%, backed by your bonds and loans. It must be repaid soon, so it only helps your liquidity ratio when that ratio is below 100%.${s.params.stigma?' Depositors who see you borrowing here get nervous for as long as the loan is outstanding.':''}` : 'Not available in this economy.'},
-  {k:'equity', label:'Issue new shares', unit:'$M', step:1, dp:0,
-   help:s=>s.conf>=CFG.eqConfMin ? `Adds capital and cash, costs a ${CFG.eqFee*100}% fee, and signals strength.` : `Investors won't buy your shares while confidence is below ${CFG.eqConfMin}.`}
+  {k:'equity', c:'equity', label:'Issue new shares', unit:'$M', step:1, dp:0,
+   help:s=>{
+     if((s.eqPending||[]).length){ const p=s.eqPending[0]; return `An offering is under way: $${fm(p.cash)}M arrives on day ${p.day}. You can announce another one after it settles.`; }
+     if(s.conf<CFG.eqConfMin) return `Investors won't buy your shares while confidence is below ${CFG.eqConfMin}.`;
+     const q=pbParts(s);
+     const why = [`trailing ROE ${fm(q.roe,1)}% vs the ${CFG.costEquity}% investors require`];
+     if(q.capF<1) why.push('thin capital'); if(q.confF<1) why.push('low confidence');
+     return `Investors value your shares at ${fm(q.pb,2)}× book (${why.join('; ')}). Cash arrives ${CFG.eqDelay} days after you announce; ${CFG.eqFee*100}% underwriting fee. ${issueHealthy(s)?'A healthy bank raising capital is read as prudent.':'A bank that looks weak raising capital is read as a warning sign.'}`; }}
 ];
+
+/* ---------- concept explainers (based on Lectures 9–10 and Mishkin) ---------- */
+const esc = t => String(t==null?'':t).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function tacct(title, A, L){
+  const n=Math.max(A.length,L.length), rows=[];
+  for(let i=0;i<n;i++){ const a=A[i]||['',''], l=L[i]||['',''];
+    rows.push(`<tr><td>${a[0]}</td><td class="n">${a[1]}</td><td class="lft">${l[0]}</td><td class="n">${l[1]}</td></tr>`); }
+  return `<table class="tacct">${title?`<caption>${title}</caption>`:''}<tr><th colspan="2">Assets</th><th colspan="2" class="lft">Liabilities &amp; capital</th></tr>${rows.join('')}</table>`;
+}
+const MISHKIN_BANK = 'Mishkin, <i>The Economics of Money, Banking, and Financial Markets</i>, chapter “Banking and the Management of Financial Institutions”';
+const MISHKIN_REG  = 'Mishkin, <i>The Economics of Money, Banking, and Financial Markets</i>, chapter “Economic Analysis of Financial Regulation”';
+const CONCEPTS = {
+  balance: { title:'The bank balance sheet', zh:'資產負債表', src:'Lecture 9 · Basic Banking', read:MISHKIN_BANK,
+    body:()=>`<p>Like any firm, a bank's balance sheet must balance:</p>
+      <p class="eq">Total assets = Total liabilities + Bank capital (equity)</p>
+      <p><b>Assets are uses of funds</b>: reserves, securities and loans. <b>Liabilities are sources of funds</b>: deposits and borrowings. <b>Bank capital</b> is the residual: what would be left for shareholders if every asset were sold and everyone the bank owes were paid.</p>
+      <p>A T-account tracks how a transaction changes both sides by the same amount. When Jorge deposits $100 in cash:</p>
+      ${tacct('', [['Reserves and cash','+$100']], [['Checkable deposits','+$100']])}
+      <h4>In this game</h4>
+      <ul><li>Your bank starts with cash 6%, bonds 24% and loans 70% of assets, funded by deposits 80%, wholesale funding 10% and equity 10%.</li>
+      <li>For comparison, all U.S. commercial banks in Oct. 2026 held capital of about 9.5% of assets; Taiwan's domestic banks about 8%.</li>
+      <li>The “End of today” column is a T-account preview: every lever moves both sides of the balance sheet.</li></ul>` },
+  reserves: { title:'Reserves and the reserve requirement', zh:'準備金', src:'Lecture 9 · Required reserves; Liquidity management', read:MISHKIN_BANK,
+    body:()=>`<p><b>Reserves</b> are deposits a bank keeps as cash in its vault or on deposit with the central bank. Central banks may require a fraction of deposits to be held as reserves (Taiwan about 10%; U.S. 0–10%).</p>
+      <p>Excess reserves are costly: they earn little or nothing, and the bank gives up the interest it could earn by lending them out. So banks try to lend as much as possible, but then a withdrawal can push them below the requirement:</p>
+      <div class="tpair">${tacct('Careful Bank, after $10 withdrawn', [['Reserves','$10'],['Loans','$90'],['Securities','$10']], [['Deposits','$90'],['Bank capital','$20']])}
+      ${tacct('Venture Bank, after $10 withdrawn', [['Reserves','<span class="bad">$0</span>'],['Loans','$100'],['Securities','$10']], [['Deposits','$90'],['Bank capital','$20']])}</div>
+      <p>Careful Bank still meets a 10% requirement; Venture Bank does not and must find reserves somewhere (see <a href="#" data-concept="liquidity">liquidity management</a>).</p>
+      <h4>In this game</h4>
+      <ul><li>Rule: cash ÷ deposits ≥ ${CFG.minRes}%. Each day below it costs a $${CFG.fine}M fine.</li>
+      <li>Cash earns only the policy rate minus 2 points (often 1–2%), versus about 6.5% on loans: that gap is the opportunity cost.</li>
+      <li>If withdrawals exceed your cash, the bank is forced to sell assets on the spot, at a worse price than if you had planned ahead.</li></ul>` },
+  liquidity: { title:'Liquidity management and liquidity coverage', zh:'流動性管理', src:'Lecture 9 · Liquidity management; Lecture 10 · Basel III', read:MISHKIN_BANK,
+    body:()=>`<p><b>Liquidity management</b> means having enough cash to meet depositors' withdrawals and the bank's other obligations. When reserves run short, the bank has four options, from cheapest to costliest:</p>
+      <table class="map"><tr><th>Option (Lecture 9)</th><th>Cost</th><th>Lever in this game</th></tr>
+      <tr><td>1. Borrow from other banks (拆借)</td><td>Interest on the borrowing</td><td>Wholesale funding</td></tr>
+      <tr><td>2. Sell securities</td><td>Transaction fee + lost interest</td><td>Sell government bonds</td></tr>
+      <tr><td>3. Borrow from the central bank</td><td>Interest + signals trouble</td><td>Central bank borrowing</td></tr>
+      <tr><td>4. Reduce loans (call in or sell)</td><td>The costliest: lost interest, discount, bad signal</td><td>Sell existing loans</td></tr></table>
+      <p>Holding liquidity is costly, but illiquidity can cost even more. Banks balance the two: they don't lend out all their reserves, they control the maturity of assets and liabilities, and they shift some holdings into liquid assets.</p>
+      <p>After 2008, <b>Basel III</b> added a <b>liquidity coverage ratio (LCR)</b>: high-quality liquid assets must cover the net cash outflows of a 30-day stress scenario.</p>
+      <h4>In this game</h4>
+      <p class="eq">Liquidity coverage = (cash + 95% of bonds) ÷ (5% of insured deposits + 15% of uninsured deposits + all wholesale funding + all central bank loans)</p>
+      <ul><li>Minimum ${CFG.minLiq}%. The weights reflect who is likely to leave in a stress: insured depositors rarely do; wholesale lenders and the central bank must be repaid quickly.</li>
+      <li>Borrowing short-term to hold cash does not raise the ratio above 100%, because the borrowing itself counts as an outflow.</li></ul>` },
+  capital: { title:'Capital adequacy and prompt corrective action', zh:'資本適足', src:'Lecture 9 · Capital adequacy management; Lecture 10 · Bank regulations', read:MISHKIN_REG,
+    body:()=>`<p><b>Bank capital</b> = assets − liabilities. It is the cushion that absorbs losses: when loans default, deposits don't change, so the loss comes out of capital.</p>
+      <div class="tpair">${tacct('High Capital Bank, after $5 of loans default', [['Reserves','$10'],['Loans','$85']], [['Deposits','$90'],['Bank capital','$5']])}
+      ${tacct('Low Capital Bank, after $5 of loans default', [['Reserves','$10'],['Loans','$85']], [['Deposits','$96'],['Bank capital','<span class="bad">−$1</span>']])}</div>
+      <p>The Low Capital Bank is <b>insolvent</b>: its assets no longer cover its liabilities, so the regulator closes it and sells its assets to pay depositors.</p>
+      <p>Regulators therefore set minimum ratios of capital to <b>risk-weighted assets</b>: Basel III requires CET1 ≥ 4.5% (Tier 1 ≥ 6%, plus a 2.5% conservation buffer); Taiwan requires bank capital ≥ 8% of risk-weighted assets. Under <b>prompt corrective action</b>, the lower the capital, the stronger and faster the regulator acts, up to closing the bank.</p>
+      <h4>In this game</h4>
+      <ul><li><b>Capital ratio = equity ÷ loans.</b> This is a simplified risk weighting: cash and government bonds get a 0% weight, loans 100%.</li>
+      <li>Minimum ${CFG.minCap}% (higher during a supervisory stress period). Each day below costs a $${CFG.fine}M fine.</li>
+      <li>Prompt corrective action: ${CFG.maxCapBreachDays} days in a row below the minimum, or any day below ${CFG.closeCap}%, and the bank is closed. Equity ≤ 0 means insolvency.</li>
+      <li>Equity falls with loan losses, bond price declines, fines, and selling assets below their book value.</li></ul>` },
+  roe: { title:'ROA, ROE and leverage', zh:'資產報酬率、股東權益報酬率與槓桿', src:'Lecture 9 · Capital and equity profitability', read:MISHKIN_BANK,
+    body:()=>`<p class="eq">ROA = net profit ÷ assets &nbsp;·&nbsp; ROE = net profit ÷ equity &nbsp;·&nbsp; EM = assets ÷ equity</p>
+      <p class="eq">ROE = ROA × EM</p>
+      <p>The <b>equity multiplier</b> (EM) measures leverage. With the same 1% ROA, a bank with EM = 10 earns a 10% ROE, while one with EM = 25 earns 25%. Less capital means a higher return for shareholders, but also a thinner cushion against losses. Banks must trade off return on equity against the risk of insolvency, especially in recessions, when defaults rise.</p>
+      <p>ROE also matters to investors: they compare it with the return they require on bank shares, and that comparison sets the share price relative to book value (see <a href="#" data-concept="equity">raising new capital</a>).</p>
+      <h4>In this game</h4>
+      <ul><li>Your bank starts with EM = 10 (assets $1,000M, equity $100M).</li>
+      <li>The ROE at the top is your profit over the last ${CFG.roeWindow} days, annualized (one game day ≈ one week of interest). In the first days it leans toward ${CFG.costEquity}%, since there is little history yet.</li>
+      <li>One-off losses (a loan default, a fire sale, fines) pull trailing ROE down for ${CFG.roeWindow} days, and with it the price investors will pay for your shares.</li></ul>` },
+  deposits: { title:'Liability management: the deposit rate', zh:'負債管理', src:'Lecture 9 · Liability management; Interest rate risk', read:MISHKIN_BANK,
+    body:()=>`<p><b>Liability management</b> means acquiring funds at low cost. Before the 1960s banks relied mostly on deposits; today they also borrow in overnight markets and issue negotiable CDs, and they manage assets and liabilities together.</p>
+      <p>Deposits are short-term and <b>rate-sensitive</b>: when market rates rise, depositors expect more. Loans and bonds are often fixed-rate. This maturity mismatch creates <b>refinancing risk</b>: a bank funding 6% mortgages with 5% one-year CDs earns a 1% spread in year 1, but if rates rise to 7% the spread turns negative. In repricing GAP terms, a bank with GAP = rate-sensitive assets − rate-sensitive liabilities &lt; 0 earns less when rates rise.</p>
+      <h4>In this game</h4>
+      <ul><li>Deposits flow toward the bank paying more. Each point above competitors draws in about 0.3% of uninsured and 0.12% of insured deposits per day; each point below pushes the same amount out.</li>
+      <li>After a rate hike, competitors raise their deposit rates. If you follow, your interest costs rise while old loans and bonds still pay old rates: the GAP problem.</li>
+      <li>Paying more than 1.5 points above market looks desperate, and confidence slips.</li></ul>` },
+  bonds: { title:'Securities and interest rate risk', zh:'利率風險', src:'Lecture 9 · Interest rate risk; Duration · Lecture 10 · SVB', read:MISHKIN_BANK,
+    body:()=>`<p>Government bonds are liquid: they can be sold quickly for a small fee. But their <b>market value moves opposite to interest rates</b>. Duration gives the approximate size of the move:</p>
+      <p class="eq">%ΔP ≈ −D × %Δ(1 + i)</p>
+      <p>Lecture example: a 3-year $100 loan with a 10% coupon (D = 2.74). If rates rise from 10% to 11%, its value falls to $97.56, and the bank's equity falls from $10 to $8.37, a 16% loss for shareholders from a 1-point rate move.</p>
+      <p><b>Silicon Valley Bank (2023)</b> held many long-term Treasuries bought when rates were low. When rates rose in 2022, their value fell (an unrealized loss). As tech clients withdrew deposits, SVB had to sell bonds, turning paper losses into real ones. Its March 8 announcement triggered a run.</p>
+      <h4>In this game</h4>
+      <ul><li>Bonds have a duration of about ${CFG.bondDur}: each 1-point rate hike lowers their price by about ${CFG.bondDur}%.</li>
+      <li>The game marks bonds to market, so the loss shows up in equity right away. In reality, bonds classified as held-to-maturity are not marked to market, which is why SVB's losses stayed out of sight until it had to sell.</li>
+      <li>New bonds earn the policy rate + 0.25. Selling costs 0.2% (3% during a market freeze).</li></ul>` },
+  loans: { title:'Loans, asset management and credit risk', zh:'信用風險', src:'Lecture 9 · Asset management; Credit risk', read:MISHKIN_BANK,
+    body:()=>`<p>Loans are a bank's main source of revenue. <b>Asset management</b> means earning a good return at acceptable risk: find borrowers who pay high rates but rarely default, diversify across sectors and regions, and keep enough liquid assets.</p>
+      <p><b>Credit risk</b> is the risk that borrowers default. It comes from asymmetric information:</p>
+      <ul><li><b>Adverse selection</b>: the bank cannot fully tell good borrowers from bad ones; the riskiest are often the most eager to borrow.</li>
+      <li><b>Moral hazard</b>: after borrowing, the borrower may take on more risk.</li></ul>
+      <p>Banks manage it by screening (the 5 C's: capacity, character, capital, collateral, conditions), monitoring and covenants, long-term relationships, collateral and compensating balances, and credit rationing.</p>
+      <h4>In this game</h4>
+      <ul><li>New loans pay the policy rate + ${CFG.newLoanSpread}, your best return. Only a limited amount of creditworthy demand arrives each day: lending more would mean lending to worse borrowers.</li>
+      <li>Normal defaults cost about ${CFG.baseLossRate}% of the loan book per year. Events add concentrated risk (a large property loan, a major borrower failing).</li>
+      <li>Loans are illiquid: about ${(CFG.amort*100).toFixed(2)}% is repaid each day. Turning them into cash faster means <a href="#" data-concept="loanSale">selling them at a discount</a>.</li>
+      <li>Hiding a bad loan by restructuring it may be caught in an examination. Regulators rate <i>asset quality</i> in CAMELS.</li></ul>` },
+  loanSale: { title:'Selling loans', zh:'出售放款', src:'Lecture 9 · Liquidity management (Solution 4); Off-balance-sheet activities · Lecture 8 · Adverse selection', read:MISHKIN_BANK,
+    body:()=>`<p>Reducing loans is the <b>costliest</b> way to raise liquidity:</p>
+      <ul><li>The bank loses the interest income the loans would have earned.</li>
+      <li>Buyers pay less than face value because of <b>asymmetric information</b>: they can't tell good loans from bad ones, so they price every loan as if it might be a lemon.</li>
+      <li>Calling in loans or selling them sends a <b>negative signal</b> to the market and drives away good borrowers.</li></ul>
+      ${tacct('Venture Bank: solution 4, reduce loans by $9', [['Reserves','<b>$9</b>'],['Loans','<b>$91</b>'],['Securities','$10']], [['Deposits','$90'],['Bank capital','$20']])}
+      <p>In normal times, loan sales (secondary loan participations) can be useful: they reduce maturity mismatch and remove risky loans from the balance sheet. If sold <b>with recourse</b>, though, the seller keeps the credit risk.</p>
+      <h4>In this game</h4>
+      <ul><li>Buyers pay ${Math.round((1-CFG.fireDisc)*100)}¢ per $1 of loans (${Math.round((1-CFG.freezeDisc)*100)}¢ during a market freeze). The discount is an immediate loss to equity: selling $50M brings $${fm(50*(1-CFG.fireDisc))}M of cash and costs $${fm(50*CFG.fireDisc)}M, about 19 days of normal profit.</li>
+      <li>Sales above $${CFG.saleVisible}M are visible to the market: confidence falls about 1 point per $${CFG.salePerPt}M sold (up to ${CFG.saleMaxHit} points, more when news travels fast).</li>
+      <li>The capital ratio barely moves, because equity and loans fall together. Selling loans is a liquidity tool, not a capital tool.</li></ul>` },
+  wholesale: { title:'Wholesale funding: borrowing from other banks', zh:'同業拆借', src:'Lecture 9 · Liquidity management (Solution 1); Liability management; Rollover risk', read:MISHKIN_BANK,
+    body:()=>`<p>Banks can borrow reserves overnight from other banks (the federal funds market in the U.S.; the interbank call-loan market in Taiwan) or through repurchase agreements. It is the cheapest fix for a short-term cash gap; the cost is just the interest rate.</p>
+      ${tacct('Venture Bank: solution 1, borrow from other banks', [['Reserves','<b>$9</b>'],['Loans','$100'],['Securities','$10']], [['Deposits','$90'],['Borrowings from other banks','<span class="bad">$9</span>'],['Bank capital','$20']])}
+      <p>The danger is <b>rollover risk</b>: short-term funding must be renewed constantly, and in a crisis, when funds are scarce, lenders may refuse. Wholesale lenders are professionals with no deposit insurance, so they are usually the first to leave a bank that looks weak.</p>
+      <h4>In this game</h4>
+      <ul><li>Costs the policy rate + ${CFG.wsSpread}. Up to $${CFG.wsCap}M can be outstanding.</li>
+      <li>If confidence falls below ${CFG.wsConfMin}, lenders stop lending and start pulling funds (up to half per day as confidence collapses).</li>
+      <li>During a market freeze, no one lends and ${Math.round(0.15*100)}% of your wholesale funding leaves every day.</li></ul>` },
+  cb: { title:'The central bank as lender of last resort', zh:'最後貸款者', src:'Lecture 9 · Liquidity management (Solution 3) · Lecture 10 · Government safety net', read:MISHKIN_REG,
+    body:()=>`<p>Banks can borrow reserves from the central bank (<b>discount loans</b> in the U.S.). As <b>lender of last resort</b>, the central bank can provide liquidity to a solvent bank facing a run, so the bank does not have to dump assets at fire-sale prices.</p>
+      ${tacct('Venture Bank: solution 3, borrow from the central bank', [['Reserves','<b>$9</b>'],['Loans','$100'],['Securities','$10']], [['Deposits','$90'],['Borrowings from the central bank','<span class="bad">$9</span>'],['Bank capital','$20']])}
+      <p>The cost is the interest rate <b>plus a signal</b>: borrowing alerts the central bank, and anyone else who finds out, that the bank may be in trouble. This <b>stigma</b> is why banks are often reluctant to use it.</p>
+      <p><b>Dong-shi, Taiwan (1995):</b> a broken transformer kept a Farmers' Association branch from opening, and rumors of failure led to NT$100 million in withdrawals in one day. The run ended when Taiwan Cooperative Bank promised liquidity and the branch showed depositors the cash.</p>
+      <p>Like deposit insurance, this safety net creates <b>moral hazard</b>: banks that expect rescue may take more risk.</p>
+      <h4>In this game</h4>
+      <ul><li>Costs the policy rate + ${CFG.cbSpread}. You can borrow up to 95% of your bonds plus 70% of your loans (the collateral).</li>
+      <li>It must be repaid soon, so it counts as an outflow in the liquidity ratio: it rescues a bank below 100% but can't make a healthy bank look healthier.</li>
+      <li>When stigma is on, depositors stay nervous for as long as the loan is outstanding.</li></ul>` },
+  equity: { title:'Raising new capital: why it is cheap in good times and costly in bad times', zh:'增資', src:'Lecture 9 · Capital adequacy; ROE · Lecture 8 · Adverse selection · Lecture 10 · SVB; countercyclical buffers', read:MISHKIN_BANK,
+    body:()=>`<p>A bank raises capital by selling new shares. Capital and the capital ratio go up, but the original owners now share the bank with new investors. How much they give up depends on the <b>price</b> investors are willing to pay.</p>
+      <p class="eq">Price-to-book ≈ ROE ÷ return investors require</p>
+      <ul><li>If the bank earns more than investors require, its shares trade near or above book value, and raising $1 of capital costs about $1 of ownership.</li>
+      <li>If it earns less, shares trade <b>below book</b>: to raise $20M, the owners must hand over a stake worth more than $20M of book equity. This is <b>dilution</b>, and it is why banks with poor profits resist raising capital.</li></ul>
+      <p>Two more things push the price down when a bank needs money most:</p>
+      <ul><li><b>Leverage.</b> ROE = ROA × EM, so a thinly capitalized bank can show a high ROE. Investors see that as risk, not quality.</li>
+      <li><b>Adverse selection.</b> Insiders know more than investors. A bank that issues shares when it looks weak may be issuing <i>because</i> it knows bad news, so investors pay less (the lemons problem from Lecture 8). The announcement itself can scare depositors: SVB announced a share sale on March 8, 2023, and the run began the next day.</li></ul>
+      <p>And raising capital takes time: an offering needs underwriters and investors, so the cash arrives days or weeks after the announcement. That is the logic of the post-2008 <b>countercyclical capital buffer</b> (Lecture 10): build capital during the boom, because in the bust it is expensive or impossible to raise.</p>
+      <h4>In this game</h4>
+      <ul><li>Price-to-book = (your trailing ${CFG.roeWindow}-day ROE ÷ ${CFG.costEquity}%), cut when your capital ratio is within 3 points of the minimum and when confidence is below 60. It ranges from ${CFG.pbMin}× to ${CFG.pbMax}×.</li>
+      <li>New investors get x ÷ (price-to-book × your equity + x) of the bank. Selling above book does not make the original owners richer: new investors pay a fair price, so the game counts it as neutral.</li>
+      <li>Cash arrives ${CFG.eqDelay} days after you announce; ${CFG.eqFee*100}% underwriting fee; one offering at a time; up to $${CFG.eqMax}M; impossible below confidence ${CFG.eqConfMin}.</li>
+      <li>If the bank is healthy (no rule broken, confidence ≥ 60), the announcement reassures depositors a little. Otherwise it is read as a warning, and confidence falls.</li>
+      <li>Your score is the <b>original shareholders'</b> gain, so dilution counts against you.</li></ul>` },
+  confidence: { title:'Depositor confidence and bank runs', zh:'擠兌', src:'Lecture 10 · Why are there bank runs?', read:MISHKIN_REG,
+    body:()=>`<p>People deposit money because they <b>trust</b> the bank. If they lose that trust, they withdraw, and they worry that if they are too slow there will be nothing left. When too many withdraw at once, the bank runs out of liquid assets, even if its loans are perfectly good.</p>
+      <p>That is why a run can be a <b>self-fulfilling prophecy</b>: it does not require the bank to be insolvent. Runs can also spread from bank to bank (<b>contagion</b>). The underlying cause is <b>maturity mismatch</b>: deposits can be withdrawn today, while loans pay back over years.</p>
+      <p><b>SVB (2023):</b> on March 9, depositors tried to withdraw so much that SVB was left with a negative cash balance of about $958 million, and regulators closed it the next day.</p>
+      <h4>In this game</h4>
+      <ul><li><b>▲ Fundamentals</b> is what depositors would think of your bank in calm times, based on your capital and liquidity ratios (and outstanding central bank loans when stigma is on).</li>
+      <li>Confidence moves about 20% of the way toward ▲ each day, but <b>withdrawals by others push it down further</b>. That feedback loop is the run.</li>
+      <li>Below 60, uninsured depositors start withdrawing, and faster as confidence falls. Below ${CFG.wsConfMin}, wholesale lenders leave too.</li>
+      <li>Rumors, another bank's failure, large loan sales and stigma lower confidence directly. Fast news amplifies all of them.</li></ul>` },
+  insurance: { title:'Insured and uninsured deposits', zh:'存款保險', src:'Lecture 10 · Government safety net', read:MISHKIN_REG,
+    body:()=>`<p><b>Deposit insurance</b> promises depositors their money back up to a limit even if the bank fails: in Taiwan the Central Deposit Insurance Corporation (CDIC) covers up to NT$3 million per depositor per bank; in the U.S. the FDIC covers $250,000. Insured depositors have little reason to run.</p>
+      <p>When a bank fails, the insurer either pays depositors directly (<b>payoff method</b>) or arranges for a healthy bank to take it over (<b>purchase and assumption</b>). Shareholders are not protected. At SVB, the FDIC ended up protecting all deposits, but equity holders were wiped out.</p>
+      <p>Drawbacks: <b>moral hazard</b> (insured depositors stop monitoring, and banks take more risk) and <b>adverse selection</b> (the safety net attracts risk-loving bankers).</p>
+      <h4>In this game</h4>
+      <ul><li>Insured depositors react to fear only about 12% as strongly as uninsured ones.</li>
+      <li>This economy: ${({standard:'$500M insured, $300M uninsured',full:'all deposits insured',none:'no deposit insurance'})[PARAMS.insurance]}.</li></ul>` }
+};
+const EVENT_CONCEPT = {TAX:'liquidity', LOAN_OPP:'loans', RATE_HIKE:'bonds', BIG_CLIENT:'deposits', RUMOR:'confidence', STRESS:'capital',
+  CREDIT:'loans', CONTAGION:'confidence', FREEZE:'wholesale', RATE_CUT:'bonds'};
+const infoBtn = (k, label) => `<button class="info" data-concept="${k}" aria-label="Learn: ${esc(CONCEPTS[k].title)}" title="Learn the concept">${label||'?'}</button>`;
+function showConcept(k){
+  const c = CONCEPTS[k]; if(!c) return;
+  $('cmodalCard').innerHTML = `<div class="kicker">Concept · ${c.src}</div><h3>${c.title} <span class="zh">${c.zh}</span></h3>
+    <div class="concept">${c.body()}</div>
+    <p class="note read">Read more: ${c.read}.</p>
+    <div class="btnrow"><button class="primary" id="cClose">Back to the game</button></div>`;
+  $('cmodal').classList.remove('hidden'); $('cmodalCard').scrollTop = 0;
+  $('cClose').onclick = () => $('cmodal').classList.add('hidden');
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('[data-concept]'); if(!t) return;
+  e.preventDefault(); showConcept(t.dataset.concept);
+});
+document.addEventListener('keydown', e => { if(e.key==='Escape' && !$('cmodal').classList.contains('hidden')) $('cmodal').classList.add('hidden'); });
+function conceptIndexHTML(){
+  return `<h2 style="margin-top:14px">Concepts</h2><div class="cidx">${Object.keys(CONCEPTS).map(k=>`<button class="chip" data-concept="${k}">${CONCEPTS[k].title}</button>`).join('')}</div>`;
+}
 
 /* ---------- intro ---------- */
 function rulesHTML(){
@@ -626,12 +874,11 @@ function rulesHTML(){
   <p><b>The bank fails if</b> it cannot pay depositors who want their money (after emergency asset sales), if losses wipe out its equity, or if the regulator closes it.</p>
   <p><b>Depositors</b> watch the bank. Their <b>confidence</b> depends on how strong the bank looks, the news, and what other depositors are doing. Uninsured depositors react most.</p>
   <p class="note">To keep the game short, one game day earns about one week of interest. All amounts are in $ millions.</p>
-  <div style="margin-top:8px"><span class="tag">${p.days} days</span><span class="tag">Deposit insurance: ${({standard:'partial',full:'full',none:'none'})[p.insurance]}</span><span class="tag">Central bank lending: ${p.cb?'available':'not available'}</span><span class="tag">News speed: ${p.news}</span></div>`;
+  <div style="margin-top:8px"><span class="tag">${p.days} days</span><span class="tag">Deposit insurance: ${({standard:'partial',full:'full',none:'none'})[p.insurance]}</span><span class="tag">Central bank lending: ${p.cb?'available':'not available'}</span><span class="tag">News speed: ${p.news}</span></div>${conceptIndexHTML()}`;
 }
 function initIntro(){
   $('rules').innerHTML = rulesHTML();
   document.querySelectorAll('.daysN').forEach(e=>e.textContent=PARAMS.days);
-  $('scls').value = PARAMS.cls;
   const saved = loadSaved();
   if(saved && saved.s && saved.s.status==='running'){
     $('resumeBtn').classList.remove('hidden');
@@ -644,15 +891,17 @@ function initIntro(){
     const prev = loadSaved();
     const attempt = prev && prev.student===sid ? (prev.attempt||1)+1 : 1;
     const s = newGame(PARAMS);
+    s.bank = $('bname').value.replace(/[<>&"']/g,'').trim().slice(0,40) || 'Harborview Bank';
     G = { s, hist:[Object.assign(snapshot(s,0),{out:0})], log:[], student:sid, name:$('sname').value.trim(),
-          cls:$('scls').value.trim(), attempt, actions:defaultActions(s), started:new Date().toISOString() };
-    pushLog(0, 'ev', `You take charge of Harborview Bank. Equity: $${fm(equity(s))}M.`);
+          bank:s.bank, cls:PARAMS.cls, attempt, actions:defaultActions(s), started:new Date().toISOString() };
+    pushLog(0, 'ev', `You take charge of ${esc(s.bank)}. Equity: $${fm(equity(s))}M.`);
     enterGame();
   };
   $('resumeBtn').onclick = () => { G = loadSaved(); enterGame(); };
 }
 function enterGame(){
   $('intro').classList.add('hidden'); $('end').classList.add('hidden'); $('game').classList.remove('hidden');
+  $('brand').textContent = G.s.bank || 'Your bank'; document.title = (G.s.bank||'Bank') + ' · Bank Manager';
   buildLevers(); beginDay();
 }
 
@@ -668,6 +917,7 @@ function showEvent(){
   const s=G.s, ev=s.event, E=EVENTS[ev.type];
   const ch = E.choices(s, ev.data);
   $('modalCard').innerHTML = `<div class="kicker">Day ${s.day} · ${E.kicker}</div><h3>${E.title}</h3><p>${E.body(s,ev.data)}</p>
+    ${EVENT_CONCEPT[ev.type]?`<button class="learn" data-concept="${EVENT_CONCEPT[ev.type]}">Concept: ${CONCEPTS[EVENT_CONCEPT[ev.type]].title} →</button>`:''}
     <div>${ch.map((c,i)=>`<button class="choice" data-i="${i}"><b>${c.label}</b>${c.desc?`<span>${c.desc}</span>`:''}</button>`).join('')}</div>`;
   $('modal').classList.remove('hidden');
   $('modalCard').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
@@ -695,6 +945,8 @@ function submitDay(){
   if(rep.panicOut>0.5) line += ` (about $${fm(rep.panicOut)}M from nervous depositors)`;
   pushLog(day, rep.panicOut>3?'bad':'', line+'.');
   if(rep.wsOut>0.05) pushLog(day,'bad',`Wholesale lenders pulled $${fm(rep.wsOut)}M.`);
+  if(a.equity>0){ const p=s.eqPending[s.eqPending.length-1]; if(p) pushLog(day,'ev',`Share offering announced at ${fm(p.pb,2)}× book: new investors will own ${fm(p.share*100,1)}%. $${fm(p.cash)}M arrives on day ${p.day}.`); }
+  if(rep.eqIn>0) pushLog(day,'ev',`Share offering settled: +$${fm(rep.eqIn)}M cash and capital.`);
   if(rep.forced>0) pushLog(day,'bad',`Cash ran out: emergency sale of $${fm(rep.forced)}M of assets (loss $${fm(rep.forcedLoss,2)}M)${rep.emCB>0?` and $${fm(rep.emCB)}M emergency central bank borrowing`:''}.`);
   else if(rep.emCB>0) pushLog(day,'bad',`Emergency central bank borrowing: $${fm(rep.emCB)}M.`);
   if(rep.breaches.length) pushLog(day,'bad',`Rule broken: ${rep.breaches.join(', ')}. Fine $${fm(rep.fines,2)}M.`);
@@ -707,7 +959,7 @@ function pushLog(day,cls,t){ G.log_ui = G.log_ui||[]; G.log_ui.unshift({day,cls,
 /* ---------- levers ---------- */
 function buildLevers(){
   $('levers').innerHTML = LEVERS.map(L=>`<div class="lever" id="lv-${L.k}">
-    <div class="row"><span class="lab">${L.label}</span>
+    <div class="row"><span class="lab">${L.label}${infoBtn(L.c)}</span>
       <span class="val"><input type="number" id="n-${L.k}" step="${L.step}"><span class="mono" style="font-size:.8rem;color:var(--muted)">${L.unit}</span></span></div>
     <input type="range" id="r-${L.k}" step="${L.step}" aria-label="${L.label}">
     <div class="rng"><span id="min-${L.k}"></span><span id="max-${L.k}"></span></div>
@@ -751,16 +1003,15 @@ function render(){
   renderLog();
 }
 function renderStats(s){
-  const profit = equity(s)-s.eq0-s.raised;
-  const dRun = Math.max(1,s.day-1);
-  const roe = s.day>1 ? profit/s.eq0*CFG.daysPerYear/dRun*100 : 0;
+  const gain = ownersGain(s), q = pbParts(s);
   const st=(k,v,extra='')=>`<div class="stat"><span class="k">${k}</span><span class="v" ${extra}>${v}</span></div>`;
   $('stats').innerHTML =
     `<div class="stat"><span class="k">Day</span><span class="v">${s.day} / ${s.days}</span><div class="daybar"><div style="width:${(s.day-1)/s.days*100}%"></div></div></div>`+
     st('Confidence', Math.round(s.conf), `style="color:${s.conf<30?'var(--bad)':s.conf<60?'var(--warn)':'var(--good)'}"`)+
     st('Equity', '$'+fm(equity(s))+'M')+
-    st('Profit so far', (profit>=0?'+':'')+fm(profit,2)+'M', `class="v ${profit>=0?'up':'down'}"`)+
-    st('ROE (annual)', fm(roe,1)+'%')+
+    st('Shareholders\' gain', (gain>=0?'+':'')+fm(gain,2)+'M', `class="v ${gain>=0?'up':'down'}"`)+
+    st(`ROE (${CFG.roeWindow}d, annual)`+infoBtn('roe'), fm(q.roe,1)+'%')+
+    st('Price / book'+infoBtn('equity'), fm(q.pb,2)+'×', `style="color:${q.pb<0.8?'var(--bad)':q.pb<1?'var(--warn)':'var(--ink)'}"`)+
     st('Policy rate', fm(s.r,2)+'%');
 }
 function renderBS(s,t){
@@ -773,7 +1024,7 @@ function renderBS(s,t){
    ${row(`Loans <span class="note">(${fm(s.loanRate,2)}%)</span>`,s.loans,t.loans)}
    ${row('Total assets',assets(s),assets(t),'tot')}
    <tr class="sec"><td colspan="4">Liabilities &amp; equity</td></tr>
-   ${row('Insured deposits',s.depI,t.depI)}
+   ${row('Insured deposits'+infoBtn('insurance'),s.depI,t.depI)}
    ${row('Uninsured deposits',s.depU,t.depU)}
    ${row('Wholesale funding',s.wholesale,t.wholesale)}
    ${row('Central bank loans',s.cb,t.cb)}
@@ -782,17 +1033,17 @@ function renderBS(s,t){
 }
 function renderRegs(s,t){
   const a=regs(s), b=regs(t);
-  const item=(nm,def,cur,nxt,min,ok)=>{
+  const item=(nm,def,cur,nxt,min,ok,ck)=>{
     const badge = ok ? (nxt<min*1.08?'<span class="badge warn">Close</span>':'<span class="badge ok">OK</span>') : '<span class="badge no">Breach</span>';
     const f=v=>v>500?'—':fm(v,1)+'%';
-    return `<div class="reg"><span class="nm">${nm}</span>${badge}
+    return `<div class="reg"><span class="nm">${nm}${infoBtn(ck)}</span>${badge}
       <span class="mono" style="font-size:.85rem">${f(cur)} → <b>${f(nxt)}</b></span><span class="mono" style="font-size:.78rem;color:var(--muted)">min ${fm(min,1)}%</span>
       <span class="def">${def}</span></div>`;
   };
   $('regs').innerHTML =
-    item('Capital ratio','Equity ÷ loans. Your cushion against losses.',a.cap,b.cap,b.capMin,b.okCap)+
-    item('Liquidity coverage','Cash + bonds ÷ withdrawals in a 30-day stress.',a.liq,b.liq,b.liqMin,b.okLiq)+
-    item('Cash reserve','Cash ÷ deposits.',a.res,b.res,b.resMin,b.okRes)+
+    item('Capital ratio','Equity ÷ loans. Your cushion against losses.',a.cap,b.cap,b.capMin,b.okCap,'capital')+
+    item('Liquidity coverage','Cash + bonds ÷ withdrawals in a 30-day stress.',a.liq,b.liq,b.liqMin,b.okLiq,'liquidity')+
+    item('Cash reserve','Cash ÷ deposits.',a.res,b.res,b.resMin,b.okRes,'reserves')+
     (s.capBreach>0?`<p class="note" style="color:var(--bad)">Capital below minimum for ${s.capBreach} day(s). Closure at ${CFG.maxCapBreachDays}.</p>`:'');
 }
 function renderConf(s,t){
@@ -806,6 +1057,11 @@ function renderConf(s,t){
 function renderFlows(rep,t){
   const r=(k,v,cls='')=>`<tr class="${cls}"><td>${k}</td><td class="n mono">${(v>=0?'+':'')+fm(v,2)}</td></tr>`;
   let h = r('Interest income',rep.inc)+r('Interest paid',-rep.intExp)+r('Operating costs',-rep.opex)+r('Normal loan losses',-rep.loss);
+  { const s0=G.s, a0=G.actions, frz=modAny(s0,'freeze');
+    const lossL = Math.min(a0.sellLoans, s0.loans)*(frz?CFG.freezeDisc:CFG.fireDisc);
+    const lossB = a0.bonds<0 ? Math.min(-a0.bonds, bondsMV(s0))*(frz?CFG.freezeBondCost:CFG.bondSellCost) : 0;
+    if(lossL>0.005) h+=r('Discount on loans sold',-lossL);
+    if(lossB>0.005) h+=r('Bond sale costs',-lossB); }
   if(rep.fines) h+=r('Fines',-rep.fines);
   if(rep.forcedLoss) h+=r('Emergency sale losses',-rep.forcedLoss);
   h += r('Expected profit today',rep.profit,'tot');
@@ -815,6 +1071,12 @@ function renderFlows(rep,t){
   if(rep.sched>0.05) h+=r('Scheduled outflows',-rep.sched);
   if(rep.wsOut>0.05) h+=r('Wholesale pulled',-rep.wsOut);
   h += r('Loan repayments',rep.repay);
+  if(rep.eqIn>0.005) h+=r('Share offering settles',rep.eqIn);
+  if(G.actions.equity>0){ const s0=G.s, x=G.actions.equity, f=newInvestorShare(s0,x);
+    const worth = f*(equity(s0)+eqPendingCash(s0)+x*(1-CFG.eqFee)), hl=issueHealthy(s0);
+    h+=`<tr><td colspan="2" style="font-size:.82rem;padding-top:6px">📣 Share offering: $${fm(x*(1-CFG.eqFee))}M arrives on day ${s0.day+CFG.eqDelay}. New investors get <b>${fm(f*100,1)}%</b> of the bank, worth $${fm(worth)}M of book equity${worth>x+0.05?` (<span class="down">$${fm(worth-x)}M more than they pay</span>)`:''}. Confidence ${hl?'+'+fm(Math.min(4,x/8),1):'<span class="down">−'+fm(5*newsMult(s0),1)+'</span>'}.</td></tr>`; }
+  const sh = saleHit(G.actions.sellLoans)*newsMult(G.s);
+  if(sh>0) h+=`<tr><td colspan="2" style="color:var(--warn);font-size:.82rem">⚠ A $${fm(G.actions.sellLoans,0)}M loan sale will be noticed: confidence −${fm(sh,1)}.</td></tr>`;
   if(rep.forced>0) h+=`<tr><td colspan="2" style="color:var(--bad);font-size:.82rem">⚠ At this plan you run out of cash and must sell $${fm(rep.forced)}M of assets in an emergency.</td></tr>`;
   if(t.status==='failed') h+=`<tr><td colspan="2" style="color:var(--bad);font-weight:600">⚠ At this plan the bank is expected to FAIL today.</td></tr>`;
   $('flows').innerHTML = h;
@@ -837,7 +1099,7 @@ function renderCharts(el){
   const c=(t,vals,opt)=>`<div class="chart"><div class="t">${t}</div>${lineSVG(vals,Object.assign({days:D},opt))}</div>`;
   el.innerHTML = c(`Confidence · ${Math.round(h[h.length-1].conf)}`,h.map(x=>x.conf),{min:0,max:100,line:30})+
     c(`Cash · $${fm(h[h.length-1].cash)}M`,h.map(x=>x.cash),{min:0})+
-    c(`Profit to date · ${h[h.length-1].profit<0?'−':'+'}$${fm(Math.abs(h[h.length-1].profit),2)}M`,h.map(x=>x.profit),{line:0})+
+    c(`Shareholders' gain · ${(h[h.length-1].gain??h[h.length-1].profit)<0?'−':'+'}$${fm(Math.abs(h[h.length-1].gain??h[h.length-1].profit),2)}M`,h.map(x=>x.gain??x.profit),{line:0})+
     c(`Deposits · $${fm(h[h.length-1].depI+h[h.length-1].depU)}M`,h.map(x=>x.depI+x.depU),{});
 }
 function renderLog(){
@@ -856,18 +1118,19 @@ function showEnd(){
   };
   const card=(k,v)=>`<div class="panel"><div class="k">${k}</div><div class="v">${v}</div></div>`;
   el.innerHTML = `<h1>Game over</h1>
-    <div class="outcome ${sm.survived?'ok':'no'}">${sm.survived?`Harborview survived all ${s.days} days.`:'Harborview Bank failed.'}</div>
-    ${sm.survived?'':`<p>${reasons[sm.outcome]}${sm.forcedLoss>1?` Emergency asset sales during withdrawals cost the bank <b>$${fm(sm.forcedLoss,1)}M</b> along the way.`:''}</p>`}
+    <div class="outcome ${sm.survived?'ok':'no'}">${sm.survived?`${esc(s.bank)} survived all ${s.days} days.`:`${esc(s.bank)} failed.`}</div>
+    ${sm.survived?'':`<p>${reasons[sm.outcome]}${sm.forcedLoss>1?` Selling assets below their value cost the bank <b>$${fm(sm.forcedLoss,1)}M</b> along the way.`:''}</p>`}
     <div class="statgrid">
       ${card('Score', (sm.score>=0?'+':'')+fm(sm.score,2)+'M')}
-      ${card('Profit', (sm.profit>=0?'+':'')+fm(sm.profit,2)+'M')}
+      ${card('Bank profit', (sm.profit>=0?'+':'')+fm(sm.profit,2)+'M')}
+      ${card('Original owners\' stake', fm(sm.own*100,1)+'%')}
       ${card('ROE (annualized)', fm(sm.roe,1)+'%')}
       ${card('Fines paid', '$'+fm(sm.fines,2)+'M')}
-      ${card('Emergency sale losses', '$'+fm(sm.forcedLoss,2)+'M')}
+      ${card('Fire-sale losses', '$'+fm(sm.forcedLoss,2)+'M')}
       ${card('Lowest confidence', Math.round(sm.minConf))}
       ${card('Days breaking a rule', sm.breachDays)}
     </div>
-    <p class="note">Score = profit if the bank survived; if it failed, shareholders lose their entire initial equity (−$${fm(s.eq0)}M).</p>
+    <p class="note">Fire-sale losses = discounts paid when selling loans, plus losses on emergency sales when cash ran out. Score = the original shareholders' gain: their remaining stake × final equity − their initial $${fm(s.eq0)}M. Without share issues this equals bank profit; issuing shares below book value dilutes it. If the bank failed, they lose everything (−$${fm(s.eq0)}M).</p>
     <div class="panel" style="margin:14px 0"><h2>Your bank over time</h2><div class="charts" id="endCharts"></div></div>
     <div class="panel"><h2>Reflection</h2>
       <div class="field"><label for="q1">1. What was the most dangerous moment for your bank? What caused it: real losses, or other people's behavior?</label><textarea id="q1"></textarea></div>
@@ -888,7 +1151,7 @@ function showEnd(){
 }
 function payload(){
   const s=G.s;
-  return { version:1, student:G.student, name:G.name, cls:G.cls, attempt:G.attempt, started:G.started, finished:G.finished,
+  return { version:2, student:G.student, name:G.name, bank:G.s.bank, cls:G.cls, attempt:G.attempt, started:G.started, finished:G.finished,
     params:s.params, summary:G.summary,
     reflection:{q1:($('q1')||{}).value||'', q2:($('q2')||{}).value||'', q3:($('q3')||{}).value||''},
     events:s.schedule.map(e=>({day:e.day,type:e.type,choice:e.choice||null})),

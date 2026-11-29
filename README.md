@@ -1,6 +1,6 @@
 # Bank Manager — classroom simulation
 
-A single-page game (`index.html`). Students manage Harborview Bank for N days. Each day they adjust the balance sheet, preview the result, and submit. Events arrive every few days, and depositor confidence can turn into a run. There is no server and no build step.
+A single-page game (`index.html`). Students name their bank and manage it for N days. Each day they adjust the balance sheet, preview the result, and submit. Every lever, regulation and event has a **?** button that opens a short explainer tied to Lectures 9–10 (Bank Management, Bank Regulations) and Mishkin. Events arrive every few days, and depositor confidence can turn into a run. There is no server and no build step.
 
 ## 1. Put it on GitHub Pages
 
@@ -16,7 +16,7 @@ Add these to the link you give students, e.g.
 
 | Parameter | Values | Default | What it changes |
 |---|---|---|---|
-| `class` | any text | empty | Pre-fills the class code (useful for sections/treatments) |
+| `class` | any text | empty | Silently tags each submission (e.g. section or treatment); students don't see it |
 | `days` | 15–120 | 60 | Length of the game; event timing scales with it |
 | `seed` | integer or `random` | 20261105 | Same seed = same events and same random draws for everyone |
 | `insurance` | `standard`, `full`, `none` | `standard` | Share of deposits that are insured (500/300, 800/0, 0/800) |
@@ -38,11 +38,11 @@ function doPost(e) {
 
   // one row per student game
   let res = ss.getSheetByName('results') || ss.insertSheet('results');
-  if (res.getLastRow() === 0) res.appendRow(['received','student','name','class','attempt','seed','days','insurance','cb','stigma','news',
-    'outcome','fail_day','profit','roe','score','fines','forced_loss','min_conf','breach_days','q1','q2','q3']);
+  if (res.getLastRow() === 0) res.appendRow(['received','student','name','bank','class','attempt','seed','days','insurance','cb','stigma','news',
+    'outcome','fail_day','profit','owners_gain','owners_stake','raised','roe','score','fines','forced_loss','min_conf','breach_days','q1','q2','q3']);
   const s = d.summary, p = d.params;
-  res.appendRow([new Date(), d.student, d.name, d.cls, d.attempt, p.seed, p.days, p.insurance, p.cb, p.stigma, p.news,
-    s.outcome, s.failDay, s.profit, s.roe, s.score, s.fines, s.forcedLoss, s.minConf, s.breachDays,
+  res.appendRow([new Date(), d.student, d.name, d.bank, d.cls, d.attempt, p.seed, p.days, p.insurance, p.cb, p.stigma, p.news,
+    s.outcome, s.failDay, s.profit, s.gain, s.own, s.raised, s.roe, s.score, s.fines, s.forcedLoss, s.minConf, s.breachDays,
     d.reflection.q1, d.reflection.q2, d.reflection.q3]);
 
   // one row per student-day (long format, ready for Stata)
@@ -68,4 +68,4 @@ Notes:
 
 ## 4. Tuning
 
-All economic parameters are in the `CFG` object near the top of the script (initial balance sheet, regulatory minimums, fines, fire-sale discounts, panic sensitivity). The scheduled events are in `EVENT_PLAN` (day out of 60, event type), and the text and choices for each event are in `EVENTS`.
+All economic parameters are in the `CFG` object (including the loan-sale signal `saleVisible`/`salePerPt`/`saleMaxHit` and share pricing `costEquity`/`roeWindow`/`pbMin`/`pbMax`/`eqDelay`) near the top of the script (initial balance sheet, regulatory minimums, fines, fire-sale discounts, panic sensitivity). The scheduled events are in `EVENT_PLAN` (day out of 60, event type), and the text and choices for each event are in `EVENTS`. The concept explainers are in `CONCEPTS`; edit them to match your slides.
