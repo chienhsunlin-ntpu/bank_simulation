@@ -52,11 +52,10 @@ function doPost(e) {
   // one row per student game
   let res = ss.getSheetByName('results') || ss.insertSheet('results');
   if (res.getLastRow() === 0) res.appendRow(['received','student','name','bank','class','attempt','seed','days','insurance','cb','stigma','news',
-    'outcome','fail_day','profit','owners_gain','owners_stake','raised','roe','score','fines','forced_loss','min_conf','breach_days','q1','q2','q3']);
+    'outcome','fail_day','profit','owners_gain','owners_stake','raised','roe','score','fines','forced_loss','min_conf','breach_days']);
   const s = d.summary, p = d.params;
   res.appendRow([new Date(), d.student, d.name, d.bank, d.cls, d.attempt, p.seed, p.days, p.insurance, p.cb, p.stigma, p.news,
-    s.outcome, s.failDay, s.profit, s.gain, s.own, s.raised, s.roe, s.score, s.fines, s.forcedLoss, s.minConf, s.breachDays,
-    d.reflection.q1, d.reflection.q2, d.reflection.q3]);
+    s.outcome, s.failDay, s.profit, s.gain, s.own, s.raised, s.roe, s.score, s.fines, s.forcedLoss, s.minConf, s.breachDays]);
 
   // one row per student-day (long format, ready for Stata)
   let daily = ss.getSheetByName('daily') || ss.insertSheet('daily');

@@ -1375,7 +1375,6 @@ function renderLog(){
 /* ---------- end ---------- */
 function showEnd(){
   const s=G.s, sm=summary(s,G.hist);
-  const keep = ['q1','q2','q3'].map(id=>($(id)||{}).value||'');   // survive a language switch
   G.summary=sm; if(!G.finished) G.finished=new Date().toISOString();
   modalMode = null; $('modal').classList.add('hidden');
   $('game').classList.add('hidden'); const el=$('end'); el.classList.remove('hidden');
@@ -1411,9 +1410,12 @@ function showEnd(){
       `賤價拋售損失 = 出售放款時支付的折價，加上現金用罄時緊急出售資產的損失。分數 = 原股東的利得：其剩餘持股比例 × 期末股東權益 − 其初始的 ${fm(s.eq0)} 百萬元。若沒有增資，分數就等於銀行獲利；以低於每股淨值的價格增資會稀釋分數。若銀行倒閉，原股東將損失全部投入（−${fm(s.eq0)} 百萬元）。`)}</p>
     <div class="panel" style="margin:14px 0"><h2>${T('Your bank over time','你的銀行歷程')}</h2><div class="charts" id="endCharts"></div></div>
     <div class="panel"><h2>${T('Reflection','反思問題')}</h2>
-      <div class="field"><label for="q1">${T('1. What was the most dangerous moment for your bank? What caused it: real losses, or other people\'s behavior?','1. 你的銀行最危險的時刻是什麼時候？原因是什麼：實際的損失，還是其他人的行為？')}</label><textarea id="q1"></textarea></div>
-      <div class="field"><label for="q2">${T('2. Did any depositors withdraw even though the bank was still healthy? Why would a rational depositor do that?','2. 是否有存款人在銀行仍然健全時就提款？為什麼理性的存款人會這麼做？')}</label><textarea id="q2"></textarea></div>
-      <div class="field"><label for="q3">${T('3. If you were the regulator, which one rule or policy would you change to make banks like yours safer? What could go wrong with it?','3. 如果你是主管機關，你會修改哪一項規定或政策，讓像你這樣的銀行更安全？這項改變可能帶來什麼問題？')}</label><textarea id="q3"></textarea></div>
+      <ol style="margin:0 0 14px;padding-left:1.4em;line-height:1.6">
+        <li>${T('How did you run your bank? What was your overall strategy?','你是怎麼經營你的銀行的？你的整體策略是什麼？')}</li>
+        <li>${T('What was the most dangerous moment for your bank? How did you handle it?','你的銀行最危險的時刻是什麼時候？你是怎麼處理的？')}</li>
+        <li>${T('Did any depositors withdraw even though your bank was still healthy? Why might a rational depositor do that?','是否有存款人在你的銀行仍然健全時就提款？為什麼理性的存款人可能會這麼做？')}</li>
+        <li>${T('What would happen if the government made the rules stricter (e.g., higher minimum ratios or larger fines)? Would that mainly cut your profit, or would it help keep your bank from failing?','如果政府把規定訂得更嚴格（例如提高最低比率或加重罰鍰），會發生什麼事？這主要會壓縮你的獲利，還是有助於避免你的銀行倒閉？')}</li>
+      </ol>
       <div class="btnrow" style="justify-content:flex-start;flex-wrap:wrap">
         ${PARAMS.endpoint?`<button class="primary" id="sendBtn">${T('Submit results','送出結果')}</button>`:''}
         <button id="dlBtn">${T('Download my data','下載我的資料')}</button>
@@ -1421,7 +1423,6 @@ function showEnd(){
       </div>
       <p class="note" id="sendNote"></p>
     </div>`;
-  ['q1','q2','q3'].forEach((id,i)=>{ $(id).value = keep[i]; });
   el.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.lang===LANG)));
   renderCharts($('endCharts')); renderSendNote();
   $('dlBtn').onclick = ()=>{ const blob=new Blob([JSON.stringify(payload(),null,1)],{type:'application/json'});
@@ -1440,7 +1441,6 @@ function payload(){
   const s=G.s;
   return { version:2, lang:LANG, student:G.student, name:G.name, bank:G.s.bank, cls:G.cls, attempt:G.attempt, started:G.started, finished:G.finished,
     params:s.params, summary:G.summary,
-    reflection:{q1:($('q1')||{}).value||'', q2:($('q2')||{}).value||'', q3:($('q3')||{}).value||''},
     events:s.schedule.map(e=>({day:e.day,type:e.type,choice:e.choice||null})),
     days:G.log.map(l=>Object.assign({day:l.day, event:l.event?l.event.type:'', choice:l.event?l.event.choice:''},
       prefix('a_',l.actions), prefix('r_',l.rep), prefix('s_',l.snap))) };
