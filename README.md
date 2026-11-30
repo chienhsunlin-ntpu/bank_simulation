@@ -1,6 +1,6 @@
 # Bank Manager — classroom simulation
 
-A single-page game (`index.html`). Students name their bank and manage it for N days. Each day they adjust the balance sheet, preview the result, and submit. Every lever, regulation and event has a **?** button that opens a short explainer tied to Lectures 9–10 (Bank Management, Bank Regulations) and Mishkin. Events arrive every few days, and depositor confidence can turn into a run. There is no server and no build step.
+A single-page game (`index.html`). Students name their bank and manage it for N days. Each day they adjust the balance sheet, preview the result, and submit. Every lever, regulation and event has a **?** button that opens a short explainer on the underlying concept (bank management and bank regulation, following Mishkin). Events arrive every few days, and depositor confidence can turn into a run. There is no server and no build step.
 
 ## 1. Put it on GitHub Pages
 
@@ -24,8 +24,21 @@ Add these to the link you give students, e.g.
 | `stigma` | `on`, `off` | `on` | Whether borrowing from the central bank hurts confidence |
 | `news` | `slow`, `normal`, `fast` | `normal` | How strongly rumors and others' withdrawals spread |
 | `submit` | Apps Script URL | none | Turns on the **Submit results** button (see below) |
+| `lang` | `en`, `zh` | `en` | Starting language (English or Traditional Chinese, Taiwan usage). Students can switch at any time with the EN / 中文 toggle, and their choice is remembered. Submitted data always records event choices in English, plus a `lang` field |
 
-Calibration check: 20 seeds × 3 scripted strategies (passive, sensible, aggressive). Deposit insurance, news speed and central bank lending each change survival and profit in the expected direction. Combining no insurance, fast news and no central bank produces runs even for the sensible strategy.
+Calibration check (scripted players, default settings unless noted):
+- **Careful play wins.** A player that previews each day's plan and keeps every rule with a margin survives with about +$8M (annualized ROE about 7%), no fines and no run. This held on two seeds, and also with no insurance, fast news and no central bank (+$7.6M): good liquidity management prevents a run even in the harshest economy.
+- **Careless play is punished, and harder in the harsh economy.** A player that does nothing, or one that funds loans by selling bonds and lets liquidity slide, loses money from fines and fire sales, and the do-nothing player is closed for depending on the central bank (day 37). An aggressive player (maximum loans, maximum wholesale funding, deposit rate below market) is closed for low capital around day 25. With no insurance, fast news and no central bank, every one of these careless players fails by about day 32.
+- **Rate hikes hurt bond holders.** The two scheduled rate hikes cut equity by several million through bond prices, so a bank holding many bonds earns noticeably less.
+
+### How a bank fails
+
+The game ends early in one of four ways. The code in brackets is the `outcome` value in the submitted data; a bank that lasts all N days is `survived`.
+
+- **Illiquid** (`illiquid`): withdrawals exceed cash even after emergency bond sales, central bank lending and loan fire sales.
+- **Insolvent** (`insolvent`): losses push equity to zero or below.
+- **Closed for low capital** (`closed`): the capital ratio is below the minimum 5 days in a row, or below 5% on any day (prompt corrective action).
+- **Closed for depending on the central bank** (`lolr`): when cash runs out, the central bank lends automatically, but if the bank needs these emergency loans 5 days in a row, the regulator closes it. The lender of last resort is meant to carry a bank through a temporary run, not to keep it alive indefinitely. A red countdown appears in the Regulation panel once the streak starts. Borrowing the student chooses with the central bank lever does not count toward the 5 days. This rule only applies when `cb=on`.
 
 ## 3. Optional: collect results in a Google Sheet
 
@@ -68,4 +81,4 @@ Notes:
 
 ## 4. Tuning
 
-All economic parameters are in the `CFG` object (including the loan-sale signal `saleVisible`/`salePerPt`/`saleMaxHit` and share pricing `costEquity`/`roeWindow`/`pbMin`/`pbMax`/`eqDelay`) near the top of the script (initial balance sheet, regulatory minimums, fines, fire-sale discounts, panic sensitivity). The scheduled events are in `EVENT_PLAN` (day out of 60, event type), and the text and choices for each event are in `EVENTS`. The concept explainers are in `CONCEPTS`; edit them to match your slides.
+All economic parameters are in the `CFG` object (including the loan-sale signal `saleVisible`/`salePerPt`/`saleMaxHit` and share pricing `costEquity`/`roeWindow`/`pbMin`/`pbMax`/`eqDelay`) near the top of the script (initial balance sheet, regulatory minimums, fines, closure rules `closeCap`/`maxCapBreachDays`/`maxEmergDays`, fire-sale discounts, panic sensitivity). The scheduled events are in `EVENT_PLAN` (day out of 60, event type), and the text and choices for each event are in `EVENTS`. The concept explainers are in `CONCEPTS`; edit them to match your slides.

@@ -27,7 +27,7 @@
 }
 *{box-sizing:border-box}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans",system-ui,sans-serif;font-size:15px;line-height:1.45}
+body{background:var(--bg);color:var(--ink);font-family:"IBM Plex Sans","Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;font-size:15px;line-height:1.45}
 .num,td.n,.mono{font-family:"IBM Plex Mono",ui-monospace,monospace;font-variant-numeric:tabular-nums}
 .hidden{display:none !important}
 .screen{max-width:1320px;margin:0 auto;padding:16px}
@@ -160,6 +160,12 @@ table.map td{padding:5px 4px;border-bottom:1px solid var(--line);vertical-align:
 .chip:hover{border-color:var(--accent)}
 .learn{background:transparent;border:none;color:var(--accent);padding:4px 0;font-weight:600}
 .outcome.ok{color:var(--good)} .outcome.no{color:var(--bad)}
+/* language switch */
+.introhead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.lang{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;background:var(--panel);flex:none}
+.lang button{border:none;border-radius:0;background:transparent;padding:5px 12px;font-size:.8rem;color:var(--muted)}
+.lang button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink);font-weight:600}
+:lang(zh) body{line-height:1.6}
 </style>
 </head>
 <body>
@@ -167,17 +173,18 @@ table.map td{padding:5px 4px;border-bottom:1px solid var(--line);vertical-align:
 
 <!-- ===================== INTRO ===================== -->
 <section id="intro" class="screen">
-  <h1>Bank Manager</h1>
-  <p style="color:var(--muted);max-width:760px">You have just been appointed manager of a commercial bank. Run it for <b><span class="daysN">60</span> days</b>: earn profits for shareholders, stay within the regulator's rules, and keep the bank alive through whatever the market throws at you.</p>
+  <div class="introhead"><h1 data-i18n="appTitle">Bank Manager</h1>
+    <div class="lang" role="group" aria-label="Language / 語言"><button data-lang="en">EN</button><button data-lang="zh">中文</button></div></div>
+  <p style="color:var(--muted);max-width:760px" data-i18n="introLead"></p>
   <div class="intro-grid">
     <div class="panel" id="rules"></div>
     <div class="panel">
-      <h2>Start</h2>
-      <div class="field"><label for="sid">Student ID</label><input type="text" id="sid" autocomplete="off"></div>
-      <div class="field"><label for="sname">Name (optional)</label><input type="text" id="sname" autocomplete="off"></div>
-      <div class="field"><label for="bname">Name your bank</label><input type="text" id="bname" autocomplete="off" maxlength="40" placeholder="Harborview Bank"></div>
+      <h2 data-i18n="start">Start</h2>
+      <div class="field"><label for="sid" data-i18n="sid">Student ID</label><input type="text" id="sid" autocomplete="off"></div>
+      <div class="field"><label for="sname" data-i18n="sname">Name (optional)</label><input type="text" id="sname" autocomplete="off"></div>
+      <div class="field"><label for="bname" data-i18n="bname">Name your bank</label><input type="text" id="bname" autocomplete="off" maxlength="40" placeholder="Harborview Bank"></div>
       <div class="btnrow" style="justify-content:flex-start">
-        <button class="primary" id="startBtn">Start new game</button>
+        <button class="primary" id="startBtn" data-i18n="startBtn">Start new game</button>
         <button id="resumeBtn" class="hidden">Resume saved game</button>
       </div>
       <p class="note" id="setupNote"></p>
@@ -190,34 +197,35 @@ table.map td{padding:5px 4px;border-bottom:1px solid var(--line);vertical-align:
   <header class="topbar">
     <div class="brand" id="brand">Your bank</div>
     <div id="stats" style="display:flex;flex-wrap:wrap;gap:10px 18px"></div>
-    <button id="helpBtn" class="ghost" title="Rules">Rules</button>
+    <button id="helpBtn" class="ghost" data-i18n="rulesBtn">Rules</button>
+    <div class="lang" role="group" aria-label="Language / 語言"><button data-lang="en">EN</button><button data-lang="zh">中文</button></div>
   </header>
   <div class="layout">
     <div class="panel">
-      <h2>Balance sheet <span class="sub">· $ millions</span><button class="info" data-concept="balance" aria-label="Learn: the bank balance sheet">?</button></h2>
+      <h2><span data-i18n="bsTitle">Balance sheet</span><button class="info" data-concept="balance" aria-label="Learn: the bank balance sheet">?</button></h2>
       <table id="bs"></table>
-      <p class="note">“End of today” is the expected position if your decisions are submitted and nothing unexpected happens. Actual results include random deposit movements and hidden surprises.</p>
+      <p class="note" data-i18n="bsNote"></p>
     </div>
     <div class="panel">
-      <h2>Today's decisions</h2>
+      <h2 data-i18n="decTitle">Today's decisions</h2>
       <div id="levers"></div>
       <div id="errors" class="errors"></div>
-      <div class="btnrow"><button id="resetBtn" class="ghost">Reset</button><button id="submitBtn" class="primary">Submit day</button></div>
+      <div class="btnrow"><button id="resetBtn" class="ghost" data-i18n="resetBtn">Reset</button><button id="submitBtn" class="primary">Submit day</button></div>
     </div>
     <div class="panel">
-      <h2>Regulation</h2>
+      <h2 data-i18n="regTitle">Regulation</h2>
       <div id="regs"></div>
-      <h2 style="margin-top:16px">Depositor confidence<button class="info" data-concept="confidence" aria-label="Learn: bank runs">?</button></h2>
+      <h2 style="margin-top:16px"><span data-i18n="confTitle">Depositor confidence</span><button class="info" data-concept="confidence" aria-label="Learn: bank runs">?</button></h2>
       <div id="conf"></div>
-      <h2 style="margin-top:16px">Expected today</h2>
+      <h2 style="margin-top:16px" data-i18n="expTitle">Expected today</h2>
       <table class="flows" id="flows"></table>
     </div>
     <div class="panel wide">
-      <h2>History</h2>
+      <h2 data-i18n="histTitle">History</h2>
       <div class="charts" id="charts"></div>
     </div>
     <div class="panel wide2">
-      <h2>News &amp; log</h2>
+      <h2 data-i18n="logTitle">News &amp; log</h2>
       <ul id="log"></ul>
     </div>
   </div>
@@ -232,6 +240,17 @@ table.map td{padding:5px 4px;border-bottom:1px solid var(--line);vertical-align:
 
 <script>
 "use strict";
+/* ---------- language: English (default) / Traditional Chinese, Taiwan usage ---------- */
+// ?lang=zh or ?lang=en in the URL overrides the student's last choice.
+const LANG_KEY = 'bank_lang';
+let LANG = (()=>{ const q=new URLSearchParams(location.search).get('lang');
+  if(q==='en'||q==='zh') return q;
+  try{ const v=localStorage.getItem(LANG_KEY); if(v==='en'||v==='zh') return v; }catch(e){}
+  return 'en'; })();
+const B = (en, zh) => ({en, zh});                  // text kept in both languages (log entries, choice labels)
+const T = (en, zh) => LANG==='zh' ? zh : en;      // text in the current language
+const tr = x => x==null ? '' : (typeof x==='object' ? (x[LANG]!=null ? x[LANG] : x.en) : String(x));
+const enOf = x => (x && typeof x==='object') ? x.en : x;   // data exports stay in English
 /* =====================================================================
    ENGINE START  (no DOM access in this block)
    ===================================================================== */
@@ -246,6 +265,7 @@ const CFG = {
   newLoanSpread: 3.5, wsSpread: 0.5, cbSpread: 1.0,
   minCap: 10, minLiq: 100, minRes: 3,
   fine: 0.15, closeCap: 5, maxCapBreachDays: 5,
+  maxEmergDays: 5,      // emergency central bank loans needed this many days in a row: the regulator closes the bank
   fireDisc: 0.15, freezeDisc: 0.30,
   saleVisible: 10, salePerPt: 5, saleMaxHit: 10,   // loan sales above $10M are seen by the market: −1 confidence per $5M, max −10
   bondSellCost: 0.002, freezeBondCost: 0.03, emergBondCost: 0.01,
@@ -334,84 +354,96 @@ function makeSchedule(p){
 
 const fm = (x,d=1) => (x<0?'−':'') + Math.abs(x).toFixed(d);
 
+const bankName = s => s.bank || T('your bank','你的銀行');
 const EVENTS = {
   TAX: {
-    kicker:'Advance notice', title:'Corporate tax payments are coming',
+    kicker:B('Advance notice','事前通知'), title:B('Corporate tax payments are coming','企業繳稅期即將到來'),
     prep:(s,m)=>({amt: deposits(s)*(0.03+0.015*m), due: Math.min(s.day+4, s.days)}),
-    body:(s,d)=>`Business customers must pay their quarterly taxes on <b>day ${d.due}</b>. Expect about <b>$${fm(d.amt)}M</b> of deposits to leave the bank that day. This is a normal, predictable outflow, not a sign of trouble.`,
-    choices:(s,d)=>[{label:'Noted', desc:'Plan your cash for that day.', apply:(s)=>{ s.pending.push({day:d.due, amount:d.amt, from:'all', label:'Tax payments'}); }}]
+    body:(s,d)=>T(`Business customers must pay their quarterly taxes on <b>day ${d.due}</b>. Expect about <b>$${fm(d.amt)}M</b> of deposits to leave the bank that day. This is a normal, predictable outflow, not a sign of trouble.`,
+      `企業客戶必須在<b>第 ${d.due} 天</b>繳納稅款，預計當天約有 <b>${fm(d.amt)} 百萬元</b>的存款流出。這是正常、可預期的資金流出，並不代表銀行出了問題。`),
+    choices:(s,d)=>[{label:B('Noted','了解'), desc:T('Plan your cash for that day.','請預先為那一天準備好現金。'), apply:(s)=>{ s.pending.push({day:d.due, amount:d.amt, from:'all', label:'Tax payments'}); }}]
   },
   LOAN_OPP: {
-    kicker:'Business opportunity', title:'A property developer wants a large loan',
+    kicker:B('Business opportunity','業務機會'), title:B('A property developer wants a large loan','一家建商想申請大額放款'),
     prep:(s,m)=>({amt: Math.round(40+20*m), rate: s.r+5.5}),
-    body:(s,d)=>`A developer asks for a <b>$${d.amt}M</b> loan at <b>${fm(d.rate,2)}%</b>, well above your usual loan rate. The project is profitable if it succeeds, but property loans are riskier than your typical book. The money leaves your cash account today.`,
+    body:(s,d)=>T(`A developer asks for a <b>$${d.amt}M</b> loan at <b>${fm(d.rate,2)}%</b>, well above your usual loan rate. The project is profitable if it succeeds, but property loans are riskier than your typical book. The money leaves your cash account today.`,
+      `一家建商向你申請 <b>${d.amt} 百萬元</b>的放款，利率 <b>${fm(d.rate,2)}%</b>，遠高於你平常的放款利率。建案若成功，這筆放款獲利可觀，但不動產放款的風險高於你一般的放款組合。款項今天就會從你的現金撥出。`),
     choices:(s,d)=>[
-      {label:`Lend the full $${d.amt}M`, desc:'Highest return, highest risk and liquidity drain.', apply:(s)=>{ grantLoan(s,d.amt,d.rate); s.hidden.push({day:s.day+12, type:'oppDefault', prob:0.3, loss:d.amt*0.35, label:'developer loan'}); }},
-      {label:`Lend half ($${Math.round(d.amt/2)}M)`, desc:'Share the deal with another bank.', apply:(s)=>{ grantLoan(s,d.amt/2,d.rate); s.hidden.push({day:s.day+12, type:'oppDefault', prob:0.3, loss:d.amt/2*0.35, label:'developer loan'}); }},
-      {label:'Decline', desc:'Keep your balance sheet as it is.', apply:()=>{}}
+      {label:B(`Lend the full $${d.amt}M`,`全額貸放 ${d.amt} 百萬元`), desc:T('Highest return, highest risk and liquidity drain.','報酬最高，但風險最高，也最消耗流動性。'), apply:(s)=>{ grantLoan(s,d.amt,d.rate); s.hidden.push({day:s.day+12, type:'oppDefault', prob:0.3, loss:d.amt*0.35, label:'developer loan'}); }},
+      {label:B(`Lend half ($${Math.round(d.amt/2)}M)`,`貸放一半（${Math.round(d.amt/2)} 百萬元）`), desc:T('Share the deal with another bank.','與另一家銀行聯合承作。'), apply:(s)=>{ grantLoan(s,d.amt/2,d.rate); s.hidden.push({day:s.day+12, type:'oppDefault', prob:0.3, loss:d.amt/2*0.35, label:'developer loan'}); }},
+      {label:B('Decline','婉拒'), desc:T('Keep your balance sheet as it is.','維持資產負債表現狀。'), apply:()=>{}}
     ]
   },
   RATE_HIKE: {
-    kicker:'Central bank', title:'Policy interest rate raised',
+    kicker:B('Central bank','中央銀行'), title:B('Policy interest rate raised','央行升息'),
     prep:(s,m)=>({d: [0.5,0.75,0.75,1.0][Math.floor(m*4)]}),
-    body:(s,d)=>`The central bank raises its policy rate by <b>${fm(d.d,2)} points</b> to ${fm(s.r+d.d,2)}%. Existing bonds pay old, lower coupons, so their market price falls by about <b>${fm(CFG.bondDur*d.d,1)}%</b>. Competing banks raise deposit rates by about ${fm(0.7*d.d,2)} points; if you don't follow, deposits will drift away. New loans will earn more.`,
-    choices:(s,d)=>[{label:'Continue', desc:'', apply:(s)=>{ s.r+=d.d; s.comp+=0.7*d.d; s.bondPrice*=1-CFG.bondDur*d.d/100; }}]
+    body:(s,d)=>T(`The central bank raises its policy rate by <b>${fm(d.d,2)} points</b> to ${fm(s.r+d.d,2)}%. Existing bonds pay old, lower coupons, so their market price falls by about <b>${fm(CFG.bondDur*d.d,1)}%</b>. Competing banks raise deposit rates by about ${fm(0.7*d.d,2)} points; if you don't follow, deposits will drift away. New loans will earn more.`,
+      `央行將政策利率調升 <b>${fm(d.d,2)} 個百分點</b>，至 ${fm(s.r+d.d,2)}%。既有債券的票面利率仍停留在較低的舊水準，因此市價約下跌 <b>${fm(CFG.bondDur*d.d,1)}%</b>。同業將存款利率調高約 ${fm(0.7*d.d,2)} 個百分點；你若不跟進，存款會逐漸流失。新承作的放款收益則會提高。`),
+    choices:(s,d)=>[{label:B('Continue','繼續'), desc:'', apply:(s)=>{ s.r+=d.d; s.comp+=0.7*d.d; s.bondPrice*=1-CFG.bondDur*d.d/100; }}]
   },
   BIG_CLIENT: {
-    kicker:'Client relations', title:'Your largest corporate depositor is leaving',
+    kicker:B('Client relations','客戶關係'), title:B('Your largest corporate depositor is leaving','你最大的企業存款戶要離開了'),
     prep:(s,m)=>({amt: Math.min(30+15*m, deposits(s)*0.08)}),
-    body:(s,d)=>`A technology firm holding <b>$${fm(d.amt)}M</b> in uninsured deposits has been offered a better deal elsewhere and plans to move its money.`,
+    body:(s,d)=>T(`A technology firm holding <b>$${fm(d.amt)}M</b> in uninsured deposits has been offered a better deal elsewhere and plans to move its money.`,
+      `一家科技公司在你這裡有 <b>${fm(d.amt)} 百萬元</b>的未受保存款。其他銀行開出了更好的條件，它打算把資金移走。`),
     choices:(s,d)=>[
-      {label:'Let them go today', desc:`$${fm(d.amt)}M leaves today.`, apply:(s)=>{ s.pending.push({day:s.day, amount:d.amt, from:'U', label:'Corporate client exit'}); }},
-      {label:'Match their offer', desc:'They stay, but you pay 2.5 points extra on their balance for the rest of the game.', apply:(s)=>{ s.premium += d.amt*2.5; }},
-      {label:'Ask them to move it gradually', desc:'Outflow spread over 5 days, but word gets around.', apply:(s)=>{ for(let k=0;k<5;k++) s.pending.push({day:s.day+k, amount:d.amt/5, from:'U', label:'Corporate client exit'}); s.conf-=3; }}
+      {label:B('Let them go today','讓客戶今天就離開'), desc:T(`$${fm(d.amt)}M leaves today.`,`今天流出 ${fm(d.amt)} 百萬元。`), apply:(s)=>{ s.pending.push({day:s.day, amount:d.amt, from:'U', label:'Corporate client exit'}); }},
+      {label:B('Match their offer','比照對方條件'), desc:T('They stay, but you pay 2.5 points extra on their balance for the rest of the game.','客戶留下，但在遊戲剩下的期間，你必須對這筆存款多付 2.5 個百分點的利息。'), apply:(s)=>{ s.premium += d.amt*2.5; }},
+      {label:B('Ask them to move it gradually','請客戶分批移轉'), desc:T('Outflow spread over 5 days, but word gets around.','資金分 5 天流出，但消息會傳開。'), apply:(s)=>{ for(let k=0;k<5;k++) s.pending.push({day:s.day+k, amount:d.amt/5, from:'U', label:'Corporate client exit'}); s.conf-=3; }}
     ]
   },
   RUMOR: {
-    kicker:'Social media', title:'A post claims your bank is in trouble',
+    kicker:B('Social media','社群媒體'), title:B('A post claims your bank is in trouble','網路貼文聲稱你的銀行出了問題'),
     prep:(s,m)=>({h: (10+6*m)*newsMult(s)}),
-    body:(s,d)=>`A widely shared post says ${s.bank||'your bank'} is “about to fail.” There is no new information behind it, but depositors are reading it. ${s.params.news==='fast'?'News spreads very fast in this market.':s.params.news==='slow'?'News spreads slowly in this market.':''} How do you respond?`,
+    body:(s,d)=>T(`A widely shared post says ${bankName(s)} is “about to fail.” There is no new information behind it, but depositors are reading it. ${s.params.news==='fast'?'News spreads very fast in this market.':s.params.news==='slow'?'News spreads slowly in this market.':''} How do you respond?`,
+      `一則廣為流傳的貼文說${bankName(s)}「快倒了」。這則貼文背後沒有任何新資訊，但存款人都看到了。${s.params.news==='fast'?'在這個市場，消息傳得非常快。':s.params.news==='slow'?'在這個市場，消息傳得很慢。':''}你要如何回應？`),
     choices:(s,d)=>[
-      {label:'Stay silent', desc:'Let the rumor burn out on its own.', apply:(s)=>{ s.conf-=d.h*1.25; rumorMod(s); }},
-      {label:'Issue a reassuring statement', desc:`“${s.bank||'Our bank'} is safe and sound.” Works best if it is believable.`, apply:(s)=>{ const g=regs(s); s.conf -= (g.cap>=12 && g.liq>=110) ? d.h*0.4 : d.h*1.8; rumorMod(s); }},
-      {label:'Publish detailed balance sheet data', desc:'Let depositors judge the facts for themselves.', apply:(s)=>{ const c=s.conf-d.h; s.conf = c + 0.7*(confTarget(s)-c); rumorMod(s); }}
+      {label:B('Stay silent','保持沉默'), desc:T('Let the rumor burn out on its own.','讓謠言自行平息。'), apply:(s)=>{ s.conf-=d.h*1.25; rumorMod(s); }},
+      {label:B('Issue a reassuring statement','發表安定人心的聲明'), desc:T(`“${s.bank||'Our bank'} is safe and sound.” Works best if it is believable.`,`「${s.bank||'本行'}經營穩健、安全無虞。」聲明要讓人相信才有效。`), apply:(s)=>{ const g=regs(s); s.conf -= (g.cap>=12 && g.liq>=110) ? d.h*0.4 : d.h*1.8; rumorMod(s); }},
+      {label:B('Publish detailed balance sheet data','公布詳細的資產負債資料'), desc:T('Let depositors judge the facts for themselves.','讓存款人根據事實自行判斷。'), apply:(s)=>{ const c=s.conf-d.h; s.conf = c + 0.7*(confTarget(s)-c); rumorMod(s); }}
     ]
   },
   STRESS: {
-    kicker:'Regulator', title:'Supervisory stress period',
+    kicker:B('Regulator','主管機關'), title:B('Supervisory stress period','監理壓力期間'),
     prep:(s,m)=>({until: s.day+9}),
-    body:(s,d)=>`Worried about the economy, the regulator raises the minimum capital ratio by <b>1.5 points</b> (to ${fm(CFG.minCap+1.5,1)}%) until <b>day ${d.until}</b>.`,
-    choices:(s,d)=>[{label:'Continue', desc:'', apply:(s)=>{ s.mods.push({type:'capAdd', value:1.5, from:s.day, until:d.until}); }}]
+    body:(s,d)=>T(`Worried about the economy, the regulator raises the minimum capital ratio by <b>1.5 points</b> (to ${fm(CFG.minCap+1.5,1)}%) until <b>day ${d.until}</b>.`,
+      `主管機關擔心經濟情勢，將最低資本適足率調高 <b>1.5 個百分點</b>（至 ${fm(CFG.minCap+1.5,1)}%），直到<b>第 ${d.until} 天</b>為止。`),
+    choices:(s,d)=>[{label:B('Continue','繼續'), desc:'', apply:(s)=>{ s.mods.push({type:'capAdd', value:1.5, from:s.day, until:d.until}); }}]
   },
   CREDIT: {
-    kicker:'Credit risk', title:'A major borrower cannot repay',
+    kicker:B('Credit risk','信用風險'), title:B('A major borrower cannot repay','一家大型借款戶無力還款'),
     prep:(s,m)=>({loss: s.loans*(0.005+0.007*m)}),
-    body:(s,d)=>`A large manufacturing borrower is in financial distress. Your analysts estimate a loss of about <b>$${fm(d.loss)}M</b>. How do you handle it?`,
+    body:(s,d)=>T(`A large manufacturing borrower is in financial distress. Your analysts estimate a loss of about <b>$${fm(d.loss)}M</b>. How do you handle it?`,
+      `一家大型製造業借款戶陷入財務困境。你的分析師估計損失約 <b>${fm(d.loss)} 百萬元</b>。你要如何處理？`),
     choices:(s,d)=>[
-      {label:'Recognize the loss now', desc:'Take the hit to equity today and disclose it.', apply:(s)=>{ s.loans-=d.loss; s.conf-=4; }},
-      {label:'Restructure quietly', desc:'Extend the loan and hope it recovers. Nothing is booked today.', apply:(s)=>{ s.hidden.push({day:s.day+8, type:'audit', prob:0.6, loss:d.loss*1.4, label:'restructured loan'}); }},
-      {label:'Sell the exposure to a distressed-debt fund', desc:'Get cash now at 50 cents on the dollar.', apply:(s)=>{ const x=Math.min(s.loans, d.loss*2.5); s.loans-=x; s.cash+=x*0.5; s.conf-=2; }}
+      {label:B('Recognize the loss now','立即認列損失'), desc:T('Take the hit to equity today and disclose it.','今天就從股東權益認列這筆損失，並公開揭露。'), apply:(s)=>{ s.loans-=d.loss; s.conf-=4; }},
+      {label:B('Restructure quietly','私下展延重整'), desc:T('Extend the loan and hope it recovers. Nothing is booked today.','延長放款期限，期待借款戶好轉。今天帳上不認列任何損失。'), apply:(s)=>{ s.hidden.push({day:s.day+8, type:'audit', prob:0.6, loss:d.loss*1.4, label:'restructured loan'}); }},
+      {label:B('Sell the exposure to a distressed-debt fund','將這筆曝險賣給不良債權基金'), desc:T('Get cash now at 50 cents on the dollar.','立即以面額的五折換取現金。'), apply:(s)=>{ const x=Math.min(s.loans, d.loss*2.5); s.loans-=x; s.cash+=x*0.5; s.conf-=2; }}
     ]
   },
   CONTAGION: {
-    kicker:'Financial news', title:'Another mid-sized bank has failed',
+    kicker:B('Financial news','財經新聞'), title:B('Another mid-sized bank has failed','另一家中型銀行倒閉了'),
     prep:(s,m)=>({}),
-    body:(s,d)=>`Depositors at a bank across town could not get their money out. Customers everywhere are now asking whether their own bank is safe. For the next few days, uninsured depositors will react more strongly to any sign of weakness.`,
-    choices:(s,d)=>[{label:'Continue', desc:'', apply:(s)=>{ s.conf-=10*newsMult(s); s.mods.push({type:'sensMult', value:1.6, from:s.day, until:s.day+5}); }}]
+    body:(s,d)=>T(`Depositors at a bank across town could not get their money out. Customers everywhere are now asking whether their own bank is safe. For the next few days, uninsured depositors will react more strongly to any sign of weakness.`,
+      `城裡另一家銀行的存款人領不出錢。現在各地的客戶都在問：自己的銀行安全嗎？接下來幾天，未受保存款人對任何體質轉弱的跡象都會反應得更激烈。`),
+    choices:(s,d)=>[{label:B('Continue','繼續'), desc:'', apply:(s)=>{ s.conf-=10*newsMult(s); s.mods.push({type:'sensMult', value:1.6, from:s.day, until:s.day+5}); }}]
   },
   FREEZE: {
-    kicker:'Markets', title:'Financial markets freeze up',
+    kicker:B('Markets','金融市場'), title:B('Financial markets freeze up','金融市場凍結'),
     prep:(s,m)=>({until: s.day+5}),
-    body:(s,d)=>`Investors are hoarding cash. Until <b>day ${d.until}</b>: selling bonds costs 3% (instead of 0.2%), loans can only be sold at a <b>30%</b> discount, and wholesale lenders will not lend and will pull 15% of their funding each day.`,
-    choices:(s,d)=>[{label:'Continue', desc:'', apply:(s)=>{ s.mods.push({type:'freeze', value:1, from:s.day, until:d.until}); }}]
+    body:(s,d)=>T(`Investors are hoarding cash. Until <b>day ${d.until}</b>: selling bonds costs 3% (instead of 0.2%), loans can only be sold at a <b>30%</b> discount, and wholesale lenders will not lend and will pull 15% of their funding each day.`,
+      `投資人紛紛囤積現金。直到<b>第 ${d.until} 天</b>為止：出售債券的成本為 3%（平時為 0.2%）；放款只能以 <b>30%</b> 的折價出售；批發性融資的資金提供者不再放款，而且每天抽回 15% 的資金。`),
+    choices:(s,d)=>[{label:B('Continue','繼續'), desc:'', apply:(s)=>{ s.mods.push({type:'freeze', value:1, from:s.day, until:d.until}); }}]
   },
   RATE_CUT: {
-    kicker:'Central bank', title:'Policy interest rate cut',
+    kicker:B('Central bank','中央銀行'), title:B('Policy interest rate cut','央行降息'),
     prep:(s,m)=>({d:0.5}),
-    body:(s,d)=>`The central bank cuts its rate by <b>0.5 points</b>. Bond prices rise by about ${fm(CFG.bondDur*0.5,1)}%, and competitors lower their deposit rates slightly.`,
-    choices:(s,d)=>[{label:'Continue', desc:'', apply:(s)=>{ s.r-=d.d; s.comp-=0.35; s.bondPrice*=1+CFG.bondDur*d.d/100; }}]
+    body:(s,d)=>T(`The central bank cuts its rate by <b>0.5 points</b>. Bond prices rise by about ${fm(CFG.bondDur*0.5,1)}%, and competitors lower their deposit rates slightly.`,
+      `央行將政策利率調降 <b>0.5 個百分點</b>。債券價格約上漲 ${fm(CFG.bondDur*0.5,1)}%，同業也小幅調降存款利率。`),
+    choices:(s,d)=>[{label:B('Continue','繼續'), desc:'', apply:(s)=>{ s.r-=d.d; s.comp-=0.35; s.bondPrice*=1+CFG.bondDur*d.d/100; }}]
   }
 };
+const HIDDEN_ZH = {'developer loan':'建商放款', 'restructured loan':'展延重整的放款'};
 function saleHit(x){ return x>CFG.saleVisible ? Math.min(CFG.saleMaxHit, x/CFG.salePerPt) : 0; }
 function rumorMod(s){ s.mods.push({type:'sensMult', value:1.3, from:s.day, until:s.day+2}); }
 function grantLoan(s,x,rate){ s.loanRate=(s.loans*s.loanRate+x*rate)/(s.loans+x); s.loans+=x; s.cash-=x; }
@@ -426,13 +458,14 @@ function newGame(p){
     cash:i.cash, bondFace:i.bondFace, bondPrice:i.bondPrice, bondCoupon:i.bondCoupon,
     loans:i.loans, loanRate:i.loanRate, depI, depU, wholesale:i.wholesale, cb:i.cb,
     conf:i.conf, own:1, dprof:[], eqPending:[], raised:0, fines:0, premium:0, forcedLoss:0, mods:[], pending:[], hidden:[],
-    capBreach:0, status:'running', failReason:'', failDay:null, lastRun:0, loanDemand:0,
+    capBreach:0, emDays:0, status:'running', failReason:'', failDay:null, lastRun:0, loanDemand:0,
     schedule: makeSchedule(p), event:null };
   s.eq0 = equity(s);
   startDay(s);
   return s;
 }
 function startDay(s){
+  s.eqStart = equity(s);   // today's profit is measured from here, so news-event gains and losses count
   const rng = mulberry32(hash3(s.params.seed, s.day, 17));
   s.loanDemand = modAny(s,'freeze') ? Math.round(2+rng()*3) : Math.round(5+rng()*7);
   const ev = s.schedule.find(e=>e.day===s.day && !e.done);
@@ -442,7 +475,7 @@ function resolveEvent(s, idx){
   const ev = s.event; if(!ev) return null;
   const ch = EVENTS[ev.type].choices(s, ev.data)[idx];
   ch.apply(s); s.conf = clamp(s.conf,0,100);
-  ev.done = true; ev.choice = ch.label; s.event = null;
+  ev.done = true; ev.choice = enOf(ch.label); s.event = null;
   return ch.label;
 }
 
@@ -493,9 +526,9 @@ function applyActions(s,a){
 
 function validate(s,a){
   const errs=[]; const L=limits(s);
-  for(const k of Object.keys(L)){ if(a[k]<L[k][0]-1e-9 || a[k]>L[k][1]+1e-9) errs.push(`${k} is outside today's allowed range.`); }
+  for(const k of Object.keys(L)){ if(a[k]<L[k][0]-1e-9 || a[k]>L[k][1]+1e-9) { const lv=LEVERS.find(x=>x.k===k); const nm=lv?tr(lv.label):k; errs.push(T(`${nm} is outside today's allowed range.`,`「${nm}」超出今天允許的範圍。`)); } }
   const t = JSON.parse(JSON.stringify(s)); applyActions(t,a);
-  if(t.cash < -1e-9) errs.push(`Not enough cash for these decisions: short by $${fm(-t.cash)}M. Sell assets, borrow, or do less.`);
+  if(t.cash < -1e-9) errs.push(T(`Not enough cash for these decisions: short by $${fm(-t.cash)}M. Sell assets, borrow, or do less.`,`現金不足以執行這些決策：還差 ${fm(-t.cash)} 百萬元。請出售資產、借款，或減少動作。`));
   return errs;
 }
 
@@ -525,11 +558,11 @@ function settleDay(s, det){
       const hr = mulberry32(hash3(s.params.seed, s.day, 555))();
       if(h.type==='audit'){
         s.loans -= Math.min(s.loans,h.loss);
-        if(hr<h.prob){ s.cash -= 1.0; s.fines += 1.0; s.conf -= 15; rep.msgs.push({cls:'bad', t:`Regulators discovered the ${h.label}. You booked a $${fm(h.loss)}M loss, paid a $1.0M penalty, and the story made the news.`}); }
-        else { s.conf -= 3; rep.msgs.push({cls:'bad', t:`The ${h.label} did not recover. You booked a $${fm(h.loss)}M loss.`}); }
+        if(hr<h.prob){ s.cash -= 1.0; s.fines += 1.0; s.conf -= 15; rep.msgs.push({cls:'bad', t:B(`Regulators discovered the ${h.label}. You booked a $${fm(h.loss)}M loss, paid a $1.0M penalty, and the story made the news.`,`主管機關發現了這筆${HIDDEN_ZH[h.label]||h.label}。你認列了 ${fm(h.loss)} 百萬元的損失、繳納 1.0 百萬元罰鍰，而且這件事上了新聞。`)}); }
+        else { s.conf -= 3; rep.msgs.push({cls:'bad', t:B(`The ${h.label} did not recover. You booked a $${fm(h.loss)}M loss.`,`這筆${HIDDEN_ZH[h.label]||h.label}沒有好轉。你認列了 ${fm(h.loss)} 百萬元的損失。`)}); }
       } else if(h.type==='oppDefault'){
-        if(hr<h.prob){ s.loans -= Math.min(s.loans,h.loss); s.conf -= 3; rep.msgs.push({cls:'bad', t:`The ${h.label} went bad: $${fm(h.loss)}M loss.`}); }
-        else rep.msgs.push({cls:'', t:`The ${h.label} is performing well.`});
+        if(hr<h.prob){ s.loans -= Math.min(s.loans,h.loss); s.conf -= 3; rep.msgs.push({cls:'bad', t:B(`The ${h.label} went bad: $${fm(h.loss)}M loss.`,`這筆${HIDDEN_ZH[h.label]||h.label}出了問題：損失 ${fm(h.loss)} 百萬元。`)}); }
+        else rep.msgs.push({cls:'', t:B(`The ${h.label} is performing well.`,`這筆${HIDDEN_ZH[h.label]||h.label}表現良好。`)});
       }
     }
   }
@@ -572,9 +605,11 @@ function settleDay(s, det){
   if(!g.okRes){ rep.fines+=CFG.fine; rep.breaches.push('reserve'); }
   s.cash -= rep.fines; s.fines += rep.fines;
   if(rep.fines>0 && s.status==='running') liquidate(s, rep);
+  s.emDays = rep.emCB>0.005 ? (s.emDays||0)+1 : 0;   // lender of last resort: for a temporary run, not a permanent one
   if(s.status==='running'){
     if(equity(s)<=0){ s.status='failed'; s.failReason='insolvent'; s.failDay=s.day; }
     else if(regs(s).cap < CFG.closeCap || s.capBreach>=CFG.maxCapBreachDays){ s.status='failed'; s.failReason='closed'; s.failDay=s.day; }
+    else if(s.emDays>=CFG.maxEmergDays){ s.status='failed'; s.failReason='lolr'; s.failDay=s.day; }
   }
   // 8. confidence: pulled toward fundamentals, pushed down by visible runs (herding)
   const tgt = confTarget(s);
@@ -592,7 +627,7 @@ function liquidate(s, rep){
     if(sellB>0){ s.bondFace -= sellB/s.bondPrice; s.cash += sellB*(1-bc); rep.forced+=sellB; rep.forcedLoss+=sellB*bc; }
     if(s.cash < -1e-9 && s.params.cb){
       const avail = Math.max(0, 0.95*bondsMV(s)+0.7*s.loans-s.cb);
-      const b = Math.min(avail, -s.cash); s.cb+=b; s.cash+=b; rep.emCB=b;
+      const b = Math.min(avail, -s.cash); s.cb+=b; s.cash+=b; rep.emCB+=b;
       if(b>0 && s.params.stigma) s.conf -= 8*nm;
     }
     if(s.cash < -1e-9){
@@ -608,7 +643,7 @@ function liquidate(s, rep){
 }
 
 function stepDay(s, a, det){
-  const e0=equity(s), r0=s.raised;
+  const e0 = s.eqStart!=null ? s.eqStart : equity(s), r0=s.raised;
   applyActions(s,a);
   const rep = settleDay(s, det);
   rep.profit = equity(s) - e0 - (s.raised - r0);
@@ -646,6 +681,8 @@ const $ = id => document.getElementById(id);
 const PARAMS = readParams();
 const SAVE_KEY = 'harborview_bank_v2';
 let G = null;     // {s, hist, log, student, name, bank, cls, attempt, actions}
+let setupMsg = '', savedDay = null, modalMode = null, openConcept = null, sendState = '';
+const mon = (x,d=1) => T(`$${fm(x,d)}M`, `${fm(x,d)} 百萬元`);
 
 function readParams(){
   const q = new URLSearchParams(location.search);
@@ -663,40 +700,54 @@ function loadSaved(){ try{ const t=localStorage.getItem(SAVE_KEY); return t?JSON
 function clearSaved(){ try{ localStorage.removeItem(SAVE_KEY); }catch(e){} }
 
 const LEVERS = [
-  {k:'depRate', c:'deposits', label:'Deposit rate you pay', unit:'%', step:0.05, dp:2,
-   help:s=>`Competitors pay about ${fm(s.comp,2)}%. Paying more attracts deposits; paying less lets them drift away. Paying far above market looks desperate.`},
-  {k:'bonds', c:'bonds', label:'Buy (+) or sell (−) government bonds', unit:'$M', step:1, dp:0,
-   help:s=>`Earn about ${fm(s.r+0.25,2)}% if bought today. Easy to sell (0.2% cost), but bond prices fall when interest rates rise.`},
-  {k:'newLoans', c:'loans', label:'Make new loans', unit:'$M', step:1, dp:0,
-   help:s=>`Today's creditworthy demand: $${s.loanDemand}M at ${fm(s.r+CFG.newLoanSpread,2)}%. Your best return, but loans can't be turned back into cash quickly.`},
-  {k:'sellLoans', c:'loanSale', label:'Sell existing loans', unit:'$M', step:1, dp:0,
-   help:s=>`Raises cash today, but buyers pay only ${Math.round((1-(modAny(s,'freeze')?CFG.freezeDisc:CFG.fireDisc))*100)}¢ per $1 of loans; the difference is a loss. Sales above $${CFG.saleVisible}M are noticed and lower depositor confidence.`},
-  {k:'ws', c:'wholesale', label:'Borrow (+) or repay (−) wholesale funding', unit:'$M', step:1, dp:0,
-   help:s=>`Overnight money from other institutions at ${fm(s.r+CFG.wsSpread,2)}%. Lenders stop lending and pull their money if confidence drops below ${CFG.wsConfMin}.`},
-  {k:'cbx', c:'cb', label:'Borrow (+) or repay (−) from the central bank', unit:'$M', step:1, dp:0,
-   help:s=>s.params.cb ? `Emergency lending at ${fm(s.r+CFG.cbSpread,2)}%, backed by your bonds and loans. It must be repaid soon, so it only helps your liquidity ratio when that ratio is below 100%.${s.params.stigma?' Depositors who see you borrowing here get nervous for as long as the loan is outstanding.':''}` : 'Not available in this economy.'},
-  {k:'equity', c:'equity', label:'Issue new shares', unit:'$M', step:1, dp:0,
+  {k:'depRate', c:'deposits', label:B('Deposit rate you pay','你支付的存款利率'), unit:B('%','%'), step:0.05, dp:2,
+   help:s=>T(`Competitors pay about ${fm(s.comp,2)}%. Paying more attracts deposits; paying less lets them drift away. Paying far above market looks desperate.`,
+     `同業約支付 ${fm(s.comp,2)}%。利率給得高可以吸引存款，給得低存款就會逐漸流失；但遠高於市場水準，會讓人覺得你急需資金。`)},
+  {k:'bonds', c:'bonds', label:B('Buy (+) or sell (−) government bonds','買進（+）或賣出（−）公債'), unit:B('$M','百萬元'), step:1, dp:0,
+   help:s=>T(`Earn about ${fm(s.r+0.25,2)}% if bought today. Easy to sell (0.2% cost), but bond prices fall when interest rates rise.`,
+     `今天買進約可賺取 ${fm(s.r+0.25,2)}%。公債容易出售（成本 0.2%），但利率上升時債券價格會下跌。`)},
+  {k:'newLoans', c:'loans', label:B('Make new loans','承作新放款'), unit:B('$M','百萬元'), step:1, dp:0,
+   help:s=>T(`Today's creditworthy demand: $${s.loanDemand}M at ${fm(s.r+CFG.newLoanSpread,2)}%. Your best return, but loans can't be turned back into cash quickly.`,
+     `今天信用良好的放款需求：${s.loanDemand} 百萬元，利率 ${fm(s.r+CFG.newLoanSpread,2)}%。這是報酬最高的資金用途，但放款無法很快變回現金。`)},
+  {k:'sellLoans', c:'loanSale', label:B('Sell existing loans','出售既有放款'), unit:B('$M','百萬元'), step:1, dp:0,
+   help:s=>{ const p=Math.round((1-(modAny(s,'freeze')?CFG.freezeDisc:CFG.fireDisc))*100);
+     return T(`Raises cash today, but buyers pay only ${p}¢ per $1 of loans; the difference is a loss. Sales above $${CFG.saleVisible}M are noticed and lower depositor confidence.`,
+     `可以立即取得現金，但買方只願以面額的 ${p}% 承接，差額就是損失。出售超過 ${CFG.saleVisible} 百萬元會被市場注意到，並降低存款人信心。`); }},
+  {k:'ws', c:'wholesale', label:B('Borrow (+) or repay (−) wholesale funding','借入（+）或償還（−）批發性融資'), unit:B('$M','百萬元'), step:1, dp:0,
+   help:s=>T(`Overnight money from other institutions at ${fm(s.r+CFG.wsSpread,2)}%. Lenders stop lending and pull their money if confidence drops below ${CFG.wsConfMin}.`,
+     `向其他金融機構借入的隔夜資金，利率 ${fm(s.r+CFG.wsSpread,2)}%。若信心跌破 ${CFG.wsConfMin}，資金提供者會停止放款並抽回資金。`)},
+  {k:'cbx', c:'cb', label:B('Borrow (+) or repay (−) from the central bank','向央行借入（+）或償還（−）'), unit:B('$M','百萬元'), step:1, dp:0,
+   help:s=>s.params.cb
+     ? T(`Emergency lending at ${fm(s.r+CFG.cbSpread,2)}%, backed by your bonds and loans. It must be repaid soon, so it only helps your liquidity ratio when that ratio is below 100%.${s.params.stigma?' Depositors who see you borrowing here get nervous for as long as the loan is outstanding.':''}`,
+         `緊急融通，利率 ${fm(s.r+CFG.cbSpread,2)}%，以你的公債和放款作為擔保品。這筆借款必須很快償還，所以只有在流動性覆蓋比率低於 100% 時才能改善該比率。${s.params.stigma?'存款人看到你向央行借款會感到不安，只要借款尚未償還，這種不安就會持續。':''}`)
+     : T('Not available in this economy.','這個經濟體沒有提供央行融通。')},
+  {k:'equity', c:'equity', label:B('Issue new shares','現金增資（發行新股）'), unit:B('$M','百萬元'), step:1, dp:0,
    help:s=>{
-     if((s.eqPending||[]).length){ const p=s.eqPending[0]; return `An offering is under way: $${fm(p.cash)}M arrives on day ${p.day}. You can announce another one after it settles.`; }
-     if(s.conf<CFG.eqConfMin) return `Investors won't buy your shares while confidence is below ${CFG.eqConfMin}.`;
+     if((s.eqPending||[]).length){ const p=s.eqPending[0];
+       return T(`An offering is under way: $${fm(p.cash)}M arrives on day ${p.day}. You can announce another one after it settles.`,
+                `增資正在進行中：${fm(p.cash)} 百萬元將於第 ${p.day} 天入帳。入帳之後才能再宣布下一次增資。`); }
+     if(s.conf<CFG.eqConfMin) return T(`Investors won't buy your shares while confidence is below ${CFG.eqConfMin}.`, `信心低於 ${CFG.eqConfMin} 時，投資人不會認購你的股票。`);
      const q=pbParts(s);
-     const why = [`trailing ROE ${fm(q.roe,1)}% vs the ${CFG.costEquity}% investors require`];
-     if(q.capF<1) why.push('thin capital'); if(q.confF<1) why.push('low confidence');
-     return `Investors value your shares at ${fm(q.pb,2)}× book (${why.join('; ')}). Cash arrives ${CFG.eqDelay} days after you announce; ${CFG.eqFee*100}% underwriting fee. ${issueHealthy(s)?'A healthy bank raising capital is read as prudent.':'A bank that looks weak raising capital is read as a warning sign.'}`; }}
+     const why = [T(`trailing ROE ${fm(q.roe,1)}% vs the ${CFG.costEquity}% investors require`, `近期 ROE ${fm(q.roe,1)}%，投資人要求的報酬率為 ${CFG.costEquity}%`)];
+     if(q.capF<1) why.push(T('thin capital','資本偏薄')); if(q.confF<1) why.push(T('low confidence','信心偏低'));
+     return T(`Investors value your shares at ${fm(q.pb,2)}× book (${why.join('; ')}). Cash arrives ${CFG.eqDelay} days after you announce; ${CFG.eqFee*100}% underwriting fee. ${issueHealthy(s)?'A healthy bank raising capital is read as prudent.':'A bank that looks weak raising capital is read as a warning sign.'}`,
+              `投資人對你股票的評價為每股淨值的 ${fm(q.pb,2)} 倍（${why.join('；')}）。宣布後 ${CFG.eqDelay} 天現金才會入帳；承銷費用 ${CFG.eqFee*100}%。${issueHealthy(s)?'體質健全的銀行增資，會被視為審慎之舉。':'看起來體質不佳的銀行增資，會被視為警訊。'}`); }}
 ];
 
-/* ---------- concept explainers (based on Lectures 9–10 and Mishkin) ---------- */
+/* ---------- concept explainers (based on Mishkin) ---------- */
 const esc = t => String(t==null?'':t).replace(/[&<>"']/g, c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function tacct(title, A, L){
   const n=Math.max(A.length,L.length), rows=[];
   for(let i=0;i<n;i++){ const a=A[i]||['',''], l=L[i]||['',''];
     rows.push(`<tr><td>${a[0]}</td><td class="n">${a[1]}</td><td class="lft">${l[0]}</td><td class="n">${l[1]}</td></tr>`); }
-  return `<table class="tacct">${title?`<caption>${title}</caption>`:''}<tr><th colspan="2">Assets</th><th colspan="2" class="lft">Liabilities &amp; capital</th></tr>${rows.join('')}</table>`;
+  return `<table class="tacct">${title?`<caption>${title}</caption>`:''}<tr><th colspan="2">${T('Assets','資產')}</th><th colspan="2" class="lft">${T('Liabilities &amp; capital','負債與資本')}</th></tr>${rows.join('')}</table>`;
 }
-const MISHKIN_BANK = 'Mishkin, <i>The Economics of Money, Banking, and Financial Markets</i>, chapter “Banking and the Management of Financial Institutions”';
-const MISHKIN_REG  = 'Mishkin, <i>The Economics of Money, Banking, and Financial Markets</i>, chapter “Economic Analysis of Financial Regulation”';
+const MISHKIN_BANK = B('Mishkin, <i>The Economics of Money, Banking, and Financial Markets</i>, chapter “Banking and the Management of Financial Institutions”',
+  'Mishkin，<i>The Economics of Money, Banking, and Financial Markets</i>（貨幣銀行學），〈銀行業與金融機構管理〉一章');
+const MISHKIN_REG = B('Mishkin, <i>The Economics of Money, Banking, and Financial Markets</i>, chapter “Economic Analysis of Financial Regulation”',
+  'Mishkin，<i>The Economics of Money, Banking, and Financial Markets</i>（貨幣銀行學），〈金融監理的經濟分析〉一章');
 const CONCEPTS = {
-  balance: { title:'The bank balance sheet', zh:'資產負債表', src:'Lecture 9 · Basic Banking', read:MISHKIN_BANK,
+  balance: { title:B('The bank balance sheet','銀行的資產負債表'), zh:'資產負債表', src:B('Basic Banking','銀行基本業務'), read:MISHKIN_BANK,
     body:()=>`<p>Like any firm, a bank's balance sheet must balance:</p>
       <p class="eq">Total assets = Total liabilities + Bank capital (equity)</p>
       <p><b>Assets are uses of funds</b>: reserves, securities and loans. <b>Liabilities are sources of funds</b>: deposits and borrowings. <b>Bank capital</b> is the residual: what would be left for shareholders if every asset were sold and everyone the bank owes were paid.</p>
@@ -705,8 +756,17 @@ const CONCEPTS = {
       <h4>In this game</h4>
       <ul><li>Your bank starts with cash 6%, bonds 24% and loans 70% of assets, funded by deposits 80%, wholesale funding 10% and equity 10%.</li>
       <li>For comparison, all U.S. commercial banks in Oct. 2026 held capital of about 9.5% of assets; Taiwan's domestic banks about 8%.</li>
-      <li>The “End of today” column is a T-account preview: every lever moves both sides of the balance sheet.</li></ul>` },
-  reserves: { title:'Reserves and the reserve requirement', zh:'準備金', src:'Lecture 9 · Required reserves; Liquidity management', read:MISHKIN_BANK,
+      <li>The “End of today” column is a T-account preview: every lever moves both sides of the balance sheet.</li></ul>`,
+    bodyZh:()=>`<p>和任何企業一樣，銀行的資產負債表必須平衡：</p>
+      <p class="eq">總資產 = 總負債 + 銀行資本（股東權益）</p>
+      <p><b>資產是資金的用途</b>：準備金、證券與放款。<b>負債是資金的來源</b>：存款與借款。<b>銀行資本</b>是剩餘的部分：如果把所有資產都賣掉、還清銀行所有的債務，剩下來歸股東所有的就是銀行資本。</p>
+      <p>T 字帳記錄一筆交易如何讓資產與負債兩邊同時變動相同金額。當 Jorge 存入 $100 現金時：</p>
+      ${tacct('', [['準備金與現金','+$100']], [['支票存款','+$100']])}
+      <h4>在這個遊戲中</h4>
+      <ul><li>你的銀行一開始的資產組成為現金 6%、公債 24%、放款 70%；資金來源為存款 80%、批發性融資 10%、股東權益 10%。</li>
+      <li>作為比較：2026 年 10 月，美國所有商業銀行的資本約為資產的 9.5%；臺灣本國銀行約為 8%。</li>
+      <li>「今日結束」欄就是一張 T 字帳預覽：每一項決策都會同時改變資產負債表的兩邊。</li></ul>` },
+  reserves: { title:B('Reserves and the reserve requirement','準備金與法定準備'), zh:'準備金', src:B('Required reserves; Liquidity management','法定準備；流動性管理'), read:MISHKIN_BANK,
     body:()=>`<p><b>Reserves</b> are deposits a bank keeps as cash in its vault or on deposit with the central bank. Central banks may require a fraction of deposits to be held as reserves (Taiwan about 10%; U.S. 0–10%).</p>
       <p>Excess reserves are costly: they earn little or nothing, and the bank gives up the interest it could earn by lending them out. So banks try to lend as much as possible, but then a withdrawal can push them below the requirement:</p>
       <div class="tpair">${tacct('Careful Bank, after $10 withdrawn', [['Reserves','$10'],['Loans','$90'],['Securities','$10']], [['Deposits','$90'],['Bank capital','$20']])}
@@ -715,11 +775,20 @@ const CONCEPTS = {
       <h4>In this game</h4>
       <ul><li>Rule: cash ÷ deposits ≥ ${CFG.minRes}%. Each day below it costs a $${CFG.fine}M fine.</li>
       <li>Cash earns only the policy rate minus 2 points (often 1–2%), versus about 6.5% on loans: that gap is the opportunity cost.</li>
-      <li>If withdrawals exceed your cash, the bank is forced to sell assets on the spot, at a worse price than if you had planned ahead.</li></ul>` },
-  liquidity: { title:'Liquidity management and liquidity coverage', zh:'流動性管理', src:'Lecture 9 · Liquidity management; Lecture 10 · Basel III', read:MISHKIN_BANK,
+      <li>If withdrawals exceed your cash, the bank is forced to sell assets on the spot, at a worse price than if you had planned ahead.</li></ul>`,
+    bodyZh:()=>`<p><b>準備金</b>是銀行以庫存現金形式保留、或存放在央行的資金。央行可以要求銀行按存款的一定比例提存準備金（臺灣約 10%；美國 0–10%）。</p>
+      <p>超額準備是有成本的：它幾乎沒有收益，銀行也因此放棄了把這筆錢貸放出去可以賺到的利息。所以銀行會盡量放款，但這樣一來，一筆提款就可能讓它低於法定準備：</p>
+      <div class="tpair">${tacct('謹慎銀行：被提領 $10 之後', [['準備金','$10'],['放款','$90'],['證券','$10']], [['存款','$90'],['銀行資本','$20']])}
+      ${tacct('冒險銀行：被提領 $10 之後', [['準備金','<span class="bad">$0</span>'],['放款','$100'],['證券','$10']], [['存款','$90'],['銀行資本','$20']])}</div>
+      <p>謹慎銀行仍符合 10% 的準備要求；冒險銀行則不符合，必須設法補足準備金（見<a href="#" data-concept="liquidity">流動性管理</a>）。</p>
+      <h4>在這個遊戲中</h4>
+      <ul><li>規定：現金 ÷ 存款 ≥ ${CFG.minRes}%。每低於一天，罰鍰 ${CFG.fine} 百萬元。</li>
+      <li>現金的收益只有政策利率減 2 個百分點（通常為 1–2%），而放款約為 6.5%：這個差距就是機會成本。</li>
+      <li>如果提款超過你的現金，銀行會被迫當場出售資產，價格會比事先規劃時更差。</li></ul>` },
+  liquidity: { title:B('Liquidity management and liquidity coverage','流動性管理與流動性覆蓋比率'), zh:'流動性管理', src:B('Liquidity management; Basel III','流動性管理；Basel III'), read:MISHKIN_BANK,
     body:()=>`<p><b>Liquidity management</b> means having enough cash to meet depositors' withdrawals and the bank's other obligations. When reserves run short, the bank has four options, from cheapest to costliest:</p>
-      <table class="map"><tr><th>Option (Lecture 9)</th><th>Cost</th><th>Lever in this game</th></tr>
-      <tr><td>1. Borrow from other banks (拆借)</td><td>Interest on the borrowing</td><td>Wholesale funding</td></tr>
+      <table class="map"><tr><th>Option</th><th>Cost</th><th>Lever in this game</th></tr>
+      <tr><td>1. Borrow from other banks (同業拆款)</td><td>Interest on the borrowing</td><td>Wholesale funding</td></tr>
       <tr><td>2. Sell securities</td><td>Transaction fee + lost interest</td><td>Sell government bonds</td></tr>
       <tr><td>3. Borrow from the central bank</td><td>Interest + signals trouble</td><td>Central bank borrowing</td></tr>
       <tr><td>4. Reduce loans (call in or sell)</td><td>The costliest: lost interest, discount, bad signal</td><td>Sell existing loans</td></tr></table>
@@ -728,8 +797,20 @@ const CONCEPTS = {
       <h4>In this game</h4>
       <p class="eq">Liquidity coverage = (cash + 95% of bonds) ÷ (5% of insured deposits + 15% of uninsured deposits + all wholesale funding + all central bank loans)</p>
       <ul><li>Minimum ${CFG.minLiq}%. The weights reflect who is likely to leave in a stress: insured depositors rarely do; wholesale lenders and the central bank must be repaid quickly.</li>
-      <li>Borrowing short-term to hold cash does not raise the ratio above 100%, because the borrowing itself counts as an outflow.</li></ul>` },
-  capital: { title:'Capital adequacy and prompt corrective action', zh:'資本適足', src:'Lecture 9 · Capital adequacy management; Lecture 10 · Bank regulations', read:MISHKIN_REG,
+      <li>Borrowing short-term to hold cash does not raise the ratio above 100%, because the borrowing itself counts as an outflow.</li></ul>`,
+    bodyZh:()=>`<p><b>流動性管理</b>是指保有足夠的現金，以應付存款人的提款與銀行的其他支付義務。準備金不足時，銀行有四種選擇，成本由低到高：</p>
+      <table class="map"><tr><th>方案</th><th>成本</th><th>本遊戲中的對應決策</th></tr>
+      <tr><td>1. 向其他銀行借款（同業拆款）</td><td>借款利息</td><td>批發性融資</td></tr>
+      <tr><td>2. 出售證券</td><td>交易成本＋損失的利息</td><td>出售公債</td></tr>
+      <tr><td>3. 向央行借款</td><td>利息＋釋放經營困難的訊號</td><td>向央行借款</td></tr>
+      <tr><td>4. 減少放款（收回或出售）</td><td>成本最高：損失利息、折價出售、負面訊號</td><td>出售既有放款</td></tr></table>
+      <p>保有流動性有成本，但流動性不足的代價可能更高。銀行會在兩者之間取得平衡：不把準備金全部貸放出去、控制資產與負債的到期結構，並把部分資產轉為高流動性資產。</p>
+      <p>2008 年後，<b>Basel III</b> 新增了<b>流動性覆蓋比率（LCR）</b>：高品質流動性資產必須足以支應 30 天壓力情境下的淨現金流出。</p>
+      <h4>在這個遊戲中</h4>
+      <p class="eq">流動性覆蓋比率 =（現金 + 95% 的公債）÷（5% 的受保存款 + 15% 的未受保存款 + 全部批發性融資 + 全部央行借款）</p>
+      <ul><li>最低要求 ${CFG.minLiq}%。權重反映壓力情境下誰可能離開：受保存款人很少離開；批發性融資的資金提供者與央行則必須很快償還。</li>
+      <li>以短期借款來持有現金，無法讓這個比率超過 100%，因為借款本身就被計為流出。</li></ul>` },
+  capital: { title:B('Capital adequacy and prompt corrective action','資本適足與立即糾正措施'), zh:'資本適足', src:B('Capital adequacy management; Bank regulations','資本適足管理；銀行監理'), read:MISHKIN_REG,
     body:()=>`<p><b>Bank capital</b> = assets − liabilities. It is the cushion that absorbs losses: when loans default, deposits don't change, so the loss comes out of capital.</p>
       <div class="tpair">${tacct('High Capital Bank, after $5 of loans default', [['Reserves','$10'],['Loans','$85']], [['Deposits','$90'],['Bank capital','$5']])}
       ${tacct('Low Capital Bank, after $5 of loans default', [['Reserves','$10'],['Loans','$85']], [['Deposits','$96'],['Bank capital','<span class="bad">−$1</span>']])}</div>
@@ -739,8 +820,18 @@ const CONCEPTS = {
       <ul><li><b>Capital ratio = equity ÷ loans.</b> This is a simplified risk weighting: cash and government bonds get a 0% weight, loans 100%.</li>
       <li>Minimum ${CFG.minCap}% (higher during a supervisory stress period). Each day below costs a $${CFG.fine}M fine.</li>
       <li>Prompt corrective action: ${CFG.maxCapBreachDays} days in a row below the minimum, or any day below ${CFG.closeCap}%, and the bank is closed. Equity ≤ 0 means insolvency.</li>
-      <li>Equity falls with loan losses, bond price declines, fines, and selling assets below their book value.</li></ul>` },
-  roe: { title:'ROA, ROE and leverage', zh:'資產報酬率、股東權益報酬率與槓桿', src:'Lecture 9 · Capital and equity profitability', read:MISHKIN_BANK,
+      <li>Equity falls with loan losses, bond price declines, fines, and selling assets below their book value.</li></ul>`,
+    bodyZh:()=>`<p><b>銀行資本</b> = 資產 − 負債。它是吸收損失的緩衝：放款違約時，存款並不會減少，所以損失由資本承擔。</p>
+      <div class="tpair">${tacct('高資本銀行：$5 放款違約之後', [['準備金','$10'],['放款','$85']], [['存款','$90'],['銀行資本','$5']])}
+      ${tacct('低資本銀行：$5 放款違約之後', [['準備金','$10'],['放款','$85']], [['存款','$96'],['銀行資本','<span class="bad">−$1</span>']])}</div>
+      <p>低資本銀行已經<b>無力清償</b>：它的資產已不足以抵償負債，主管機關會勒令停業，並出售其資產來償付存款人。</p>
+      <p>因此主管機關訂定資本占<b>風險性資產</b>的最低比率：Basel III 要求普通股權益第一類資本比率（CET1）≥ 4.5%（第一類資本比率 ≥ 6%，另加 2.5% 的留存緩衝資本）；臺灣要求銀行資本適足率 ≥ 8%。在<b>立即糾正措施</b>制度下，資本愈低，主管機關的處置就愈嚴厲、愈迅速，最後可能勒令銀行停業。</p>
+      <h4>在這個遊戲中</h4>
+      <ul><li><b>資本適足率 = 股東權益 ÷ 放款。</b>這是簡化的風險權數：現金與公債的權數為 0%，放款為 100%。</li>
+      <li>最低 ${CFG.minCap}%（監理壓力期間更高）。每低於一天，罰鍰 ${CFG.fine} 百萬元。</li>
+      <li>立即糾正措施：連續 ${CFG.maxCapBreachDays} 天低於最低標準，或任何一天跌破 ${CFG.closeCap}%，銀行就會被勒令停業。股東權益 ≤ 0 即為無力清償。</li>
+      <li>放款損失、債券價格下跌、罰鍰，以及以低於帳面價值的價格出售資產，都會使股東權益減少。</li></ul>` },
+  roe: { title:B('ROA, ROE and leverage','ROA、ROE 與槓桿'), zh:'資產報酬率、股東權益報酬率與槓桿', src:B('Capital and equity profitability','資本與股東權益報酬'), read:MISHKIN_BANK,
     body:()=>`<p class="eq">ROA = net profit ÷ assets &nbsp;·&nbsp; ROE = net profit ÷ equity &nbsp;·&nbsp; EM = assets ÷ equity</p>
       <p class="eq">ROE = ROA × EM</p>
       <p>The <b>equity multiplier</b> (EM) measures leverage. With the same 1% ROA, a bank with EM = 10 earns a 10% ROE, while one with EM = 25 earns 25%. Less capital means a higher return for shareholders, but also a thinner cushion against losses. Banks must trade off return on equity against the risk of insolvency, especially in recessions, when defaults rise.</p>
@@ -748,24 +839,46 @@ const CONCEPTS = {
       <h4>In this game</h4>
       <ul><li>Your bank starts with EM = 10 (assets $1,000M, equity $100M).</li>
       <li>The ROE at the top is your profit over the last ${CFG.roeWindow} days, annualized (one game day ≈ one week of interest). In the first days it leans toward ${CFG.costEquity}%, since there is little history yet.</li>
-      <li>One-off losses (a loan default, a fire sale, fines) pull trailing ROE down for ${CFG.roeWindow} days, and with it the price investors will pay for your shares.</li></ul>` },
-  deposits: { title:'Liability management: the deposit rate', zh:'負債管理', src:'Lecture 9 · Liability management; Interest rate risk', read:MISHKIN_BANK,
+      <li>One-off losses (a loan default, a fire sale, fines) pull trailing ROE down for ${CFG.roeWindow} days, and with it the price investors will pay for your shares.</li></ul>`,
+    bodyZh:()=>`<p class="eq">ROA（資產報酬率）= 淨利 ÷ 資產 &nbsp;·&nbsp; ROE（股東權益報酬率）= 淨利 ÷ 股東權益 &nbsp;·&nbsp; EM = 資產 ÷ 股東權益</p>
+      <p class="eq">ROE = ROA × EM</p>
+      <p><b>權益乘數</b>（EM）衡量槓桿程度。同樣是 1% 的 ROA，EM = 10 的銀行 ROE 為 10%，EM = 25 的銀行則為 25%。資本愈少，股東報酬愈高，但吸收損失的緩衝也愈薄。銀行必須在股東權益報酬率與無力清償的風險之間取捨，尤其在景氣衰退、違約增加的時候。</p>
+      <p>ROE 對投資人也很重要：他們會拿它和自己對銀行股要求的報酬率比較，而這個比較決定了股價相對於帳面價值的高低（見<a href="#" data-concept="equity">募集新資本</a>）。</p>
+      <h4>在這個遊戲中</h4>
+      <ul><li>你的銀行一開始 EM = 10（資產 1,000 百萬元，股東權益 100 百萬元）。</li>
+      <li>畫面上方的 ROE 是你過去 ${CFG.roeWindow} 天的獲利換算成的年率（遊戲中一天約等於一週的利息）。最初幾天的歷史資料很少，所以數字會偏向 ${CFG.costEquity}%。</li>
+      <li>一次性損失（放款違約、賤價拋售、罰鍰）會在 ${CFG.roeWindow} 天內拉低近期 ROE，連帶壓低投資人願意為你的股票支付的價格。</li></ul>` },
+  deposits: { title:B('Liability management: the deposit rate','負債管理：存款利率'), zh:'負債管理', src:B('Liability management; Interest rate risk','負債管理；利率風險'), read:MISHKIN_BANK,
     body:()=>`<p><b>Liability management</b> means acquiring funds at low cost. Before the 1960s banks relied mostly on deposits; today they also borrow in overnight markets and issue negotiable CDs, and they manage assets and liabilities together.</p>
       <p>Deposits are short-term and <b>rate-sensitive</b>: when market rates rise, depositors expect more. Loans and bonds are often fixed-rate. This maturity mismatch creates <b>refinancing risk</b>: a bank funding 6% mortgages with 5% one-year CDs earns a 1% spread in year 1, but if rates rise to 7% the spread turns negative. In repricing GAP terms, a bank with GAP = rate-sensitive assets − rate-sensitive liabilities &lt; 0 earns less when rates rise.</p>
       <h4>In this game</h4>
       <ul><li>Deposits flow toward the bank paying more. Each point above competitors draws in about 0.3% of uninsured and 0.12% of insured deposits per day; each point below pushes the same amount out.</li>
       <li>After a rate hike, competitors raise their deposit rates. If you follow, your interest costs rise while old loans and bonds still pay old rates: the GAP problem.</li>
-      <li>Paying more than 1.5 points above market looks desperate, and confidence slips.</li></ul>` },
-  bonds: { title:'Securities and interest rate risk', zh:'利率風險', src:'Lecture 9 · Interest rate risk; Duration · Lecture 10 · SVB', read:MISHKIN_BANK,
+      <li>Paying more than 1.5 points above market looks desperate, and confidence slips.</li></ul>`,
+    bodyZh:()=>`<p><b>負債管理</b>是指以低成本取得資金。1960 年代以前，銀行主要仰賴存款；如今銀行也會在隔夜市場借款、發行可轉讓定期存單（NCD），並同時管理資產與負債。</p>
+      <p>存款期限短，而且<b>對利率敏感</b>：市場利率上升時，存款人會期待更高的利息。放款與債券則多半是固定利率。這種期限錯配會產生<b>再融資風險</b>：一家銀行用 5% 的一年期定存來支應 6% 的房貸，第一年可賺 1% 的利差；但如果利率升到 7%，利差就變成負的。以利率敏感性缺口來看，缺口（GAP）= 利率敏感性資產 − 利率敏感性負債 &lt; 0 的銀行，在利率上升時收益會減少。</p>
+      <h4>在這個遊戲中</h4>
+      <ul><li>存款會流向利率較高的銀行。你的利率每比同業高 1 個百分點，每天約吸引 0.3% 的未受保存款與 0.12% 的受保存款；每低 1 個百分點，就流出同樣的比例。</li>
+      <li>央行升息後，同業會調高存款利率。你若跟進，利息成本上升，但舊的放款與債券仍按舊利率計息：這就是缺口問題。</li>
+      <li>存款利率比市場高出 1.5 個百分點以上，會讓人覺得你急需資金，信心因此下滑。</li></ul>` },
+  bonds: { title:B('Securities and interest rate risk','證券投資與利率風險'), zh:'利率風險', src:B('Interest rate risk; Duration; SVB','利率風險；存續期間；SVB'), read:MISHKIN_BANK,
     body:()=>`<p>Government bonds are liquid: they can be sold quickly for a small fee. But their <b>market value moves opposite to interest rates</b>. Duration gives the approximate size of the move:</p>
       <p class="eq">%ΔP ≈ −D × %Δ(1 + i)</p>
-      <p>Lecture example: a 3-year $100 loan with a 10% coupon (D = 2.74). If rates rise from 10% to 11%, its value falls to $97.56, and the bank's equity falls from $10 to $8.37, a 16% loss for shareholders from a 1-point rate move.</p>
+      <p>Example: a 3-year $100 loan with a 10% coupon (D = 2.74). If rates rise from 10% to 11%, its value falls to $97.56, and the bank's equity falls from $10 to $8.37, a 16% loss for shareholders from a 1-point rate move.</p>
       <p><b>Silicon Valley Bank (2023)</b> held many long-term Treasuries bought when rates were low. When rates rose in 2022, their value fell (an unrealized loss). As tech clients withdrew deposits, SVB had to sell bonds, turning paper losses into real ones. Its March 8 announcement triggered a run.</p>
       <h4>In this game</h4>
       <ul><li>Bonds have a duration of about ${CFG.bondDur}: each 1-point rate hike lowers their price by about ${CFG.bondDur}%.</li>
       <li>The game marks bonds to market, so the loss shows up in equity right away. In reality, bonds classified as held-to-maturity are not marked to market, which is why SVB's losses stayed out of sight until it had to sell.</li>
-      <li>New bonds earn the policy rate + 0.25. Selling costs 0.2% (3% during a market freeze).</li></ul>` },
-  loans: { title:'Loans, asset management and credit risk', zh:'信用風險', src:'Lecture 9 · Asset management; Credit risk', read:MISHKIN_BANK,
+      <li>New bonds earn the policy rate + 0.25. Selling costs 0.2% (3% during a market freeze).</li></ul>`,
+    bodyZh:()=>`<p>公債具有流動性：可以很快賣出，只需支付少量費用。但它的<b>市價與利率反向變動</b>。存續期間（duration）可以估計變動的幅度：</p>
+      <p class="eq">%ΔP ≈ −D × %Δ(1 + i)</p>
+      <p>範例：一筆 3 年期、票面利率 10% 的 $100 放款（D = 2.74）。若利率從 10% 升到 11%，其價值會跌到 $97.56，銀行的股東權益從 $10 降到 $8.37；利率只變動 1 個百分點，股東就損失 16%。</p>
+      <p><b>矽谷銀行（SVB，2023）</b>在低利率時期買進大量長期美國公債。2022 年利率上升後，這些債券的價值下跌（未實現損失）。當科技業客戶提領存款時，SVB 不得不出售債券，帳面損失因此變成實際損失。它在 3 月 8 日發布的公告引發了擠兌。</p>
+      <h4>在這個遊戲中</h4>
+      <ul><li>公債的存續期間約為 ${CFG.bondDur}：利率每調升 1 個百分點，價格約下跌 ${CFG.bondDur}%。</li>
+      <li>遊戲中的公債按市價評價，所以損失會立即反映在股東權益上。在現實中，分類為「持有至到期」的債券不必按市價評價，這也是 SVB 的損失在被迫出售之前一直沒有浮上檯面的原因。</li>
+      <li>新買進的公債收益為政策利率 + 0.25。出售成本為 0.2%（市場凍結期間為 3%）。</li></ul>` },
+  loans: { title:B('Loans, asset management and credit risk','放款、資產管理與信用風險'), zh:'信用風險', src:B('Asset management; Credit risk','資產管理；信用風險'), read:MISHKIN_BANK,
     body:()=>`<p>Loans are a bank's main source of revenue. <b>Asset management</b> means earning a good return at acceptable risk: find borrowers who pay high rates but rarely default, diversify across sectors and regions, and keep enough liquid assets.</p>
       <p><b>Credit risk</b> is the risk that borrowers default. It comes from asymmetric information:</p>
       <ul><li><b>Adverse selection</b>: the bank cannot fully tell good borrowers from bad ones; the riskiest are often the most eager to borrow.</li>
@@ -775,8 +888,18 @@ const CONCEPTS = {
       <ul><li>New loans pay the policy rate + ${CFG.newLoanSpread}, your best return. Only a limited amount of creditworthy demand arrives each day: lending more would mean lending to worse borrowers.</li>
       <li>Normal defaults cost about ${CFG.baseLossRate}% of the loan book per year. Events add concentrated risk (a large property loan, a major borrower failing).</li>
       <li>Loans are illiquid: about ${(CFG.amort*100).toFixed(2)}% is repaid each day. Turning them into cash faster means <a href="#" data-concept="loanSale">selling them at a discount</a>.</li>
-      <li>Hiding a bad loan by restructuring it may be caught in an examination. Regulators rate <i>asset quality</i> in CAMELS.</li></ul>` },
-  loanSale: { title:'Selling loans', zh:'出售放款', src:'Lecture 9 · Liquidity management (Solution 4); Off-balance-sheet activities · Lecture 8 · Adverse selection', read:MISHKIN_BANK,
+      <li>Hiding a bad loan by restructuring it may be caught in an examination. Regulators rate <i>asset quality</i> in CAMELS.</li></ul>`,
+    bodyZh:()=>`<p>放款是銀行主要的收入來源。<b>資產管理</b>是指在可接受的風險下賺取良好的報酬：找到願意支付高利率但很少違約的借款人、分散到不同的產業與地區，並保有足夠的流動性資產。</p>
+      <p><b>信用風險</b>是借款人違約的風險，源自資訊不對稱：</p>
+      <ul><li><b>逆選擇</b>：銀行無法完全分辨好的與壞的借款人；風險最高的人往往最急著借錢。</li>
+      <li><b>道德風險</b>：借到錢之後，借款人可能承擔更多風險。</li></ul>
+      <p>銀行管理信用風險的方法包括：篩選（5C：還款能力、品格、資本、擔保品、經濟情勢）、監督與限制條款、長期往來關係、擔保品與補償性存款餘額，以及信用分配。</p>
+      <h4>在這個遊戲中</h4>
+      <ul><li>新放款的利率為政策利率 + ${CFG.newLoanSpread}，是你報酬最高的資金用途。每天只會出現有限的信用良好放款需求：貸放更多，就等於貸給信用較差的借款人。</li>
+      <li>正常違約每年約損失放款總額的 ${CFG.baseLossRate}%。事件會帶來集中的風險（大筆不動產放款、主要借款戶倒閉）。</li>
+      <li>放款缺乏流動性：每天只有約 ${(CFG.amort*100).toFixed(2)}% 被償還。想更快變現，就只能<a href="#" data-concept="loanSale">折價出售</a>。</li>
+      <li>以展延重整來掩蓋不良放款，可能會在金融檢查中被發現。主管機關在 CAMELS 評等中會評估<i>資產品質</i>。</li></ul>` },
+  loanSale: { title:B('Selling loans','出售放款'), zh:'出售放款', src:B('Liquidity management (Solution 4); Off-balance-sheet activities; Adverse selection','流動性管理（方案 4）；表外業務；逆選擇'), read:MISHKIN_BANK,
     body:()=>`<p>Reducing loans is the <b>costliest</b> way to raise liquidity:</p>
       <ul><li>The bank loses the interest income the loans would have earned.</li>
       <li>Buyers pay less than face value because of <b>asymmetric information</b>: they can't tell good loans from bad ones, so they price every loan as if it might be a lemon.</li>
@@ -786,16 +909,33 @@ const CONCEPTS = {
       <h4>In this game</h4>
       <ul><li>Buyers pay ${Math.round((1-CFG.fireDisc)*100)}¢ per $1 of loans (${Math.round((1-CFG.freezeDisc)*100)}¢ during a market freeze). The discount is an immediate loss to equity: selling $50M brings $${fm(50*(1-CFG.fireDisc))}M of cash and costs $${fm(50*CFG.fireDisc)}M, about 19 days of normal profit.</li>
       <li>Sales above $${CFG.saleVisible}M are visible to the market: confidence falls about 1 point per $${CFG.salePerPt}M sold (up to ${CFG.saleMaxHit} points, more when news travels fast).</li>
-      <li>The capital ratio barely moves, because equity and loans fall together. Selling loans is a liquidity tool, not a capital tool.</li></ul>` },
-  wholesale: { title:'Wholesale funding: borrowing from other banks', zh:'同業拆借', src:'Lecture 9 · Liquidity management (Solution 1); Liability management; Rollover risk', read:MISHKIN_BANK,
+      <li>The capital ratio barely moves, because equity and loans fall together. Selling loans is a liquidity tool, not a capital tool.</li></ul>`,
+    bodyZh:()=>`<p>減少放款是提高流動性<b>成本最高</b>的方式：</p>
+      <ul><li>銀行失去這些放款原本可以賺到的利息收入。</li>
+      <li>由於<b>資訊不對稱</b>，買方支付的價格低於面額：他們無法分辨好壞放款，只好把每一筆都當成可能是「檸檬」來定價。</li>
+      <li>收回或出售放款會向市場傳遞<b>負面訊號</b>，也會趕走好的借款人。</li></ul>
+      ${tacct('冒險銀行：方案 4，減少 $9 放款', [['準備金','<b>$9</b>'],['放款','<b>$91</b>'],['證券','$10']], [['存款','$90'],['銀行資本','$20']])}
+      <p>在正常時期，出售放款（放款的次級市場交易）可能是有用的：它可以降低期限錯配，並把高風險放款移出資產負債表。不過如果是<b>附追索權</b>出售，賣方仍須承擔信用風險。</p>
+      <h4>在這個遊戲中</h4>
+      <ul><li>買方以面額的 ${Math.round((1-CFG.fireDisc)*100)}% 承接放款（市場凍結期間為 ${Math.round((1-CFG.freezeDisc)*100)}%）。折價部分會立即成為股東權益的損失：出售 50 百萬元可取得 ${fm(50*(1-CFG.fireDisc))} 百萬元現金，損失 ${fm(50*CFG.fireDisc)} 百萬元，約等於 19 天的正常獲利。</li>
+      <li>出售超過 ${CFG.saleVisible} 百萬元會被市場看見：每出售 ${CFG.salePerPt} 百萬元，信心約下降 1 點（最多 ${CFG.saleMaxHit} 點；消息傳得快時更多）。</li>
+      <li>資本適足率幾乎不變，因為股東權益與放款同時減少。出售放款是流動性工具，不是資本工具。</li></ul>` },
+  wholesale: { title:B('Wholesale funding: borrowing from other banks','批發性融資：向其他銀行借款'), zh:'同業拆款', src:B('Liquidity management (Solution 1); Liability management; Rollover risk','流動性管理（方案 1）；負債管理；展期風險'), read:MISHKIN_BANK,
     body:()=>`<p>Banks can borrow reserves overnight from other banks (the federal funds market in the U.S.; the interbank call-loan market in Taiwan) or through repurchase agreements. It is the cheapest fix for a short-term cash gap; the cost is just the interest rate.</p>
       ${tacct('Venture Bank: solution 1, borrow from other banks', [['Reserves','<b>$9</b>'],['Loans','$100'],['Securities','$10']], [['Deposits','$90'],['Borrowings from other banks','<span class="bad">$9</span>'],['Bank capital','$20']])}
       <p>The danger is <b>rollover risk</b>: short-term funding must be renewed constantly, and in a crisis, when funds are scarce, lenders may refuse. Wholesale lenders are professionals with no deposit insurance, so they are usually the first to leave a bank that looks weak.</p>
       <h4>In this game</h4>
       <ul><li>Costs the policy rate + ${CFG.wsSpread}. Up to $${CFG.wsCap}M can be outstanding.</li>
       <li>If confidence falls below ${CFG.wsConfMin}, lenders stop lending and start pulling funds (up to half per day as confidence collapses).</li>
-      <li>During a market freeze, no one lends and ${Math.round(0.15*100)}% of your wholesale funding leaves every day.</li></ul>` },
-  cb: { title:'The central bank as lender of last resort', zh:'最後貸款者', src:'Lecture 9 · Liquidity management (Solution 3) · Lecture 10 · Government safety net', read:MISHKIN_REG,
+      <li>During a market freeze, no one lends and ${Math.round(0.15*100)}% of your wholesale funding leaves every day.</li></ul>`,
+    bodyZh:()=>`<p>銀行可以向其他銀行借入隔夜準備金（美國為聯邦資金市場；臺灣為金融業拆款市場），或透過附買回交易（RP）取得資金。這是彌補短期現金缺口最便宜的方法，成本只有利息。</p>
+      ${tacct('冒險銀行：方案 1，向其他銀行借款', [['準備金','<b>$9</b>'],['放款','$100'],['證券','$10']], [['存款','$90'],['同業借款','<span class="bad">$9</span>'],['銀行資本','$20']])}
+      <p>危險在於<b>展期風險</b>：短期資金必須不斷續借，而在資金緊俏的危機時期，資金提供者可能拒絕續借。批發性融資的資金提供者是專業機構，沒有存款保險保障，所以通常最先離開看起來體質轉弱的銀行。</p>
+      <h4>在這個遊戲中</h4>
+      <ul><li>成本為政策利率 + ${CFG.wsSpread}。未償餘額最多 ${CFG.wsCap} 百萬元。</li>
+      <li>若信心跌破 ${CFG.wsConfMin}，資金提供者會停止放款並開始抽回資金（信心崩跌時，每天最多抽回一半）。</li>
+      <li>市場凍結期間，沒有人願意放款，你的批發性融資每天會流失 ${Math.round(0.15*100)}%。</li></ul>` },
+  cb: { title:B('The central bank as lender of last resort','央行作為最後貸款者'), zh:'最後貸款者', src:B('Liquidity management (Solution 3); Government safety net','流動性管理（方案 3）；政府安全網'), read:MISHKIN_REG,
     body:()=>`<p>Banks can borrow reserves from the central bank (<b>discount loans</b> in the U.S.). As <b>lender of last resort</b>, the central bank can provide liquidity to a solvent bank facing a run, so the bank does not have to dump assets at fire-sale prices.</p>
       ${tacct('Venture Bank: solution 3, borrow from the central bank', [['Reserves','<b>$9</b>'],['Loans','$100'],['Securities','$10']], [['Deposits','$90'],['Borrowings from the central bank','<span class="bad">$9</span>'],['Bank capital','$20']])}
       <p>The cost is the interest rate <b>plus a signal</b>: borrowing alerts the central bank, and anyone else who finds out, that the bank may be in trouble. This <b>stigma</b> is why banks are often reluctant to use it.</p>
@@ -804,23 +944,48 @@ const CONCEPTS = {
       <h4>In this game</h4>
       <ul><li>Costs the policy rate + ${CFG.cbSpread}. You can borrow up to 95% of your bonds plus 70% of your loans (the collateral).</li>
       <li>It must be repaid soon, so it counts as an outflow in the liquidity ratio: it rescues a bank below 100% but can't make a healthy bank look healthier.</li>
-      <li>When stigma is on, depositors stay nervous for as long as the loan is outstanding.</li></ul>` },
-  equity: { title:'Raising new capital: why it is cheap in good times and costly in bad times', zh:'增資', src:'Lecture 9 · Capital adequacy; ROE · Lecture 8 · Adverse selection · Lecture 10 · SVB; countercyclical buffers', read:MISHKIN_BANK,
+      <li>When stigma is on, depositors stay nervous for as long as the loan is outstanding.</li>
+      <li>If cash runs out, the central bank lends automatically (emergency lending). It does this to get a bank through a temporary run: if you need emergency loans ${CFG.maxEmergDays} days in a row, the regulator closes the bank.</li></ul>`,
+    bodyZh:()=>`<p>銀行可以向央行借入準備金（美國稱為<b>貼現窗口放款</b>；在臺灣則是央行的融通，例如重貼現與短期融通）。作為<b>最後貸款者</b>，央行可以對面臨擠兌、但仍有清償能力的銀行提供流動性，讓銀行不必以賤價拋售資產。</p>
+      ${tacct('冒險銀行：方案 3，向央行借款', [['準備金','<b>$9</b>'],['放款','$100'],['證券','$10']], [['存款','$90'],['央行借款','<span class="bad">$9</span>'],['銀行資本','$20']])}
+      <p>成本是利息<b>再加上一個訊號</b>：借款會讓央行、以及任何得知消息的人察覺這家銀行可能有問題。這種<b>污名效應</b>正是銀行往往不願動用央行融通的原因。</p>
+      <p><b>東石（臺灣，1995）：</b>變壓器故障使某農會分部無法開門營業，倒閉的謠言導致一天內被提領新臺幣 1 億元。後來合作金庫承諾提供流動性，分部也向存款人展示現金，擠兌才平息。</p>
+      <p>和存款保險一樣，這個安全網也會產生<b>道德風險</b>：預期會被救助的銀行，可能承擔更多風險。</p>
+      <h4>在這個遊戲中</h4>
+      <ul><li>成本為政策利率 + ${CFG.cbSpread}。最多可借到公債的 95% 加上放款的 70%（作為擔保品）。</li>
+      <li>這筆借款必須很快償還，所以在流動性覆蓋比率中被計為流出：它可以拯救低於 100% 的銀行，但無法讓健全的銀行看起來更健全。</li>
+      <li>開啟污名效應時，只要借款尚未償還，存款人就會持續不安。</li>
+      <li>如果現金用罄，央行會自動提供緊急融通。這是為了協助銀行度過暫時性的擠兌：如果你連續 ${CFG.maxEmergDays} 天都需要緊急融通，主管機關會勒令銀行停業。</li></ul>` },
+  equity: { title:B('Raising new capital: why it is cheap in good times and costly in bad times','募集新資本：為什麼景氣好時便宜、景氣差時昂貴'), zh:'增資', src:B('Capital adequacy; ROE; Adverse selection; SVB; countercyclical buffers','資本適足；ROE；逆選擇；SVB；抗景氣循環緩衝資本'), read:MISHKIN_BANK,
     body:()=>`<p>A bank raises capital by selling new shares. Capital and the capital ratio go up, but the original owners now share the bank with new investors. How much they give up depends on the <b>price</b> investors are willing to pay.</p>
       <p class="eq">Price-to-book ≈ ROE ÷ return investors require</p>
       <ul><li>If the bank earns more than investors require, its shares trade near or above book value, and raising $1 of capital costs about $1 of ownership.</li>
       <li>If it earns less, shares trade <b>below book</b>: to raise $20M, the owners must hand over a stake worth more than $20M of book equity. This is <b>dilution</b>, and it is why banks with poor profits resist raising capital.</li></ul>
       <p>Two more things push the price down when a bank needs money most:</p>
       <ul><li><b>Leverage.</b> ROE = ROA × EM, so a thinly capitalized bank can show a high ROE. Investors see that as risk, not quality.</li>
-      <li><b>Adverse selection.</b> Insiders know more than investors. A bank that issues shares when it looks weak may be issuing <i>because</i> it knows bad news, so investors pay less (the lemons problem from Lecture 8). The announcement itself can scare depositors: SVB announced a share sale on March 8, 2023, and the run began the next day.</li></ul>
-      <p>And raising capital takes time: an offering needs underwriters and investors, so the cash arrives days or weeks after the announcement. That is the logic of the post-2008 <b>countercyclical capital buffer</b> (Lecture 10): build capital during the boom, because in the bust it is expensive or impossible to raise.</p>
+      <li><b>Adverse selection.</b> Insiders know more than investors. A bank that issues shares when it looks weak may be issuing <i>because</i> it knows bad news, so investors pay less (the lemons problem). The announcement itself can scare depositors: SVB announced a share sale on March 8, 2023, and the run began the next day.</li></ul>
+      <p>And raising capital takes time: an offering needs underwriters and investors, so the cash arrives days or weeks after the announcement. That is the logic of the post-2008 <b>countercyclical capital buffer</b>: build capital during the boom, because in the bust it is expensive or impossible to raise.</p>
       <h4>In this game</h4>
       <ul><li>Price-to-book = (your trailing ${CFG.roeWindow}-day ROE ÷ ${CFG.costEquity}%), cut when your capital ratio is within 3 points of the minimum and when confidence is below 60. It ranges from ${CFG.pbMin}× to ${CFG.pbMax}×.</li>
       <li>New investors get x ÷ (price-to-book × your equity + x) of the bank. Selling above book does not make the original owners richer: new investors pay a fair price, so the game counts it as neutral.</li>
       <li>Cash arrives ${CFG.eqDelay} days after you announce; ${CFG.eqFee*100}% underwriting fee; one offering at a time; up to $${CFG.eqMax}M; impossible below confidence ${CFG.eqConfMin}.</li>
       <li>If the bank is healthy (no rule broken, confidence ≥ 60), the announcement reassures depositors a little. Otherwise it is read as a warning, and confidence falls.</li>
-      <li>Your score is the <b>original shareholders'</b> gain, so dilution counts against you.</li></ul>` },
-  confidence: { title:'Depositor confidence and bank runs', zh:'擠兌', src:'Lecture 10 · Why are there bank runs?', read:MISHKIN_REG,
+      <li>Your score is the <b>original shareholders'</b> gain, so dilution counts against you.</li></ul>`,
+    bodyZh:()=>`<p>銀行透過發行新股（現金增資）來募集資本。資本與資本適足率因此提高，但原股東從此要和新投資人共享這家銀行。原股東要讓出多少股權，取決於投資人願意支付的<b>價格</b>。</p>
+      <p class="eq">股價淨值比 ≈ ROE ÷ 投資人要求的報酬率</p>
+      <ul><li>如果銀行的獲利高於投資人的要求，股價會接近或高於每股淨值，募集 $1 的資本大約只需讓出 $1 的股權。</li>
+      <li>如果獲利較低，股價會<b>低於每股淨值</b>：要募集 20 百萬元，原股東必須讓出帳面價值超過 20 百萬元的股權。這就是<b>股權稀釋</b>，也是獲利不佳的銀行抗拒增資的原因。</li></ul>
+      <p>還有兩個因素，會在銀行最需要資金的時候壓低股價：</p>
+      <ul><li><b>槓桿。</b>ROE = ROA × EM，所以資本偏薄的銀行可能呈現很高的 ROE。投資人把這看成風險，而不是經營品質好。</li>
+      <li><b>逆選擇。</b>內部人比投資人知道得更多。體質看起來不佳時發行新股的銀行，可能<i>正是因為</i>知道了壞消息才要增資，所以投資人願意出的價格較低（檸檬問題）。宣布增資本身也可能嚇到存款人：SVB 在 2023 年 3 月 8 日宣布增資，隔天就發生擠兌。</li></ul>
+      <p>而且增資需要時間：發行新股需要承銷商與投資人，現金要在宣布後幾天甚至幾週才會入帳。這正是 2008 年後<b>抗景氣循環緩衝資本</b>的邏輯：在景氣繁榮時累積資本，因為到了景氣衰退時，增資不是非常昂貴，就是根本辦不到。</p>
+      <h4>在這個遊戲中</h4>
+      <ul><li>股價淨值比 =（你近 ${CFG.roeWindow} 天的 ROE ÷ ${CFG.costEquity}%）；當資本適足率距離最低標準不到 3 個百分點、或信心低於 60 時，會再打折扣。範圍介於 ${CFG.pbMin} 倍至 ${CFG.pbMax} 倍之間。</li>
+      <li>投入 x 的新投資人可取得銀行 x ÷（股價淨值比 × 你的股東權益 + x）的股權。以高於每股淨值的價格增資，並不會讓原股東變得更富有：新投資人付的是公平價格，所以遊戲把它視為中性。</li>
+      <li>宣布後 ${CFG.eqDelay} 天現金才會入帳；承銷費用 ${CFG.eqFee*100}%；一次只能進行一筆增資；每次最多 ${CFG.eqMax} 百萬元；信心低於 ${CFG.eqConfMin} 時無法增資。</li>
+      <li>如果銀行體質健全（沒有違反任何規定，且信心 ≥ 60），宣布增資會讓存款人稍微安心；否則會被視為警訊，信心隨之下降。</li>
+      <li>你的分數是<b>原股東</b>的利得，所以股權稀釋會讓你失分。</li></ul>` },
+  confidence: { title:B('Depositor confidence and bank runs','存款人信心與銀行擠兌'), zh:'擠兌', src:B('Why are there bank runs?','為什麼會發生銀行擠兌？'), read:MISHKIN_REG,
     body:()=>`<p>People deposit money because they <b>trust</b> the bank. If they lose that trust, they withdraw, and they worry that if they are too slow there will be nothing left. When too many withdraw at once, the bank runs out of liquid assets, even if its loans are perfectly good.</p>
       <p>That is why a run can be a <b>self-fulfilling prophecy</b>: it does not require the bank to be insolvent. Runs can also spread from bank to bank (<b>contagion</b>). The underlying cause is <b>maturity mismatch</b>: deposits can be withdrawn today, while loans pay back over years.</p>
       <p><b>SVB (2023):</b> on March 9, depositors tried to withdraw so much that SVB was left with a negative cash balance of about $958 million, and regulators closed it the next day.</p>
@@ -828,80 +993,155 @@ const CONCEPTS = {
       <ul><li><b>▲ Fundamentals</b> is what depositors would think of your bank in calm times, based on your capital and liquidity ratios (and outstanding central bank loans when stigma is on).</li>
       <li>Confidence moves about 20% of the way toward ▲ each day, but <b>withdrawals by others push it down further</b>. That feedback loop is the run.</li>
       <li>Below 60, uninsured depositors start withdrawing, and faster as confidence falls. Below ${CFG.wsConfMin}, wholesale lenders leave too.</li>
-      <li>Rumors, another bank's failure, large loan sales and stigma lower confidence directly. Fast news amplifies all of them.</li></ul>` },
-  insurance: { title:'Insured and uninsured deposits', zh:'存款保險', src:'Lecture 10 · Government safety net', read:MISHKIN_REG,
+      <li>Rumors, another bank's failure, large loan sales and stigma lower confidence directly. Fast news amplifies all of them.</li></ul>`,
+    bodyZh:()=>`<p>人們把錢存進銀行，是因為<b>信任</b>這家銀行。一旦失去信任，他們就會提款，而且擔心動作太慢就什麼都拿不回來。當太多人同時提款，即使銀行的放款完全沒有問題，銀行也會耗盡流動性資產。</p>
+      <p>因此擠兌可能是一種<b>自我實現的預言</b>：銀行不一定要無力清償才會發生擠兌。擠兌也可能在銀行之間擴散（<b>傳染效應</b>）。根本原因在於<b>期限錯配</b>：存款今天就能提領，放款卻要好幾年才能收回。</p>
+      <p><b>SVB（2023）：</b>3 月 9 日，存款人試圖提領的金額大到讓 SVB 的現金餘額變成約負 9.58 億美元，主管機關隔天就將它關閉。</p>
+      <h4>在這個遊戲中</h4>
+      <ul><li><b>▲ 基本面</b>是在平靜時期，存款人根據你的資本與流動性比率（以及開啟污名效應時尚未償還的央行借款），對你的銀行應有的評價。</li>
+      <li>信心每天會朝 ▲ 移動約 20% 的距離，但<b>其他人的提款會把信心進一步往下拉</b>。這個回饋循環就是擠兌。</li>
+      <li>信心低於 60 時，未受保存款人開始提款，信心愈低提得愈快。低於 ${CFG.wsConfMin} 時，批發性融資的資金提供者也會離開。</li>
+      <li>謠言、其他銀行倒閉、大量出售放款與污名效應，都會直接降低信心。消息傳得快時，這些影響都會放大。</li></ul>` },
+  insurance: { title:B('Insured and uninsured deposits','受保存款與未受保存款'), zh:'存款保險', src:B('Government safety net','政府安全網'), read:MISHKIN_REG,
     body:()=>`<p><b>Deposit insurance</b> promises depositors their money back up to a limit even if the bank fails: in Taiwan the Central Deposit Insurance Corporation (CDIC) covers up to NT$3 million per depositor per bank; in the U.S. the FDIC covers $250,000. Insured depositors have little reason to run.</p>
       <p>When a bank fails, the insurer either pays depositors directly (<b>payoff method</b>) or arranges for a healthy bank to take it over (<b>purchase and assumption</b>). Shareholders are not protected. At SVB, the FDIC ended up protecting all deposits, but equity holders were wiped out.</p>
       <p>Drawbacks: <b>moral hazard</b> (insured depositors stop monitoring, and banks take more risk) and <b>adverse selection</b> (the safety net attracts risk-loving bankers).</p>
       <h4>In this game</h4>
       <ul><li>Insured depositors react to fear only about 12% as strongly as uninsured ones.</li>
-      <li>This economy: ${({standard:'$500M insured, $300M uninsured',full:'all deposits insured',none:'no deposit insurance'})[PARAMS.insurance]}.</li></ul>` }
+      <li>This economy: ${({standard:'$500M insured, $300M uninsured',full:'all deposits insured',none:'no deposit insurance'})[PARAMS.insurance]}.</li></ul>`,
+    bodyZh:()=>`<p><b>存款保險</b>保證即使銀行倒閉，存款人在一定額度內也能拿回存款：臺灣的中央存款保險公司對每一存款人在同一家要保機構的最高保額為新臺幣 300 萬元；美國的 FDIC 為 25 萬美元。受保存款人幾乎沒有擠兌的理由。</p>
+      <p>銀行倒閉時，存款保險機構可以直接賠付存款人（<b>賠付法</b>），或安排一家健全的銀行承接（<b>購買與承受法</b>，臺灣實務上稱為概括承受）。股東不受保障。在 SVB 事件中，FDIC 最後保障了所有存款，但股東權益全數歸零。</p>
+      <p>缺點：<b>道德風險</b>（受保存款人不再監督銀行，銀行因而承擔更多風險）與<b>逆選擇</b>（安全網會吸引偏好冒險的經營者）。</p>
+      <h4>在這個遊戲中</h4>
+      <ul><li>受保存款人對恐慌的反應強度，只有未受保存款人的約 12%。</li>
+      <li>本經濟體：${({standard:'受保存款 500 百萬元、未受保存款 300 百萬元',full:'所有存款都受保障',none:'沒有存款保險'})[PARAMS.insurance]}。</li></ul>` }
 };
 const EVENT_CONCEPT = {TAX:'liquidity', LOAN_OPP:'loans', RATE_HIKE:'bonds', BIG_CLIENT:'deposits', RUMOR:'confidence', STRESS:'capital',
   CREDIT:'loans', CONTAGION:'confidence', FREEZE:'wholesale', RATE_CUT:'bonds'};
-const infoBtn = (k, label) => `<button class="info" data-concept="${k}" aria-label="Learn: ${esc(CONCEPTS[k].title)}" title="Learn the concept">${label||'?'}</button>`;
+const ctitle = k => tr(CONCEPTS[k].title);
+const infoBtn = (k, label) => `<button class="info" data-concept="${k}" aria-label="${T('Learn: ','概念說明：')}${esc(ctitle(k))}" title="${T('Learn the concept','查看概念說明')}">${label||'?'}</button>`;
 function showConcept(k){
   const c = CONCEPTS[k]; if(!c) return;
-  $('cmodalCard').innerHTML = `<div class="kicker">Concept · ${c.src}</div><h3>${c.title} <span class="zh">${c.zh}</span></h3>
-    <div class="concept">${c.body()}</div>
-    <p class="note read">Read more: ${c.read}.</p>
-    <div class="btnrow"><button class="primary" id="cClose">Back to the game</button></div>`;
+  openConcept = k;
+  const gloss = LANG==='zh' ? c.title.en : c.zh;
+  $('cmodalCard').innerHTML = `<div class="kicker">${T('Concept','概念說明')} · ${tr(c.src)}</div><h3>${ctitle(k)} <span class="zh">${gloss}</span></h3>
+    <div class="concept">${LANG==='zh' ? c.bodyZh() : c.body()}</div>
+    <p class="note read">${T('Read more: ','延伸閱讀：')}${tr(c.read)}${T('.','。')}</p>
+    <div class="btnrow"><button class="primary" id="cClose">${T('Back to the game','返回遊戲')}</button></div>`;
   $('cmodal').classList.remove('hidden'); $('cmodalCard').scrollTop = 0;
-  $('cClose').onclick = () => $('cmodal').classList.add('hidden');
+  $('cClose').onclick = closeConcept;
 }
+function closeConcept(){ $('cmodal').classList.add('hidden'); openConcept = null; }
 document.addEventListener('click', e => {
+  const l = e.target.closest('[data-lang]'); if(l){ setLang(l.dataset.lang); return; }
   const t = e.target.closest('[data-concept]'); if(!t) return;
   e.preventDefault(); showConcept(t.dataset.concept);
 });
-document.addEventListener('keydown', e => { if(e.key==='Escape' && !$('cmodal').classList.contains('hidden')) $('cmodal').classList.add('hidden'); });
+document.addEventListener('keydown', e => { if(e.key==='Escape' && !$('cmodal').classList.contains('hidden')) closeConcept(); });
 function conceptIndexHTML(){
-  return `<h2 style="margin-top:14px">Concepts</h2><div class="cidx">${Object.keys(CONCEPTS).map(k=>`<button class="chip" data-concept="${k}">${CONCEPTS[k].title}</button>`).join('')}</div>`;
+  return `<h2 style="margin-top:14px">${T('Concepts','概念說明')}</h2><div class="cidx">${Object.keys(CONCEPTS).map(k=>`<button class="chip" data-concept="${k}">${ctitle(k)}</button>`).join('')}</div>`;
+}
+
+/* ---------- language switching ---------- */
+const STATIC = {
+  appTitle: B('Bank Manager','銀行經理人'),
+  introLead: ()=>B(`You have just been appointed manager of a commercial bank. Run it for <b>${PARAMS.days} days</b>: earn profits for shareholders, stay within the regulator's rules, and keep the bank alive through whatever the market throws at you.`,
+    `你剛被任命為一家商業銀行的經理人。請經營這家銀行 <b>${PARAMS.days} 天</b>：為股東創造獲利、遵守主管機關的規定，並讓銀行撐過市場帶來的各種衝擊。`),
+  start: B('Start','開始'), sid: B('Student ID','學號'), sname: B('Name (optional)','姓名（選填）'), bname: B('Name your bank','為你的銀行命名'),
+  startBtn: B('Start new game','開始新遊戲'), rulesBtn: B('Rules','遊戲規則'),
+  bsTitle: B('Balance sheet <span class="sub">· $ millions</span>','資產負債表 <span class="sub">· 單位：百萬元</span>'),
+  bsNote: B('“End of today” is the expected position if your decisions are submitted and nothing unexpected happens. Actual results include random deposit movements and hidden surprises.',
+    '「今日結束」欄是在你送出決策、且沒有發生意外時的預期部位。實際結果還會包含隨機的存款變動，以及事先看不到的意外事件。'),
+  decTitle: B("Today's decisions",'今日決策'), resetBtn: B('Reset','重設'), regTitle: B('Regulation','監理規定'),
+  confTitle: B('Depositor confidence','存款人信心'), expTitle: B('Expected today','今日預期'),
+  histTitle: B('History','歷史走勢'), logTitle: B('News &amp; log','新聞與紀錄')
+};
+const SETUP_MSG = { endpoint: B('Your results will be sent to your instructor when you finish.','完成後，你的結果會傳送給授課教師。'),
+  needId: B('Please enter your student ID.','請輸入學號。') };
+const defaultBank = () => T('Harborview Bank','港景銀行');
+function applyStatic(){
+  document.documentElement.lang = LANG==='zh' ? 'zh-Hant-TW' : 'en';
+  document.querySelectorAll('[data-i18n]').forEach(el=>{ const v=STATIC[el.dataset.i18n]; if(v) el.innerHTML = tr(typeof v==='function'?v():v); });
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.lang===LANG)));
+  document.querySelectorAll('button.info[data-concept]').forEach(b=>{ const k=b.dataset.concept; if(CONCEPTS[k]) b.setAttribute('aria-label', T('Learn: ','概念說明：')+ctitle(k)); });
+  $('bname').placeholder = defaultBank();
+  $('helpBtn').title = T('Rules','遊戲規則');
+  $('rules').innerHTML = rulesHTML();
+  if(savedDay!=null) $('resumeBtn').textContent = T(`Resume saved game (day ${savedDay})`, `繼續上次的遊戲（第 ${savedDay} 天）`);
+  $('setupNote').textContent = setupMsg ? tr(SETUP_MSG[setupMsg]) : '';
+  setDocTitle();
+}
+function setDocTitle(){ document.title = (G && G.s.bank) ? `${G.s.bank} · ${T('Bank Manager','銀行經理人')}` : T('Bank Manager','銀行經理人'); }
+function setLang(l){
+  if((l!=='en' && l!=='zh') || l===LANG) return;
+  LANG = l; try{ localStorage.setItem(LANG_KEY, l); }catch(e){}
+  applyStatic();
+  if(G && !$('game').classList.contains('hidden')){
+    $('brand').textContent = G.s.bank || T('Your bank','你的銀行');
+    buildLevers(); syncLevers(); render();
+    if(modalMode==='event' && G.s.event) showEvent(); else if(modalMode==='help') showHelp();
+  } else if(G && !$('end').classList.contains('hidden')) showEnd();
+  if(openConcept) showConcept(openConcept);
 }
 
 /* ---------- intro ---------- */
 function rulesHTML(){
   const p = PARAMS;
+  if(LANG==='zh') return `<h2>遊戲方式</h2>
+  <p><b>每一天</b>你都要調整資產負債表上的各項決策。頁面會預覽結果；在你按下<b>送出</b>之前，什麼事都不會發生。送出之後，客戶會採取行動、利息會結算，新聞也會傳來。</p>
+  <p><b>你的目標：</b>在讓銀行存活的前提下，盡量提高累計獲利。如果銀行倒閉，股東會血本無歸。</p>
+  <p><b>主管機關的規定：</b></p>
+  <ul style="margin:.2em 0 .6em;padding-left:1.2em">
+    <li><b>資本適足率</b>（股東權益 ÷ 放款）≥ ${CFG.minCap}%</li>
+    <li><b>流動性覆蓋比率</b>（（現金＋公債）÷ 30 天壓力情境下的流出）≥ ${CFG.minLiq}%</li>
+    <li><b>現金準備率</b>（現金 ÷ 存款）≥ ${CFG.minRes}%</li>
+  </ul>
+  <p>每違反一項規定，每天罰鍰 ${CFG.fine} 百萬元。如果資本適足率連續 ${CFG.maxCapBreachDays} 天低於最低標準，或跌破 ${CFG.closeCap}%，主管機關會勒令銀行停業。如果銀行連續 ${CFG.maxEmergDays} 天都必須靠央行緊急融通才能支付提款，也會被勒令停業。</p>
+  <p><b>銀行倒閉的情況：</b>緊急出售資產之後仍無法支付要提款的存款人、損失耗盡股東權益，或被主管機關勒令停業。</p>
+  <p><b>存款人</b>會密切關注銀行。他們的<b>信心</b>取決於銀行看起來有多穩健、新聞，以及其他存款人的行為。未受保存款人的反應最大。</p>
+  <p class="note">為了縮短遊戲時間，遊戲中一天約等於一週的利息。所有金額的單位都是百萬元。</p>
+  <div style="margin-top:8px"><span class="tag">${p.days} 天</span><span class="tag">存款保險：${({standard:'部分',full:'全額',none:'無'})[p.insurance]}</span><span class="tag">央行融通：${p.cb?'可使用':'不可使用'}</span><span class="tag">消息傳播速度：${({slow:'慢',normal:'普通',fast:'快'})[p.news]}</span></div>${conceptIndexHTML()}`;
   return `<h2>How it works</h2>
   <p><b>Each day</b> you set the levers on your balance sheet. The page previews the result; nothing happens until you click <b>Submit day</b>. Then customers act, interest is paid, and news arrives.</p>
   <p><b>Your goal:</b> maximize cumulative profit while keeping the bank alive. If the bank fails, shareholders lose everything.</p>
   <p><b>The regulator requires:</b></p>
   <ul style="margin:.2em 0 .6em;padding-left:1.2em">
     <li><b>Capital ratio</b> (equity ÷ loans) ≥ ${CFG.minCap}%</li>
-    <li><b>Liquidity coverage</b> (cash + bonds ÷ a stressed 30-day outflow) ≥ ${CFG.minLiq}%</li>
+    <li><b>Liquidity coverage</b> ((cash + bonds) ÷ a stressed 30-day outflow) ≥ ${CFG.minLiq}%</li>
     <li><b>Cash reserve</b> (cash ÷ deposits) ≥ ${CFG.minRes}%</li>
   </ul>
-  <p>Each rule broken costs a $${CFG.fine}M fine per day. If the capital ratio stays below the minimum for ${CFG.maxCapBreachDays} days in a row, or falls below ${CFG.closeCap}%, the regulator closes the bank.</p>
+  <p>Each rule broken costs a $${CFG.fine}M fine per day. If the capital ratio stays below the minimum for ${CFG.maxCapBreachDays} days in a row, or falls below ${CFG.closeCap}%, the regulator closes the bank. It also closes a bank that needs emergency central bank loans to pay withdrawals ${CFG.maxEmergDays} days in a row.</p>
   <p><b>The bank fails if</b> it cannot pay depositors who want their money (after emergency asset sales), if losses wipe out its equity, or if the regulator closes it.</p>
   <p><b>Depositors</b> watch the bank. Their <b>confidence</b> depends on how strong the bank looks, the news, and what other depositors are doing. Uninsured depositors react most.</p>
   <p class="note">To keep the game short, one game day earns about one week of interest. All amounts are in $ millions.</p>
   <div style="margin-top:8px"><span class="tag">${p.days} days</span><span class="tag">Deposit insurance: ${({standard:'partial',full:'full',none:'none'})[p.insurance]}</span><span class="tag">Central bank lending: ${p.cb?'available':'not available'}</span><span class="tag">News speed: ${p.news}</span></div>${conceptIndexHTML()}`;
 }
 function initIntro(){
-  $('rules').innerHTML = rulesHTML();
   document.querySelectorAll('.daysN').forEach(e=>e.textContent=PARAMS.days);
   const saved = loadSaved();
   if(saved && saved.s && saved.s.status==='running'){
     $('resumeBtn').classList.remove('hidden');
-    $('resumeBtn').textContent = `Resume saved game (day ${saved.s.day})`;
+    savedDay = saved.s.day;
   }
-  $('setupNote').textContent = PARAMS.endpoint ? 'Your results will be sent to your instructor when you finish.' : '';
+  setupMsg = PARAMS.endpoint ? 'endpoint' : '';
+  applyStatic();
   $('startBtn').onclick = () => {
     const sid=$('sid').value.trim();
-    if(!sid){ $('setupNote').textContent='Please enter your student ID.'; $('sid').focus(); return; }
+    if(!sid){ setupMsg='needId'; $('setupNote').textContent=tr(SETUP_MSG.needId); $('sid').focus(); return; }
     const prev = loadSaved();
     const attempt = prev && prev.student===sid ? (prev.attempt||1)+1 : 1;
     const s = newGame(PARAMS);
-    s.bank = $('bname').value.replace(/[<>&"']/g,'').trim().slice(0,40) || 'Harborview Bank';
+    s.bank = $('bname').value.replace(/[<>&"']/g,'').trim().slice(0,40) || defaultBank();
     G = { s, hist:[Object.assign(snapshot(s,0),{out:0})], log:[], student:sid, name:$('sname').value.trim(),
           bank:s.bank, cls:PARAMS.cls, attempt, actions:defaultActions(s), started:new Date().toISOString() };
-    pushLog(0, 'ev', `You take charge of ${esc(s.bank)}. Equity: $${fm(equity(s))}M.`);
+    pushLog(0, 'ev', B(`You take charge of ${esc(s.bank)}. Equity: $${fm(equity(s))}M.`, `你開始掌管${esc(s.bank)}。股東權益：${fm(equity(s))} 百萬元。`));
     enterGame();
   };
   $('resumeBtn').onclick = () => { G = loadSaved(); enterGame(); };
 }
 function enterGame(){
   $('intro').classList.add('hidden'); $('end').classList.add('hidden'); $('game').classList.remove('hidden');
-  $('brand').textContent = G.s.bank || 'Your bank'; document.title = (G.s.bank||'Bank') + ' · Bank Manager';
+  $('brand').textContent = G.s.bank || T('Your bank','你的銀行'); setDocTitle();
   buildLevers(); beginDay();
 }
 
@@ -915,20 +1155,30 @@ function beginDay(){
 }
 function showEvent(){
   const s=G.s, ev=s.event, E=EVENTS[ev.type];
-  const ch = E.choices(s, ev.data);
-  $('modalCard').innerHTML = `<div class="kicker">Day ${s.day} · ${E.kicker}</div><h3>${E.title}</h3><p>${E.body(s,ev.data)}</p>
-    ${EVENT_CONCEPT[ev.type]?`<button class="learn" data-concept="${EVENT_CONCEPT[ev.type]}">Concept: ${CONCEPTS[EVENT_CONCEPT[ev.type]].title} →</button>`:''}
-    <div>${ch.map((c,i)=>`<button class="choice" data-i="${i}"><b>${c.label}</b>${c.desc?`<span>${c.desc}</span>`:''}</button>`).join('')}</div>`;
+  const ch = E.choices(s, ev.data), ck = EVENT_CONCEPT[ev.type];
+  modalMode = 'event';
+  $('modalCard').innerHTML = `<div class="kicker">${T(`Day ${s.day}`,`第 ${s.day} 天`)} · ${tr(E.kicker)}</div><h3>${tr(E.title)}</h3><p>${E.body(s,ev.data)}</p>
+    ${ck?`<button class="learn" data-concept="${ck}">${T('Concept: ','概念說明：')}${ctitle(ck)} →</button>`:''}
+    <div>${ch.map((c,i)=>`<button class="choice" data-i="${i}"><b>${tr(c.label)}</b>${c.desc?`<span>${c.desc}</span>`:''}</button>`).join('')}</div>`;
   $('modal').classList.remove('hidden');
   $('modalCard').querySelectorAll('.choice').forEach(b=>b.onclick=()=>{
     const label = resolveEvent(s, +b.dataset.i);
-    G.pendingEvent = {type:ev.type, choice:label};
-    pushLog(s.day,'ev',`${E.title}${ch.length>1?` → ${label}`:''}`);
-    if(s.cash<0) pushLog(s.day,'bad',`Your cash is now negative ($${fm(s.cash)}M). An asset sale has been pre-filled to cover it; adjust as you like before submitting.`);
-    $('modal').classList.add('hidden');
+    G.pendingEvent = {type:ev.type, choice:enOf(label)};
+    const multi = ch.length>1;
+    pushLog(s.day,'ev', B(`${E.title.en}${multi?` → ${enOf(label)}`:''}`, `${E.title.zh}${multi?` → ${label.zh}`:''}`));
+    if(s.cash<0) pushLog(s.day,'bad', B(`Your cash is now negative ($${fm(s.cash)}M). An asset sale has been pre-filled to cover it; adjust as you like before submitting.`,
+      `你的現金現在是負數（${fm(s.cash)} 百萬元）。系統已預先填入一筆資產出售來補足；送出前你可以自行調整。`));
+    $('modal').classList.add('hidden'); modalMode = null;
     G.actions = defaultActions(s); syncLevers(); render(); store();
   });
 }
+function showHelp(){
+  modalMode = 'help';
+  $('modalCard').innerHTML = rulesHTML()+`<div class="btnrow"><button class="primary" id="closeHelp">${T('Close','關閉')}</button></div>`;
+  $('modal').classList.remove('hidden');
+  $('closeHelp').onclick = ()=>{ $('modal').classList.add('hidden'); modalMode = null; };
+}
+const BREACH = { capital:B('capital','資本適足率'), liquidity:B('liquidity','流動性覆蓋比率'), reserve:B('reserve','現金準備率') };
 function submitDay(){
   const s=G.s, a=Object.assign({},G.actions);
   if(validate(s,a).length) return;
@@ -941,15 +1191,23 @@ function submitDay(){
          forced:rep.forced, forcedLoss:rep.forcedLoss, emCB:rep.emCB, fines:rep.fines, breaches:rep.breaches}, snap });
   G.pendingEvent=null;
   rep.msgs.forEach(m=>pushLog(day,m.cls,m.t));
-  let line = `Profit ${rep.profit>=0?'+':''}${fm(rep.profit,2)}M. Deposits ${rep.depOut>0?'−':'+'}$${fm(Math.abs(rep.depOut))}M`;
-  if(rep.panicOut>0.5) line += ` (about $${fm(rep.panicOut)}M from nervous depositors)`;
-  pushLog(day, rep.panicOut>3?'bad':'', line+'.');
-  if(rep.wsOut>0.05) pushLog(day,'bad',`Wholesale lenders pulled $${fm(rep.wsOut)}M.`);
-  if(a.equity>0){ const p=s.eqPending[s.eqPending.length-1]; if(p) pushLog(day,'ev',`Share offering announced at ${fm(p.pb,2)}× book: new investors will own ${fm(p.share*100,1)}%. $${fm(p.cash)}M arrives on day ${p.day}.`); }
-  if(rep.eqIn>0) pushLog(day,'ev',`Share offering settled: +$${fm(rep.eqIn)}M cash and capital.`);
-  if(rep.forced>0) pushLog(day,'bad',`Cash ran out: emergency sale of $${fm(rep.forced)}M of assets (loss $${fm(rep.forcedLoss,2)}M)${rep.emCB>0?` and $${fm(rep.emCB)}M emergency central bank borrowing`:''}.`);
-  else if(rep.emCB>0) pushLog(day,'bad',`Emergency central bank borrowing: $${fm(rep.emCB)}M.`);
-  if(rep.breaches.length) pushLog(day,'bad',`Rule broken: ${rep.breaches.join(', ')}. Fine $${fm(rep.fines,2)}M.`);
+  const sg = rep.profit>=0?'+':'', ds = rep.depOut>0?'−':'+';
+  let en = `Profit ${sg}${fm(rep.profit,2)}M. Deposits ${ds}$${fm(Math.abs(rep.depOut))}M`;
+  let zh = `獲利 ${sg}${fm(rep.profit,2)} 百萬元。存款 ${ds}${fm(Math.abs(rep.depOut))} 百萬元`;
+  if(rep.panicOut>0.5){ en += ` (about $${fm(rep.panicOut)}M from nervous depositors)`; zh += `（其中約 ${fm(rep.panicOut)} 百萬元來自不安的存款人）`; }
+  pushLog(day, rep.panicOut>3?'bad':'', B(en+'.', zh+'。'));
+  if(rep.wsOut>0.05) pushLog(day,'bad',B(`Wholesale lenders pulled $${fm(rep.wsOut)}M.`, `批發性融資的資金提供者抽回了 ${fm(rep.wsOut)} 百萬元。`));
+  if(a.equity>0){ const p=s.eqPending[s.eqPending.length-1]; if(p) pushLog(day,'ev',B(
+    `Share offering announced at ${fm(p.pb,2)}× book: new investors will own ${fm(p.share*100,1)}%. $${fm(p.cash)}M arrives on day ${p.day}.`,
+    `宣布現金增資，價格為每股淨值的 ${fm(p.pb,2)} 倍：新投資人將持有 ${fm(p.share*100,1)}% 的股權。${fm(p.cash)} 百萬元將於第 ${p.day} 天入帳。`)); }
+  if(rep.eqIn>0) pushLog(day,'ev',B(`Share offering settled: +$${fm(rep.eqIn)}M cash and capital.`, `現金增資完成：現金與資本增加 ${fm(rep.eqIn)} 百萬元。`));
+  if(rep.forced>0) pushLog(day,'bad',B(
+    `Cash ran out: emergency sale of $${fm(rep.forced)}M of assets (loss $${fm(rep.forcedLoss,2)}M)${rep.emCB>0?` and $${fm(rep.emCB)}M emergency central bank borrowing`:''}.`,
+    `現金用罄：緊急出售 ${fm(rep.forced)} 百萬元的資產（損失 ${fm(rep.forcedLoss,2)} 百萬元）${rep.emCB>0?`，並向央行緊急借款 ${fm(rep.emCB)} 百萬元`:''}。`));
+  else if(rep.emCB>0) pushLog(day,'bad',B(`Emergency central bank borrowing: $${fm(rep.emCB)}M.`, `向央行緊急借款：${fm(rep.emCB)} 百萬元。`));
+  if(rep.breaches.length) pushLog(day,'bad',B(
+    `Rule broken: ${rep.breaches.map(x=>BREACH[x].en).join(', ')}. Fine $${fm(rep.fines,2)}M.`,
+    `違反規定：${rep.breaches.map(x=>BREACH[x].zh).join('、')}。罰鍰 ${fm(rep.fines,2)} 百萬元。`));
   advance(s);
   if(s.status!=='running'){ clearSaved(); showEnd(); return; }
   beginDay();
@@ -959,9 +1217,9 @@ function pushLog(day,cls,t){ G.log_ui = G.log_ui||[]; G.log_ui.unshift({day,cls,
 /* ---------- levers ---------- */
 function buildLevers(){
   $('levers').innerHTML = LEVERS.map(L=>`<div class="lever" id="lv-${L.k}">
-    <div class="row"><span class="lab">${L.label}${infoBtn(L.c)}</span>
-      <span class="val"><input type="number" id="n-${L.k}" step="${L.step}"><span class="mono" style="font-size:.8rem;color:var(--muted)">${L.unit}</span></span></div>
-    <input type="range" id="r-${L.k}" step="${L.step}" aria-label="${L.label}">
+    <div class="row"><span class="lab">${tr(L.label)}${infoBtn(L.c)}</span>
+      <span class="val"><input type="number" id="n-${L.k}" step="${L.step}"><span class="mono" style="font-size:.8rem;color:var(--muted)">${tr(L.unit)}</span></span></div>
+    <input type="range" id="r-${L.k}" step="${L.step}" aria-label="${esc(tr(L.label))}">
     <div class="rng"><span id="min-${L.k}"></span><span id="max-${L.k}"></span></div>
     <div class="help" id="h-${L.k}"></div></div>`).join('');
   for(const L of LEVERS){
@@ -972,8 +1230,7 @@ function buildLevers(){
   }
   $('resetBtn').onclick = ()=>{ G.actions=defaultActions(G.s); syncLevers(); render(); };
   $('submitBtn').onclick = submitDay;
-  $('helpBtn').onclick = ()=>{ $('modalCard').innerHTML = rulesHTML()+`<div class="btnrow"><button class="primary" id="closeHelp">Close</button></div>`;
-    $('modal').classList.remove('hidden'); $('closeHelp').onclick=()=>$('modal').classList.add('hidden'); };
+  $('helpBtn').onclick = showHelp;
 }
 function syncLevers(){
   const s=G.s, lim=limits(s);
@@ -998,7 +1255,7 @@ function render(){
   const rep = stepDay(t, a, true);
   $('errors').textContent = errs.join(' ');
   $('submitBtn').disabled = errs.length>0;
-  $('submitBtn').textContent = s.day>=s.days ? 'Submit final day' : `Submit day ${s.day}`;
+  $('submitBtn').textContent = s.day>=s.days ? T('Submit final day','送出最後一天') : T(`Submit day ${s.day}`,`送出第 ${s.day} 天`);
   renderStats(s); renderBS(s,t); renderRegs(s,t); renderConf(s,t); renderFlows(rep,t); renderCharts($('charts'));
   renderLog();
 }
@@ -1006,79 +1263,87 @@ function renderStats(s){
   const gain = ownersGain(s), q = pbParts(s);
   const st=(k,v,extra='')=>`<div class="stat"><span class="k">${k}</span><span class="v" ${extra}>${v}</span></div>`;
   $('stats').innerHTML =
-    `<div class="stat"><span class="k">Day</span><span class="v">${s.day} / ${s.days}</span><div class="daybar"><div style="width:${(s.day-1)/s.days*100}%"></div></div></div>`+
-    st('Confidence', Math.round(s.conf), `style="color:${s.conf<30?'var(--bad)':s.conf<60?'var(--warn)':'var(--good)'}"`)+
-    st('Equity', '$'+fm(equity(s))+'M')+
-    st('Shareholders\' gain', (gain>=0?'+':'')+fm(gain,2)+'M', `class="v ${gain>=0?'up':'down'}"`)+
-    st(`ROE (${CFG.roeWindow}d, annual)`+infoBtn('roe'), fm(q.roe,1)+'%')+
-    st('Price / book'+infoBtn('equity'), fm(q.pb,2)+'×', `style="color:${q.pb<0.8?'var(--bad)':q.pb<1?'var(--warn)':'var(--ink)'}"`)+
-    st('Policy rate', fm(s.r,2)+'%');
+    `<div class="stat"><span class="k">${T('Day','天數')}</span><span class="v">${s.day} / ${s.days}</span><div class="daybar"><div style="width:${(s.day-1)/s.days*100}%"></div></div></div>`+
+    st(T('Confidence','信心'), Math.round(s.conf), `style="color:${s.conf<30?'var(--bad)':s.conf<60?'var(--warn)':'var(--good)'}"`)+
+    st(T('Equity','股東權益'), mon(equity(s)))+
+    st(T('Shareholders\' gain','股東利得'), (gain>=0?'+':'')+fm(gain,2)+T('M',' 百萬元'), `class="v ${gain>=0?'up':'down'}"`)+
+    st(T(`ROE (${CFG.roeWindow}d, annual)`,`ROE（近 ${CFG.roeWindow} 天，年化）`)+infoBtn('roe'), fm(q.roe,1)+'%')+
+    st(T('Price / book','股價淨值比')+infoBtn('equity'), fm(q.pb,2)+'×', `style="color:${q.pb<0.8?'var(--bad)':q.pb<1?'var(--warn)':'var(--ink)'}"`)+
+    st(T('Policy rate','政策利率'), fm(s.r,2)+'%');
 }
 function renderBS(s,t){
   const row=(lab,a,b,cls='')=>{ const d=b-a; const dc=Math.abs(d)<0.05?'':(d>0?'up':'down');
     return `<tr class="${cls}"><td>${lab}</td><td class="n">${fm(a)}</td><td class="n">${fm(b)}</td><td class="n ${dc}">${Math.abs(d)<0.05?'':(d>0?'+':'')+fm(d)}</td></tr>`; };
-  $('bs').innerHTML = `<tr><th>Item</th><th>Now</th><th>End of today</th><th>Change</th></tr>
-   <tr class="sec"><td colspan="4">Assets</td></tr>
-   ${row('Cash &amp; reserves',s.cash,t.cash)}
-   ${row(`Government bonds <span class="note">(price ${fm(s.bondPrice*100,1)})</span>`,bondsMV(s),bondsMV(t))}
-   ${row(`Loans <span class="note">(${fm(s.loanRate,2)}%)</span>`,s.loans,t.loans)}
-   ${row('Total assets',assets(s),assets(t),'tot')}
-   <tr class="sec"><td colspan="4">Liabilities &amp; equity</td></tr>
-   ${row('Insured deposits'+infoBtn('insurance'),s.depI,t.depI)}
-   ${row('Uninsured deposits',s.depU,t.depU)}
-   ${row('Wholesale funding',s.wholesale,t.wholesale)}
-   ${row('Central bank loans',s.cb,t.cb)}
-   ${row('Equity',equity(s),equity(t))}
-   ${row('Total',assets(s),assets(t),'tot')}`;
+  $('bs').innerHTML = `<tr><th>${T('Item','項目')}</th><th>${T('Now','目前')}</th><th>${T('End of today','今日結束')}</th><th>${T('Change','變動')}</th></tr>
+   <tr class="sec"><td colspan="4">${T('Assets','資產')}</td></tr>
+   ${row(T('Cash &amp; reserves','現金與準備金'),s.cash,t.cash)}
+   ${row(`${T('Government bonds','公債')} <span class="note">(${T('price','價格')} ${fm(s.bondPrice*100,1)})</span>`,bondsMV(s),bondsMV(t))}
+   ${row(`${T('Loans','放款')} <span class="note">(${fm(s.loanRate,2)}%)</span>`,s.loans,t.loans)}
+   ${row(T('Total assets','資產總額'),assets(s),assets(t),'tot')}
+   <tr class="sec"><td colspan="4">${T('Liabilities &amp; equity','負債與股東權益')}</td></tr>
+   ${row(T('Insured deposits','受保存款')+infoBtn('insurance'),s.depI,t.depI)}
+   ${row(T('Uninsured deposits','未受保存款'),s.depU,t.depU)}
+   ${row(T('Wholesale funding','批發性融資'),s.wholesale,t.wholesale)}
+   ${row(T('Central bank loans','央行借款'),s.cb,t.cb)}
+   ${row(T('Equity','股東權益'),equity(s),equity(t))}
+   ${row(T('Total','合計'),assets(s),assets(t),'tot')}`;
 }
 function renderRegs(s,t){
   const a=regs(s), b=regs(t);
   const item=(nm,def,cur,nxt,min,ok,ck)=>{
-    const badge = ok ? (nxt<min*1.08?'<span class="badge warn">Close</span>':'<span class="badge ok">OK</span>') : '<span class="badge no">Breach</span>';
+    const badge = ok ? (nxt<min*1.08?`<span class="badge warn">${T('Close','接近下限')}</span>`:`<span class="badge ok">${T('OK','合格')}</span>`) : `<span class="badge no">${T('Breach','違規')}</span>`;
     const f=v=>v>500?'—':fm(v,1)+'%';
     return `<div class="reg"><span class="nm">${nm}${infoBtn(ck)}</span>${badge}
-      <span class="mono" style="font-size:.85rem">${f(cur)} → <b>${f(nxt)}</b></span><span class="mono" style="font-size:.78rem;color:var(--muted)">min ${fm(min,1)}%</span>
+      <span class="mono" style="font-size:.85rem">${f(cur)} → <b>${f(nxt)}</b></span><span class="mono" style="font-size:.78rem;color:var(--muted)">${T('min','最低')} ${fm(min,1)}%</span>
       <span class="def">${def}</span></div>`;
   };
   $('regs').innerHTML =
-    item('Capital ratio','Equity ÷ loans. Your cushion against losses.',a.cap,b.cap,b.capMin,b.okCap,'capital')+
-    item('Liquidity coverage','Cash + bonds ÷ withdrawals in a 30-day stress.',a.liq,b.liq,b.liqMin,b.okLiq,'liquidity')+
-    item('Cash reserve','Cash ÷ deposits.',a.res,b.res,b.resMin,b.okRes,'reserves')+
-    (s.capBreach>0?`<p class="note" style="color:var(--bad)">Capital below minimum for ${s.capBreach} day(s). Closure at ${CFG.maxCapBreachDays}.</p>`:'');
+    item(T('Capital ratio','資本適足率'),T('Equity ÷ loans. Your cushion against losses.','股東權益 ÷ 放款。吸收損失的緩衝。'),a.cap,b.cap,b.capMin,b.okCap,'capital')+
+    item(T('Liquidity coverage','流動性覆蓋比率'),T('(Cash + bonds) ÷ withdrawals in a 30-day stress.','（現金＋公債）÷ 30 天壓力情境下的提領。'),a.liq,b.liq,b.liqMin,b.okLiq,'liquidity')+
+    item(T('Cash reserve','現金準備率'),T('Cash ÷ deposits.','現金 ÷ 存款。'),a.res,b.res,b.resMin,b.okRes,'reserves')+
+    (s.capBreach>0?`<p class="note" style="color:var(--bad)">${T(`Capital below minimum for ${s.capBreach} day(s). Closure at ${CFG.maxCapBreachDays}.`,`資本適足率已連續 ${s.capBreach} 天低於最低標準；達 ${CFG.maxCapBreachDays} 天將被勒令停業。`)}</p>`:'')+
+    (s.emDays>0?`<p class="note" style="color:var(--bad)">${T(`Emergency central bank loans needed ${s.emDays} day(s) in a row. Closure at ${CFG.maxEmergDays}.`,`已連續 ${s.emDays} 天需要央行緊急融通；達 ${CFG.maxEmergDays} 天將被勒令停業。`)}</p>`:'');
 }
 function renderConf(s,t){
   const tgt = confTarget(t);
-  const txt = s.conf>=60 ? 'Depositors are calm.' : s.conf>=30 ? 'Depositors are nervous. Uninsured depositors are starting to withdraw.' : 'Depositors are panicking. A run is underway.';
+  const txt = s.conf>=60 ? T('Depositors are calm.','存款人很平靜。')
+    : s.conf>=30 ? T('Depositors are nervous. Uninsured depositors are starting to withdraw.','存款人感到不安，未受保存款人開始提款。')
+    : T('Depositors are panicking. A run is underway.','存款人陷入恐慌，擠兌正在發生。');
   $('conf').innerHTML = `<div class="meter"><span class="tickmark" style="left:30%"></span><span class="tickmark" style="left:60%"></span>
     <span class="pin" style="left:${s.conf}%"></span><span class="tri" style="left:${tgt}%">▲</span></div>
-    <div class="conf-legend"><span><i class="lg-pin"></i>Now <b class="mono">${Math.round(s.conf)}</b></span><span><span class="lg-tri">▲</span>Fundamentals <b class="mono">${Math.round(tgt)}</b> <span class="note">(after today's decisions)</span></span></div>
-    <div class="conf-txt">${txt} Confidence drifts toward what your fundamentals justify (▲), but withdrawals by others can drag it down further.${s.wholesale>0&&s.conf<CFG.wsConfMin?' <b>Wholesale lenders are pulling out.</b>':''}</div>`;
+    <div class="conf-legend"><span><i class="lg-pin"></i>${T('Now','目前')} <b class="mono">${Math.round(s.conf)}</b></span><span><span class="lg-tri">▲</span>${T('Fundamentals','基本面')} <b class="mono">${Math.round(tgt)}</b> <span class="note">${T("(after today's decisions)",'（依今日決策計算）')}</span></span></div>
+    <div class="conf-txt">${txt} ${T('Confidence drifts toward what your fundamentals justify (▲), but withdrawals by others can drag it down further.','信心會逐漸趨向基本面所支持的水準（▲），但其他人的提款可能把它拉得更低。')}${s.wholesale>0&&s.conf<CFG.wsConfMin?` <b>${T('Wholesale lenders are pulling out.','批發性融資的資金提供者正在撤資。')}</b>`:''}</div>`;
 }
 function renderFlows(rep,t){
   const r=(k,v,cls='')=>`<tr class="${cls}"><td>${k}</td><td class="n mono">${(v>=0?'+':'')+fm(v,2)}</td></tr>`;
-  let h = r('Interest income',rep.inc)+r('Interest paid',-rep.intExp)+r('Operating costs',-rep.opex)+r('Normal loan losses',-rep.loss);
+  let h = r(T('Interest income','利息收入'),rep.inc)+r(T('Interest paid','利息支出'),-rep.intExp)+r(T('Operating costs','營業費用'),-rep.opex)+r(T('Normal loan losses','正常放款損失'),-rep.loss);
   { const s0=G.s, a0=G.actions, frz=modAny(s0,'freeze');
     const lossL = Math.min(a0.sellLoans, s0.loans)*(frz?CFG.freezeDisc:CFG.fireDisc);
     const lossB = a0.bonds<0 ? Math.min(-a0.bonds, bondsMV(s0))*(frz?CFG.freezeBondCost:CFG.bondSellCost) : 0;
-    if(lossL>0.005) h+=r('Discount on loans sold',-lossL);
-    if(lossB>0.005) h+=r('Bond sale costs',-lossB); }
-  if(rep.fines) h+=r('Fines',-rep.fines);
-  if(rep.forcedLoss) h+=r('Emergency sale losses',-rep.forcedLoss);
-  h += r('Expected profit today',rep.profit,'tot');
-  h += `<tr><td colspan="2" style="padding-top:8px;color:var(--muted);font-size:.78rem">Cash movements</td></tr>`;
-  h += r('Deposit flow from rates',-rep.rateFlow);
-  if(rep.panicOut>0.05) h+=r('Nervous withdrawals (expected)',-rep.panicOut);
-  if(rep.sched>0.05) h+=r('Scheduled outflows',-rep.sched);
-  if(rep.wsOut>0.05) h+=r('Wholesale pulled',-rep.wsOut);
-  h += r('Loan repayments',rep.repay);
-  if(rep.eqIn>0.005) h+=r('Share offering settles',rep.eqIn);
+    if(lossL>0.005) h+=r(T('Discount on loans sold','出售放款折價損失'),-lossL);
+    if(lossB>0.005) h+=r(T('Bond sale costs','出售公債成本'),-lossB); }
+  if(rep.fines) h+=r(T('Fines','罰鍰'),-rep.fines);
+  if(rep.forcedLoss) h+=r(T('Emergency sale losses','緊急出售損失'),-rep.forcedLoss);
+  { const ev = G.s.eqStart!=null ? equity(G.s)-G.s.eqStart : 0;
+    if(Math.abs(ev)>0.005) h+=r(T("Today's news event",'今日新聞事件'),ev); }
+  h += r(T('Expected profit today','今日預期獲利'),rep.profit,'tot');
+  h += `<tr><td colspan="2" style="padding-top:8px;color:var(--muted);font-size:.78rem">${T('Cash movements','現金變動')}</td></tr>`;
+  h += r(T('Deposit flow from rates','利率引起的存款流動'),-rep.rateFlow);
+  if(rep.panicOut>0.05) h+=r(T('Nervous withdrawals (expected)','恐慌提領（預期）'),-rep.panicOut);
+  if(rep.sched>0.05) h+=r(T('Scheduled outflows','預定流出'),-rep.sched);
+  if(rep.wsOut>0.05) h+=r(T('Wholesale pulled','批發性融資抽回'),-rep.wsOut);
+  h += r(T('Loan repayments','放款還款'),rep.repay);
+  if(rep.eqIn>0.005) h+=r(T('Share offering settles','現金增資入帳'),rep.eqIn);
   if(G.actions.equity>0){ const s0=G.s, x=G.actions.equity, f=newInvestorShare(s0,x);
     const worth = f*(equity(s0)+eqPendingCash(s0)+x*(1-CFG.eqFee)), hl=issueHealthy(s0);
-    h+=`<tr><td colspan="2" style="font-size:.82rem;padding-top:6px">📣 Share offering: $${fm(x*(1-CFG.eqFee))}M arrives on day ${s0.day+CFG.eqDelay}. New investors get <b>${fm(f*100,1)}%</b> of the bank, worth $${fm(worth)}M of book equity${worth>x+0.05?` (<span class="down">$${fm(worth-x)}M more than they pay</span>)`:''}. Confidence ${hl?'+'+fm(Math.min(4,x/8),1):'<span class="down">−'+fm(5*newsMult(s0),1)+'</span>'}.</td></tr>`; }
+    const net = x*(1-CFG.eqFee), dc = hl?'+'+fm(Math.min(4,x/8),1):'<span class="down">−'+fm(5*newsMult(s0),1)+'</span>';
+    h+=`<tr><td colspan="2" style="font-size:.82rem;padding-top:6px">📣 ${T(
+      `Share offering: $${fm(net)}M arrives on day ${s0.day+CFG.eqDelay}. New investors get <b>${fm(f*100,1)}%</b> of the bank, worth $${fm(worth)}M of book equity${worth>x+0.05?` (<span class="down">$${fm(worth-x)}M more than they pay</span>)`:''}. Confidence ${dc}.`,
+      `現金增資：${fm(net)} 百萬元將於第 ${s0.day+CFG.eqDelay} 天入帳。新投資人取得銀行 <b>${fm(f*100,1)}%</b> 的股權，相當於 ${fm(worth)} 百萬元的帳面股東權益${worth>x+0.05?`（<span class="down">比他們支付的金額多 ${fm(worth-x)} 百萬元</span>）`:''}。信心 ${dc}。`)}</td></tr>`; }
   const sh = saleHit(G.actions.sellLoans)*newsMult(G.s);
-  if(sh>0) h+=`<tr><td colspan="2" style="color:var(--warn);font-size:.82rem">⚠ A $${fm(G.actions.sellLoans,0)}M loan sale will be noticed: confidence −${fm(sh,1)}.</td></tr>`;
-  if(rep.forced>0) h+=`<tr><td colspan="2" style="color:var(--bad);font-size:.82rem">⚠ At this plan you run out of cash and must sell $${fm(rep.forced)}M of assets in an emergency.</td></tr>`;
-  if(t.status==='failed') h+=`<tr><td colspan="2" style="color:var(--bad);font-weight:600">⚠ At this plan the bank is expected to FAIL today.</td></tr>`;
+  if(sh>0) h+=`<tr><td colspan="2" style="color:var(--warn);font-size:.82rem">⚠ ${T(`A $${fm(G.actions.sellLoans,0)}M loan sale will be noticed: confidence −${fm(sh,1)}.`,`出售 ${fm(G.actions.sellLoans,0)} 百萬元的放款會被市場注意到：信心 −${fm(sh,1)}。`)}</td></tr>`;
+  if(rep.forced>0) h+=`<tr><td colspan="2" style="color:var(--bad);font-size:.82rem">⚠ ${T(`At this plan you run out of cash and must sell $${fm(rep.forced)}M of assets in an emergency.`,`依照這個計畫，你會用罄現金，必須緊急出售 ${fm(rep.forced)} 百萬元的資產。`)}</td></tr>`;
+  if(t.status==='failed') h+=`<tr><td colspan="2" style="color:var(--bad);font-weight:600">⚠ ${T('At this plan the bank is expected to FAIL today.','依照這個計畫，銀行預計今天就會<b>倒閉</b>。')}</td></tr>`;
   $('flows').innerHTML = h;
 }
 function lineSVG(vals, opt={}){
@@ -1095,63 +1360,85 @@ function lineSVG(vals, opt={}){
     <circle cx="${X(n-1)}" cy="${Yf(vals[n-1])}" r="3" fill="var(--accent)"/></svg>`;
 }
 function renderCharts(el){
-  const h=G.hist, D=G.s.days+1;
+  const h=G.hist, D=G.s.days+1, last=h[h.length-1];
   const c=(t,vals,opt)=>`<div class="chart"><div class="t">${t}</div>${lineSVG(vals,Object.assign({days:D},opt))}</div>`;
-  el.innerHTML = c(`Confidence · ${Math.round(h[h.length-1].conf)}`,h.map(x=>x.conf),{min:0,max:100,line:30})+
-    c(`Cash · $${fm(h[h.length-1].cash)}M`,h.map(x=>x.cash),{min:0})+
-    c(`Shareholders' gain · ${(h[h.length-1].gain??h[h.length-1].profit)<0?'−':'+'}$${fm(Math.abs(h[h.length-1].gain??h[h.length-1].profit),2)}M`,h.map(x=>x.gain??x.profit),{line:0})+
-    c(`Deposits · $${fm(h[h.length-1].depI+h[h.length-1].depU)}M`,h.map(x=>x.depI+x.depU),{});
+  const g = last.gain??last.profit;
+  el.innerHTML = c(`${T('Confidence','信心')} · ${Math.round(last.conf)}`,h.map(x=>x.conf),{min:0,max:100,line:30})+
+    c(`${T('Cash','現金')} · ${mon(last.cash)}`,h.map(x=>x.cash),{min:0})+
+    c(`${T("Shareholders' gain",'股東利得')} · ${g<0?'−':'+'}${T(`$${fm(Math.abs(g),2)}M`,`${fm(Math.abs(g),2)} 百萬元`)}`,h.map(x=>x.gain??x.profit),{line:0})+
+    c(`${T('Deposits','存款')} · ${mon(last.depI+last.depU)}`,h.map(x=>x.depI+x.depU),{});
 }
 function renderLog(){
-  $('log').innerHTML = (G.log_ui||[]).slice(0,120).map(l=>`<li class="${l.cls}"><span class="d">D${l.day}</span>${l.t}</li>`).join('');
+  $('log').innerHTML = (G.log_ui||[]).slice(0,120).map(l=>`<li class="${l.cls}"><span class="d">${T(`D${l.day}`,`第${l.day}天`)}</span>${tr(l.t)}</li>`).join('');
 }
 
 /* ---------- end ---------- */
 function showEnd(){
   const s=G.s, sm=summary(s,G.hist);
-  G.summary=sm; G.finished=new Date().toISOString();
+  const keep = ['q1','q2','q3'].map(id=>($(id)||{}).value||'');   // survive a language switch
+  G.summary=sm; if(!G.finished) G.finished=new Date().toISOString();
+  modalMode = null; $('modal').classList.add('hidden');
   $('game').classList.add('hidden'); const el=$('end'); el.classList.remove('hidden');
-  const reasons = {
+  const bank = esc(s.bank);
+  const reasons = LANG==='zh' ? {
+    illiquid: `第 ${sm.failDay} 天，即使緊急出售資產，銀行仍無法支付要提款的存款人。${sm.equityEnd>0?`請注意：當時銀行的<b>股東權益仍為正值（${fm(sm.equityEnd)} 百萬元）</b>。它有清償能力，但缺乏流動性。`:''}`,
+    insolvent: `第 ${sm.failDay} 天，損失耗盡了銀行的股東權益，其資產價值已低於負債。`,
+    closed: `第 ${sm.failDay} 天，主管機關因銀行資本長期不足而勒令停業。`,
+    lolr: `第 ${sm.failDay} 天，銀行已連續 ${CFG.maxEmergDays} 天仰賴央行的緊急融通才能支付提款，主管機關因此勒令停業。最後貸款者是用來協助銀行度過暫時性的擠兌，而不是無限期地支撐它。${sm.equityEnd>0?`請注意：當時銀行的<b>股東權益仍為正值（${fm(sm.equityEnd)} 百萬元）</b>。`:''}`
+  } : {
     illiquid: `On day ${sm.failDay}, the bank could not pay depositors who wanted their money, even after selling assets in an emergency.${sm.equityEnd>0?` Note: at that moment the bank still had <b>positive equity ($${fm(sm.equityEnd)}M)</b>. It was solvent but not liquid.`:''}`,
     insolvent: `On day ${sm.failDay}, losses wiped out the bank's equity. Its assets were worth less than what it owed.`,
-    closed: `On day ${sm.failDay}, the regulator closed the bank because its capital was too low for too long.`
+    closed: `On day ${sm.failDay}, the regulator closed the bank because its capital was too low for too long.`,
+    lolr: `On day ${sm.failDay}, the regulator closed the bank: for ${CFG.maxEmergDays} days in a row it could pay withdrawals only with emergency loans from the central bank. A lender of last resort helps a bank through a temporary run; it does not keep it alive indefinitely.${sm.equityEnd>0?` Note: at that moment the bank still had <b>positive equity ($${fm(sm.equityEnd)}M)</b>.`:''}`
   };
+  const sgn = v => (v>=0?'+':'')+fm(v,2)+T('M',' 百萬元');
   const card=(k,v)=>`<div class="panel"><div class="k">${k}</div><div class="v">${v}</div></div>`;
-  el.innerHTML = `<h1>Game over</h1>
-    <div class="outcome ${sm.survived?'ok':'no'}">${sm.survived?`${esc(s.bank)} survived all ${s.days} days.`:`${esc(s.bank)} failed.`}</div>
-    ${sm.survived?'':`<p>${reasons[sm.outcome]}${sm.forcedLoss>1?` Selling assets below their value cost the bank <b>$${fm(sm.forcedLoss,1)}M</b> along the way.`:''}</p>`}
+  el.innerHTML = `<div class="introhead"><h1>${T('Game over','遊戲結束')}</h1>
+      <div class="lang" role="group" aria-label="Language / 語言"><button data-lang="en">EN</button><button data-lang="zh">中文</button></div></div>
+    <div class="outcome ${sm.survived?'ok':'no'}">${sm.survived?T(`${bank} survived all ${s.days} days.`,`${bank}撐過了全部 ${s.days} 天。`):T(`${bank} failed.`,`${bank}倒閉了。`)}</div>
+    ${sm.survived?'':`<p>${reasons[sm.outcome]}${sm.forcedLoss>1?T(` Selling assets below their value cost the bank <b>$${fm(sm.forcedLoss,1)}M</b> along the way.`,`過程中，以低於價值的價格出售資產，讓銀行損失了 <b>${fm(sm.forcedLoss,1)} 百萬元</b>。`):''}</p>`}
     <div class="statgrid">
-      ${card('Score', (sm.score>=0?'+':'')+fm(sm.score,2)+'M')}
-      ${card('Bank profit', (sm.profit>=0?'+':'')+fm(sm.profit,2)+'M')}
-      ${card('Original owners\' stake', fm(sm.own*100,1)+'%')}
-      ${card('ROE (annualized)', fm(sm.roe,1)+'%')}
-      ${card('Fines paid', '$'+fm(sm.fines,2)+'M')}
-      ${card('Fire-sale losses', '$'+fm(sm.forcedLoss,2)+'M')}
-      ${card('Lowest confidence', Math.round(sm.minConf))}
-      ${card('Days breaking a rule', sm.breachDays)}
+      ${card(T('Score','分數'), sgn(sm.score))}
+      ${card(T('Bank profit','銀行獲利'), sgn(sm.profit))}
+      ${card(T('Original owners\' stake','原股東持股比例'), fm(sm.own*100,1)+'%')}
+      ${card(T('ROE (annualized)','ROE（年化）'), fm(sm.roe,1)+'%')}
+      ${card(T('Fines paid','已繳罰鍰'), mon(sm.fines,2))}
+      ${card(T('Fire-sale losses','賤價拋售損失'), mon(sm.forcedLoss,2))}
+      ${card(T('Lowest confidence','最低信心'), Math.round(sm.minConf))}
+      ${card(T('Days breaking a rule','違規天數'), sm.breachDays)}
     </div>
-    <p class="note">Fire-sale losses = discounts paid when selling loans, plus losses on emergency sales when cash ran out. Score = the original shareholders' gain: their remaining stake × final equity − their initial $${fm(s.eq0)}M. Without share issues this equals bank profit; issuing shares below book value dilutes it. If the bank failed, they lose everything (−$${fm(s.eq0)}M).</p>
-    <div class="panel" style="margin:14px 0"><h2>Your bank over time</h2><div class="charts" id="endCharts"></div></div>
-    <div class="panel"><h2>Reflection</h2>
-      <div class="field"><label for="q1">1. What was the most dangerous moment for your bank? What caused it: real losses, or other people's behavior?</label><textarea id="q1"></textarea></div>
-      <div class="field"><label for="q2">2. Did any depositors withdraw even though the bank was still healthy? Why would a rational depositor do that?</label><textarea id="q2"></textarea></div>
-      <div class="field"><label for="q3">3. If you were the regulator, which one rule or policy would you change to make banks like yours safer? What could go wrong with it?</label><textarea id="q3"></textarea></div>
+    <p class="note">${T(`Fire-sale losses = discounts paid when selling loans, plus losses on emergency sales when cash ran out. Score = the original shareholders' gain: their remaining stake × final equity − their initial $${fm(s.eq0)}M. Without share issues this equals bank profit; issuing shares below book value dilutes it. If the bank failed, they lose everything (−$${fm(s.eq0)}M).`,
+      `賤價拋售損失 = 出售放款時支付的折價，加上現金用罄時緊急出售資產的損失。分數 = 原股東的利得：其剩餘持股比例 × 期末股東權益 − 其初始的 ${fm(s.eq0)} 百萬元。若沒有增資，分數就等於銀行獲利；以低於每股淨值的價格增資會稀釋分數。若銀行倒閉，原股東將損失全部投入（−${fm(s.eq0)} 百萬元）。`)}</p>
+    <div class="panel" style="margin:14px 0"><h2>${T('Your bank over time','你的銀行歷程')}</h2><div class="charts" id="endCharts"></div></div>
+    <div class="panel"><h2>${T('Reflection','反思問題')}</h2>
+      <div class="field"><label for="q1">${T('1. What was the most dangerous moment for your bank? What caused it: real losses, or other people\'s behavior?','1. 你的銀行最危險的時刻是什麼時候？原因是什麼：實際的損失，還是其他人的行為？')}</label><textarea id="q1"></textarea></div>
+      <div class="field"><label for="q2">${T('2. Did any depositors withdraw even though the bank was still healthy? Why would a rational depositor do that?','2. 是否有存款人在銀行仍然健全時就提款？為什麼理性的存款人會這麼做？')}</label><textarea id="q2"></textarea></div>
+      <div class="field"><label for="q3">${T('3. If you were the regulator, which one rule or policy would you change to make banks like yours safer? What could go wrong with it?','3. 如果你是主管機關，你會修改哪一項規定或政策，讓像你這樣的銀行更安全？這項改變可能帶來什麼問題？')}</label><textarea id="q3"></textarea></div>
       <div class="btnrow" style="justify-content:flex-start;flex-wrap:wrap">
-        ${PARAMS.endpoint?'<button class="primary" id="sendBtn">Submit results</button>':''}
-        <button id="dlBtn">Download my data</button>
-        <button id="againBtn" class="ghost">Play again</button>
+        ${PARAMS.endpoint?`<button class="primary" id="sendBtn">${T('Submit results','送出結果')}</button>`:''}
+        <button id="dlBtn">${T('Download my data','下載我的資料')}</button>
+        <button id="againBtn" class="ghost">${T('Play again','再玩一次')}</button>
       </div>
       <p class="note" id="sendNote"></p>
     </div>`;
-  renderCharts($('endCharts'));
+  ['q1','q2','q3'].forEach((id,i)=>{ $(id).value = keep[i]; });
+  el.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.lang===LANG)));
+  renderCharts($('endCharts')); renderSendNote();
   $('dlBtn').onclick = ()=>{ const blob=new Blob([JSON.stringify(payload(),null,1)],{type:'application/json'});
     const u=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=u; a.download=`bank_${G.student||'game'}.json`; a.click(); setTimeout(()=>URL.revokeObjectURL(u),2000); };
   $('againBtn').onclick = ()=>location.reload();
   if(PARAMS.endpoint) $('sendBtn').onclick = sendResults;
 }
+function renderSendNote(){
+  const n=$('sendNote'); if(!n) return; const b=$('sendBtn');
+  n.textContent = ({ sending: T('Sending…','傳送中…'),
+    sent: T('Sent. (If your instructor asks, you can also download your data as a backup.)','已送出。（如果授課教師要求，你也可以下載資料作為備份。）'),
+    error: T('Could not send. Check your connection and try again, or download your data and upload it where your instructor asks.','無法送出。請檢查網路連線後再試一次，或下載你的資料，再上傳到授課教師指定的地方。') })[sendState] || '';
+  if(b){ b.disabled = sendState==='sending' || sendState==='sent'; b.textContent = sendState==='sent' ? T('Submitted','已送出') : T('Submit results','送出結果'); }
+}
 function payload(){
   const s=G.s;
-  return { version:2, student:G.student, name:G.name, bank:G.s.bank, cls:G.cls, attempt:G.attempt, started:G.started, finished:G.finished,
+  return { version:2, lang:LANG, student:G.student, name:G.name, bank:G.s.bank, cls:G.cls, attempt:G.attempt, started:G.started, finished:G.finished,
     params:s.params, summary:G.summary,
     reflection:{q1:($('q1')||{}).value||'', q2:($('q2')||{}).value||'', q3:($('q3')||{}).value||''},
     events:s.schedule.map(e=>({day:e.day,type:e.type,choice:e.choice||null})),
@@ -1160,10 +1447,10 @@ function payload(){
 }
 function prefix(p,o){ const r={}; for(const k in o){ if(k==='day') continue; let v=o[k]; if(Array.isArray(v)) v=v.join('|'); if(typeof v==='number') v=+v.toFixed(4); r[p+k]=v; } return r; }
 function sendResults(){
-  const btn=$('sendBtn'); btn.disabled=true; $('sendNote').textContent='Sending…';
+  sendState='sending'; renderSendNote();
   fetch(PARAMS.endpoint,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload())})
-    .then(()=>{ $('sendNote').textContent='Sent. (If your instructor asks, you can also download your data as a backup.)'; btn.textContent='Submitted'; })
-    .catch(()=>{ btn.disabled=false; $('sendNote').textContent='Could not send. Check your connection and try again, or download your data and upload it where your instructor asks.'; });
+    .then(()=>{ sendState='sent'; renderSendNote(); })
+    .catch(()=>{ sendState='error'; renderSendNote(); });
 }
 
 initIntro();
