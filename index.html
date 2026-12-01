@@ -1428,14 +1428,14 @@ function showEnd(){
   $('dlBtn').onclick = ()=>{ const blob=new Blob([JSON.stringify(payload(),null,1)],{type:'application/json'});
     const u=URL.createObjectURL(blob); const a=document.createElement('a'); a.href=u; a.download=`bank_${G.student||'game'}.json`; a.click(); setTimeout(()=>URL.revokeObjectURL(u),2000); };
   $('againBtn').onclick = ()=>location.reload();
-  if(PARAMS.endpoint) $('sendBtn').onclick = sendResults;
+  if(PARAMS.endpoint){ $('sendBtn').onclick = sendResults; if(!sendState) sendResults(); }
 }
 function renderSendNote(){
   const n=$('sendNote'); if(!n) return; const b=$('sendBtn');
   n.textContent = ({ sending: T('Sending…','傳送中…'),
     sent: T('Sent. (If your instructor asks, you can also download your data as a backup.)','已送出。（如果授課教師要求，你也可以下載資料作為備份。）'),
     error: T('Could not send. Check your connection and try again, or download your data and upload it where your instructor asks.','無法送出。請檢查網路連線後再試一次，或下載你的資料，再上傳到授課教師指定的地方。') })[sendState] || '';
-  if(b){ b.disabled = sendState==='sending' || sendState==='sent'; b.textContent = sendState==='sent' ? T('Submitted','已送出') : T('Submit results','送出結果'); }
+  if(b){ b.disabled = sendState==='sending' || sendState==='sent'; b.textContent = sendState==='sent' ? T('Submitted','已送出') : sendState==='error' ? T('Try again','再試一次') : T('Submit results','送出結果'); }
 }
 function payload(){
   const s=G.s;
